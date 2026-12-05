@@ -19,32 +19,46 @@
   padding-top: var(--space-6);
 }
 
-.copy > * {
-  animation: var(--animation-rise) 0.8s var(--ease-out-soft) backwards;
+/*
+ * Entrada de la columna de texto: un solo movimiento continuo, no bloques
+ * que aparecen uno detrás de otro. Recorrido corto (10px), escalonado de
+ * 60ms y animaciones largas que se solapan: se lee como una ola suave.
+ * El halo no se anima: es fondo y moverlo marca el escalón.
+ */
+.copy > :not(.halo) {
+  animation: hero-rise 0.9s var(--ease-out-soft) backwards;
+  animation-delay: var(--hero-delay, 0ms);
 }
 
-.copy > :nth-child(2) {
-  animation-delay: 120ms;
+.title {
+  --hero-delay: 60ms;
 }
 
-.copy > :nth-child(3) {
-  animation-delay: 200ms;
+.intro {
+  --hero-delay: 120ms;
 }
 
-.copy > :nth-child(4) {
-  animation-delay: 280ms;
+.pill {
+  --hero-delay: 180ms;
 }
 
-.copy > :nth-child(5) {
-  animation-delay: 360ms;
+.actions {
+  --hero-delay: 240ms;
 }
 
-.copy > :nth-child(6) {
-  animation-delay: 440ms;
+.facts {
+  --hero-delay: 300ms;
 }
 
-.copy > :nth-child(7) {
-  animation-delay: 520ms;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .halo {
@@ -144,10 +158,14 @@
   }
 
   .actions {
+    --hero-delay: 120ms;
+
     width: min(100%, 420px);
   }
 
   .facts {
+    --hero-delay: 180ms;
+
     display: block;
   }
 
@@ -164,7 +182,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy > *,
+  .copy > :not(.halo),
   .figure {
     animation: none;
   }
