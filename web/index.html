@@ -6,6 +6,15 @@
     <meta name="theme-color" content="#fbf6ef" />
     <meta name="description" content="Horno de barrio en Fuenlabrada. Pan de masa madre, palmeritas y empanadas hechas cada mañana." />
     <link rel="icon" type="image/svg+xml" href="/simbolo.svg" />
+    <!--
+      Imágenes de la primera pantalla: se piden a la vez que el JS en vez de esperar
+      a que React pinte. Son máscaras CSS (mask-image), que se piden en modo CORS:
+      sin crossorigin el navegador no reutilizaría la descarga.
+      La foto de portada la añade el plugin preloadHeroPhoto de vite.config.ts.
+    -->
+    <link rel="preload" as="image" type="image/svg+xml" crossorigin href="/src/assets/brand/logo.svg" />
+    <link rel="preload" as="image" type="image/svg+xml" crossorigin href="/src/assets/brand/logo-slogan.svg" />
+    <link rel="preload" as="image" type="image/svg+xml" crossorigin href="/src/assets/illustrations/fondo-inicio.svg" />
     <title>Panadería Rubicón · Delicadamente pan</title>
   </head>
   <body>
