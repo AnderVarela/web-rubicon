@@ -32,7 +32,6 @@ export const About = () => {
         </Text>
         <div className={styles.copy}>
           <Text variant={TypographyVariant.BODY_M}>{formatMessage({ id: ABOUT_MESSAGES.p1 })}</Text>
-          <Text variant={TypographyVariant.BODY_M}>{formatMessage({ id: ABOUT_MESSAGES.p2 })}</Text>
         </div>
       </Reveal>
       {equipo.length > 0 && (

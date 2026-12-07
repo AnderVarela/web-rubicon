@@ -2,7 +2,7 @@
   "$schema": "./datos.schema.json",
   "version": 2,
   "portada": {
-    "linea": "Horno de barrio · Fuenlabrada · desde 1987"
+    "linea": "Horno artesano · Fuenlabrada · desde 1987"
   },
   "aviso": {
     "activo": false,
