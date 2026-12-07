@@ -989,8 +989,8 @@
     ]
   },
   "contacto": {
-    "direccion": "Calle San José, 12 Fuenlabrada",
-    "localidad": "Madrid",
+    "direccion": "Calle San José, 12",
+    "localidad": "Fuenlabrada (Madrid)",
     "telefono": {
       "texto": "634187747",
       "enlace": "tel:+34634187747"
