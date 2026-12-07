@@ -57,7 +57,7 @@
   "common.skipToContent": "Saltar al contenido",
   "catalog.section": "Nuestro pan",
   "catalog.title": "Lo que sale del obrador <em>cada mañana</em>",
-  "catalog.intro": "Todo se hace aquí, a la vista, con fermentaciones largas. Toca cualquier pieza para ver sus ingredientes y alérgenos.",
+  "catalog.intro": "Descubre todo lo que tenemos para ti. Pulsa en cada producto para conocer sus ingredientes y alérgenos.",
   "catalog.categories": "Categorías",
   "catalog.priceNote": "Precios orientativos con IVA incluido. Pueden variar; consulta en tienda.",
   "catalog.count": "{count, plural, one {# pieza} other {# piezas}}",

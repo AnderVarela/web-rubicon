@@ -57,7 +57,7 @@
   "common.skipToContent": "Skip to content",
   "catalog.section": "Our bread",
   "catalog.title": "Fresh from the bakehouse <em>every morning</em>",
-  "catalog.intro": "Everything is made here, in plain sight, with long fermentations. Tap any piece to see its ingredients and allergens.",
+  "catalog.intro": "Discover everything we have for you. Tap any product to see its ingredients and allergens.",
   "catalog.categories": "Categories",
   "catalog.priceNote": "Guide prices including VAT. They may change; please ask in store.",
   "catalog.count": "{count, plural, one {# item} other {# items}}",
