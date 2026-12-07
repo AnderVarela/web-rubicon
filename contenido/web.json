@@ -836,52 +836,52 @@
   ],
   "equipo": [
     {
-      "id": "andres",
-      "nombre": "Andrés",
-      "puesto": "Maestro panadero",
-      "descripcion": "Lleva treinta años levantándose a las tres. Cuida la masa madre como si fuera suya, porque lo es.",
+      "id": "alejandro",
+      "nombre": "Alejandro",
+      "puesto": "Ayudante y Redes",
+      "descripcion": "Siempre dispuesto a echar una mano donde haga falta. Además de compartir nuestro día a día en las redes.",
       "foto": null
     },
     {
-      "id": "lucia",
-      "nombre": "Lucía",
-      "puesto": "Pastelera",
-      "descripcion": "Responsable del hojaldre y de que las palmeras salgan siempre doradas.",
+      "id": "florencio",
+      "nombre": "Florencio",
+      "puesto": "Gerente y Maestro panadero",
+      "descripcion": "Aunque esté al frente de Rubicón, da forma a la masa y cuida la presencia de cada elaboración.",
       "foto": null
     },
     {
-      "id": "carmen",
-      "nombre": "Carmen",
-      "puesto": "Encargada de tienda",
-      "descripcion": "Se sabe el pan de cada vecino y te lo aparta si llegas tarde.",
+      "id": "teresa",
+      "nombre": "Teresa",
+      "puesto": "Gerente en tienda",
+      "descripcion": "Coordina el día a día de nuestra tienda y está pendiente de que todo funcione, pero no se le escapa un “Buenos días”.",
       "foto": null
     },
     {
-      "id": "tomas",
-      "nombre": "Tomás",
-      "puesto": "Hornero",
-      "descripcion": "Controla el horno de leña al grado. Si hay corteza perfecta, es cosa suya.",
+      "id": "sonia",
+      "nombre": "Sonia",
+      "puesto": "Encargada",
+      "descripcion": "Polivalente, activa y siempre de un lado para otro. No para quieta y está siempre dispuesta a echar una mano donde haga falta.",
       "foto": null
     },
     {
-      "id": "nerea",
-      "nombre": "Nerea",
+      "id": "miguel",
+      "nombre": "Miguel",
+      "puesto": "Panadero",
+      "descripcion": "Desde bien temprano Miguel ya está con las manos en la masa, dando vida a cada uno de nuestros panes.",
+      "foto": null
+    },
+    {
+      "id": "iolanda",
+      "nombre": "Iolanda",
       "puesto": "Dependienta",
-      "descripcion": "Las mañanas son suyas: café, sonrisa y la barra todavía caliente.",
+      "descripcion": "Siempre dispuesta a recibir y a ayudar a elegir los productos. Le encanta organizar todos los pedidos.",
       "foto": null
     },
     {
-      "id": "inigo",
-      "nombre": "Íñigo",
-      "puesto": "Aprendiz",
-      "descripcion": "Llegó de prácticas y se quedó. Ya forma las hogazas solo.",
-      "foto": null
-    },
-    {
-      "id": "rafa",
-      "nombre": "Rafa",
-      "puesto": "Repartidor",
-      "descripcion": "Lleva el pan a los bares del barrio antes de que abran.",
+      "id": "vivi",
+      "nombre": "Vivi",
+      "puesto": "Dependienta",
+      "descripcion": "",
       "foto": null
     }
   ],
