@@ -57,7 +57,6 @@ export const LEGAL_DOCUMENT_CONTENT: Record<LegalDocumentId, LegalDocumentData> 
           [m(`${NOTICE}.table.owner`), m(`${NOTICE}.table.ownerValue`)],
           [m(`${NOTICE}.table.taxId`), m(`${NOTICE}.table.taxIdValue`)],
           [m(`${NOTICE}.table.address`), { contact: ContactField.ADDRESS }],
-          [m(`${NOTICE}.table.registry`), m(`${NOTICE}.table.registryValue`)],
           [m(`${NOTICE}.table.email`), { contact: ContactField.EMAIL }],
           [m(`${NOTICE}.table.phone`), { contact: ContactField.PHONE }],
         ],

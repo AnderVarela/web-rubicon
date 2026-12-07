@@ -1,11 +1,24 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import type { Resena } from '@/content';
 import { ReviewCard } from './review-card';
 
+// Reseñas propias del test: las de web.json cambian con cada exportación.
 const NOW = new Date('2026-10-18T12:00:00Z');
-const [marta, javier] = CONTENT.resenas.lista;
+const marta: Resena = {
+  autor: 'Marta G.',
+  puntuacion: 5,
+  texto: 'El pan de masa madre aguanta tres días como recién hecho. Y siempre te atienden con una sonrisa.',
+  publicadaEn: '2026-10-04T09:00:00Z',
+};
+const javier: Resena = {
+  autor: 'Javier R.',
+  puntuacion: 4,
+  texto:
+    'El pan es de lo mejor que he probado en Madrid y las palmeritas son un vicio. Le quito una estrella porque los sábados por la mañana se forma bastante cola y a veces la hogaza de centeno se acaba antes de las doce. Mi consejo: ve pronto o pide que te la guarden llamando el día antes. Aun así, volveré cada semana.',
+  publicadaEn: '2026-09-18T09:00:00Z',
+};
 
 describe('ReviewCard', () => {
   it('despliega una reseña larga con «Leer más» y la vuelve a recoger', async () => {

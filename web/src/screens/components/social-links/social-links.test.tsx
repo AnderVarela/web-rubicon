@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
+import { CONTENT } from '@/content';
 import { SocialLinks } from './social-links';
 import { SocialLinksVariant } from './social-links.const';
 
@@ -9,7 +10,7 @@ describe('SocialLinks', () => {
 
     const list = screen.getByRole('list', { name: t('social.label') });
     const instagram = within(list).getByRole('link', { name: t('social.instagram') });
-    expect(instagram).toHaveAttribute('href', 'https://instagram.com/panaderiarubicon');
+    expect(instagram).toHaveAttribute('href', CONTENT.contacto.redes.instagram);
     expect(instagram).toHaveAttribute('target', '_blank');
     expect(within(list).getAllByRole('link')).toHaveLength(3);
   });
