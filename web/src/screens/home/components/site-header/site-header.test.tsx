@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
 import { SectionId } from '@screens/components/section-nav';
+import { CONTENT } from '@/content';
 import { SiteHeader } from './site-header';
 
 describe('SiteHeader', () => {
@@ -10,9 +11,10 @@ describe('SiteHeader', () => {
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: t('nav.homeLink') })).toHaveAttribute('href', '#inicio');
     expect(within(header).getByRole('link', { name: t('nav.reviews') })).toHaveAttribute('aria-current', 'location');
-    expect(within(header).getByRole('link', { name: t('header.call', { phone: '+34 634 18 77 47' }) })).toHaveAttribute(
+    const { telefono } = CONTENT.contacto;
+    expect(within(header).getByRole('link', { name: t('header.call', { phone: telefono.texto }) })).toHaveAttribute(
       'href',
-      'tel:+34634187747',
+      telefono.enlace,
     );
   });
 
