@@ -35,9 +35,15 @@
   border-color: var(--color-line-control);
 }
 
-.outline:hover:not(:disabled),
 .ghost:hover:not(:disabled) {
   background: var(--color-background-subtle);
+}
+
+/* En hover se invierte: fondo marrón e icono crema. */
+.outline:hover:not(:disabled) {
+  border-color: var(--color-background-inverse);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
 }
 
 .outlineInverse {
@@ -46,8 +52,10 @@
   outline-color: var(--color-focus-ring-inverse);
 }
 
-.outlineInverse:hover {
+/* En hover se invierte: fondo crema e icono marrón. */
+.outlineInverse:hover:not(:disabled) {
   background: var(--color-background-base);
+  color: var(--color-text-primary);
 }
 
 .ghostInverse {
