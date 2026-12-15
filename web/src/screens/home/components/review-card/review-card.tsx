@@ -26,6 +26,7 @@ export const ReviewCard = ({ review, now, tone = AvatarTone.PEACH }: ReviewCardP
   // Mientras se anima, el texto va sin recortar y la altura la marca la animación.
   const [animating, setAnimating] = useState(false);
   const fromHeight = useRef<number | null>(null);
+  const animationRef = useRef<Animation | null>(null);
   // «Leer más» solo si el texto no cabe en las cuatro líneas. Se mide en el navegador;
   // sin maquetación (tests) se estima por la longitud.
   const [long, setLong] = useState(() => isLongReview(review.texto));
@@ -49,7 +50,11 @@ export const ReviewCard = ({ review, now, tone = AvatarTone.PEACH }: ReviewCardP
     const animation = text.animate([{ height: `${from}px` }, { height: `${to}px` }], {
       duration: readDurationMs(TOGGLE_DURATION_TOKEN),
       easing: readToken(TOGGLE_EASING_TOKEN),
+      // Mantiene la altura final hasta que React aplique el recorte; si no, al recoger
+      // se ve un fotograma con el texto completo (parpadeo).
+      fill: 'forwards',
     });
+    animationRef.current = animation;
     animation.onfinish = () => setAnimating(false);
     // Si se pulsa otra vez a mitad, la siguiente animación arranca desde la altura en la que iba esta.
     return () => {
@@ -57,6 +62,13 @@ export const ReviewCard = ({ review, now, tone = AvatarTone.PEACH }: ReviewCardP
       animation.cancel();
     };
   }, [expanded]);
+
+  // Ya con el recorte aplicado (antes de pintar), se suelta la altura fijada por la animación.
+  useLayoutEffect(() => {
+    if (animating) return;
+    animationRef.current?.cancel();
+    animationRef.current = null;
+  }, [animating]);
 
   const toggle = () => {
     const text = quoteRef.current?.firstElementChild as HTMLElement | null | undefined;
