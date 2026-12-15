@@ -42,6 +42,10 @@
   overflow: hidden;
 }
 
+.animating {
+  overflow: hidden;
+}
+
 .toggleSlot {
   display: flex;
   height: 24px;
