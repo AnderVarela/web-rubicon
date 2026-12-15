@@ -71,8 +71,9 @@
   margin-top: var(--space-7);
 }
 
+/* Cada card mide lo suyo: al pulsar «Leer más» solo crece la card pulsada. */
 .list {
-  align-items: stretch;
+  align-items: start;
 }
 
 .empty {
@@ -87,9 +88,5 @@
   .summary {
     position: sticky;
     top: calc(var(--section-scroll-offset, 0px) + 48px);
-  }
-
-  .list {
-    grid-auto-rows: 1fr;
   }
 }
