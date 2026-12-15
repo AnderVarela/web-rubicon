@@ -31,7 +31,6 @@ export const NotFound = () => {
             iconSize={IconSize.XS}
             iconPosition={IconPosition.START}
             aria-label={formatMessage({ id: NOT_FOUND_MESSAGES.call }, { phone: telefono.texto })}
-            className={styles.call}
           >
             {telefono.texto}
           </Button>

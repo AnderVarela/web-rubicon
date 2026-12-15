@@ -35,11 +35,6 @@
   width: 132px;
 }
 
-.call {
-  min-height: 40px;
-  font-size: var(--font-size-caption);
-}
-
 .main {
   flex: 1;
   min-height: 0;
