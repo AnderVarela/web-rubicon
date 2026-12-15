@@ -29,6 +29,7 @@
 }
 
 .text {
+  min-height: 4lh;
   margin-left: -0.5em;
   padding-left: 0.5em;
   text-indent: -0.5em;
@@ -41,8 +42,12 @@
   overflow: hidden;
 }
 
+.toggleSlot {
+  display: flex;
+  height: 24px;
+}
+
 .toggle {
-  align-self: flex-start;
   margin: -8px 0 -12px;
 }
 
@@ -60,4 +65,11 @@
   flex-direction: column;
   gap: 1px;
   min-width: 0;
+}
+
+/* Una sola línea para que el pie mida igual en todas las cards. */
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }

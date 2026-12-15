@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { Avatar, AvatarTone } from '@components/avatar';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
@@ -19,8 +19,20 @@ export interface ReviewCardProps {
 export const ReviewCard = ({ review, now, tone = AvatarTone.PEACH }: ReviewCardProps) => {
   const intl = useIntl();
   const textId = useId();
+  const quoteRef = useRef<HTMLQuoteElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const long = isLongReview(review.texto);
+  // «Leer más» solo si el texto no cabe en las cuatro líneas. Se mide en el navegador;
+  // sin maquetación (tests) se estima por la longitud.
+  const [long, setLong] = useState(() => isLongReview(review.texto));
+  useLayoutEffect(() => {
+    const text = quoteRef.current?.firstElementChild;
+    if (expanded || !text?.clientHeight) return;
+    const measure = () => setLong(text.scrollHeight > text.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [expanded, review.texto]);
   const age = getReviewAge(review.publicadaEn, now);
 
   return (
@@ -30,27 +42,30 @@ export const ReviewCard = ({ review, now, tone = AvatarTone.PEACH }: ReviewCardP
           <StarRating value={review.puntuacion} label={intl.formatMessage({ id: REVIEW_CARD_MESSAGES.rating }, { rating: review.puntuacion })} />
           <Icon name={IconName.GOOGLE} size={IconSize.S} label={intl.formatMessage({ id: REVIEW_CARD_MESSAGES.google })} className={styles.google} />
         </div>
-        <blockquote className={styles.quote}>
-          <Text id={textId} variant={TypographyVariant.QUOTE} className={[styles.text, long && !expanded && styles.clamped].filter(Boolean).join(' ')}>
+        <blockquote ref={quoteRef} className={styles.quote}>
+          <Text id={textId} variant={TypographyVariant.QUOTE} className={[styles.text, !expanded && styles.clamped].filter(Boolean).join(' ')}>
             {intl.formatMessage({ id: REVIEW_CARD_MESSAGES.quote }, { text: review.texto })}
           </Text>
         </blockquote>
-        {long && (
-          <Button
-            variant={ButtonVariant.LINK}
-            size={ButtonSize.S}
-            aria-expanded={expanded}
-            aria-controls={textId}
-            onClick={() => setExpanded((value) => !value)}
-            className={styles.toggle}
-          >
-            {intl.formatMessage({ id: expanded ? REVIEW_CARD_MESSAGES.less : REVIEW_CARD_MESSAGES.more })}
-          </Button>
-        )}
+        {/* El hueco del botón se reserva siempre para que todas las cards cerradas midan lo mismo. */}
+        <div className={styles.toggleSlot}>
+          {long && (
+            <Button
+              variant={ButtonVariant.LINK}
+              size={ButtonSize.S}
+              aria-expanded={expanded}
+              aria-controls={textId}
+              onClick={() => setExpanded((value) => !value)}
+              className={styles.toggle}
+            >
+              {intl.formatMessage({ id: expanded ? REVIEW_CARD_MESSAGES.less : REVIEW_CARD_MESSAGES.more })}
+            </Button>
+          )}
+        </div>
         <div className={styles.footer}>
           <Avatar name={review.autor} tone={tone} />
           <span className={styles.author}>
-            <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.BODY_S} weight={TypographyWeight.SEMIBOLD}>
+            <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.BODY_S} weight={TypographyWeight.SEMIBOLD} className={styles.name}>
               {review.autor}
             </Text>
             <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.CAPTION} tone={TypographyTone.SECONDARY}>
