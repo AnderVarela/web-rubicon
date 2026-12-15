@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useIntl } from 'react-intl';
 import { Button, ButtonSize, ButtonVariant, IconPosition } from '@components/button';
 import { renderEmphasis } from '@components/emphasis';
@@ -9,16 +10,18 @@ import { SectionHeading } from '@components/section-heading';
 import { StarRating, StarRatingSize } from '@components/star-rating';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import { CONTENT } from '@/content';
+import { MEDIA_DESKTOP, useMediaQuery } from '@hooks/use-media-query';
 import { useNow } from '@hooks/use-now';
 import { SectionId } from '@screens/components/section-nav';
 import { ReviewCard } from '@screens/home/components/review-card';
 import styles from './reviews.module.css';
 import { REVIEWS_DESKTOP_COLUMNS, REVIEWS_MESSAGES, REVIEWS_NUMBER, REVIEWS_TITLE_ID } from './reviews.const';
-import { getAvatarTone } from './reviews.helper';
+import { getAvatarTone, splitIntoColumns } from './reviews.helper';
 
 export const Reviews = () => {
   const intl = useIntl();
   const now = useNow();
+  const desktop = useMediaQuery(MEDIA_DESKTOP);
   const { valoracion, total, urlEscribir, urlTodas, lista } = CONTENT.resenas;
   const rating = valoracion === null ? null : intl.formatNumber(valoracion, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -63,11 +66,30 @@ export const Reviews = () => {
       </Reveal>
       {lista.length ? (
         <Reveal delay={140} className={styles.listWrap}>
-          <ScrollRow role="list" label={intl.formatMessage({ id: REVIEWS_MESSAGES.list })} gap={ScrollRowGap.S} focusable desktopColumns={REVIEWS_DESKTOP_COLUMNS} className={styles.list}>
-            {lista.map((review, index) => (
-              <ReviewCard key={`${review.autor}-${review.publicadaEn}`} review={review} now={now} tone={getAvatarTone(index)} />
-            ))}
-          </ScrollRow>
+          {desktop ? (
+            // En escritorio, columnas independientes: al desplegar una reseña solo baja lo que
+            // tiene debajo en su columna, sin huecos en la de al lado.
+            <div
+              role="list"
+              aria-label={intl.formatMessage({ id: REVIEWS_MESSAGES.list })}
+              className={styles.columns}
+              style={{ '--reviews-columns': REVIEWS_DESKTOP_COLUMNS } as CSSProperties}
+            >
+              {splitIntoColumns(lista, REVIEWS_DESKTOP_COLUMNS).map((column, columnIndex) => (
+                <div key={columnIndex} role="none" className={styles.column}>
+                  {column.map(({ item: review, index }) => (
+                    <ReviewCard key={`${review.autor}-${review.publicadaEn}`} review={review} now={now} tone={getAvatarTone(index)} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ScrollRow role="list" label={intl.formatMessage({ id: REVIEWS_MESSAGES.list })} gap={ScrollRowGap.S} focusable className={styles.list}>
+              {lista.map((review, index) => (
+                <ReviewCard key={`${review.autor}-${review.publicadaEn}`} review={review} now={now} tone={getAvatarTone(index)} />
+              ))}
+            </ScrollRow>
+          )}
         </Reveal>
       ) : (
         <Text variant={TypographyVariant.BODY_L} className={styles.empty}>

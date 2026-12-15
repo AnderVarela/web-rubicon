@@ -10,3 +10,7 @@ export const getReviewAge = (publishedAt: string, now: Date): { value: number; u
   if (days < DAYS_PER_YEAR) return { value: -Math.floor(days / DAYS_PER_MONTH), unit: 'month' };
   return { value: -Math.floor(days / DAYS_PER_YEAR), unit: 'year' };
 };
+
+// Lee un token de movimiento de tokens.css («0.35s» → 350).
+export const readDurationMs = (token: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(token)) * 1000 || 0;
+export const readToken = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(token).trim();

@@ -13,3 +13,8 @@ export const MS_PER_DAY = 86_400_000;
 export const DAYS_PER_WEEK = 7;
 export const DAYS_PER_MONTH = 30;
 export const DAYS_PER_YEAR = 365;
+
+// Animación de «Leer más»: la misma duración y curva que el resto de la web (tokens.css).
+export const TOGGLE_DURATION_TOKEN = '--duration-medium';
+export const TOGGLE_EASING_TOKEN = '--ease-out-soft';
+export const CLAMP_LINES = 4;
