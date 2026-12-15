@@ -80,6 +80,26 @@
   max-width: 40ch;
 }
 
+/* Escritorio: mismo hueco entre cards en horizontal y en vertical, esté desplegada o no. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--reviews-columns), minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* La card trae el ancho de la fila con scroll del móvil; en columna su alto lo marca el contenido. */
+.column > * {
+  flex: none;
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
