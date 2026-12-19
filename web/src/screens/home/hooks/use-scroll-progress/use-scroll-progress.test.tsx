@@ -1,9 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import { PANES } from '@test/catalogo.fixture';
 import { CategoryRow } from '@screens/home/components/category-row';
 
-const panes = CONTENT.catalogo[0];
+const panes = PANES;
 
 const sizeRow = (row: HTMLElement, scrollWidth: number, clientWidth: number, scrollLeft: number) => {
   Object.defineProperty(row, 'scrollWidth', { configurable: true, value: scrollWidth });
