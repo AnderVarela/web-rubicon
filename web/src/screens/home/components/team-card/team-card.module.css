@@ -34,8 +34,10 @@
   color: var(--color-text-primary);
 }
 
+/* El trigo va en la esquina inferior derecha, con foto o sin ella. */
 .wheat {
   position: absolute;
+  z-index: 1;
   right: 14px;
   bottom: 14px;
   opacity: 0.7;
