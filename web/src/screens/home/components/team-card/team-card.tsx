@@ -18,9 +18,7 @@ export const TeamCard = ({ person }: TeamCardProps) => {
   return (
     <li className={styles.teamCard}>
       {photo ? (
-        <Photo src={photo} alt={person.nombre} tone={PhotoTone.ROSE}>
-          <Icon name={IconName.WHEAT} size={IconSize.L} className={styles.wheat} />
-        </Photo>
+        <Photo src={photo} alt={person.nombre} tone={PhotoTone.ROSE} />
       ) : (
         <span role="img" aria-label={formatMessage({ id: TEAM_CARD_MESSAGES.noPhoto }, { name: person.nombre })} className={styles.noPhoto}>
           <span aria-hidden="true" className={styles.circle} />
