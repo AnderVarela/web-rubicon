@@ -213,6 +213,7 @@
   "legal.privacy.s1.p1": "El responsable del tratamiento de tus datos es Florencio Calvo Roldan (Panadería Rubicón), con domicilio en {address}. Puedes escribirnos a {email}.",
   "legal.privacy.s2.title": "2. Qué datos tratamos",
   "legal.privacy.s2.p1": "Esta web no tiene formularios ni registro. Solo tratamos tus datos si nos escribes por email o WhatsApp, y únicamente para responderte.",
+  "legal.privacy.s2.p2": "Además, al visitar la web tu navegador envía de forma automática tu dirección IP y algunos datos técnicos (navegador, sistema operativo, página pedida). Los recibe Cloudflare, Inc., la empresa que aloja la web, como encargada del tratamiento y solo para servir las páginas y protegerlas de ataques; no los usamos para nada más. Cloudflare está adherida al Marco de Privacidad de Datos UE-EE. UU., que ampara esta transferencia internacional de datos.",
   "legal.privacy.table.channel": "Canal",
   "legal.privacy.table.data": "Datos",
   "legal.privacy.table.purpose": "Finalidad",
