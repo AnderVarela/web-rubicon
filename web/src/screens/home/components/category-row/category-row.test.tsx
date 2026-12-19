@@ -1,10 +1,10 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import { PALMERITAS } from '@test/catalogo.fixture';
 import { CategoryRow } from './category-row';
 
-const palmeritas = CONTENT.catalogo[1];
+const palmeritas = PALMERITAS;
 
 // jsdom no maqueta: se simulan las medidas de la fila desplazable (API del navegador).
 const setRowSize = (row: HTMLElement, { scrollWidth, clientWidth, scrollLeft }: Record<string, number>) => {
@@ -44,6 +44,6 @@ describe('CategoryRow', () => {
 
     expect(screen.getByRole('button', { name: t('catalog.next', { category: palmeritas.nombre }) })).toBeDisabled();
     expect(screen.getByRole('button', { name: t('catalog.previous', { category: palmeritas.nombre }) })).toBeEnabled();
-    expect(screen.getByRole('heading', { level: 3, name: new RegExp(t('catalog.count', { count: 27 })) })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: new RegExp(t('catalog.count', { count: palmeritas.productos.length })) })).toBeInTheDocument();
   });
 });
