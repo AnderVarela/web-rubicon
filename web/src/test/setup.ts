@@ -1,7 +1,15 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { CONTENT } from '@/content';
 import { consentStore } from '@hooks/use-consent';
 import { motionStore } from '@hooks/use-motion-preference';
+import { HORARIO_DE_PRUEBA } from './horario.fixture';
+
+const HORARIO_REAL = CONTENT.horario;
+
+beforeEach(() => {
+  CONTENT.horario = HORARIO_DE_PRUEBA;
+});
 
 afterEach(() => {
   cleanup();
@@ -10,6 +18,7 @@ afterEach(() => {
   consentStore.reset();
   motionStore.reset();
   window.history.replaceState(null, '', '/');
+  CONTENT.horario = HORARIO_REAL;
 });
 
 // jsdom no implementa estas APIs del navegador: son límites externos y se simulan.

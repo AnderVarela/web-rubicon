@@ -105,31 +105,31 @@
       "lunes": [],
       "martes": [
         {
-          "abre": "08:00",
+          "abre": "08:30",
           "cierra": "14:30"
         }
       ],
       "miercoles": [
         {
-          "abre": "08:00",
+          "abre": "08:30",
           "cierra": "14:30"
         }
       ],
       "jueves": [
         {
-          "abre": "08:00",
+          "abre": "08:30",
           "cierra": "14:30"
         }
       ],
       "viernes": [
         {
-          "abre": "08:00",
+          "abre": "08:30",
           "cierra": "14:30"
         }
       ],
       "sabado": [
         {
-          "abre": "08:00",
+          "abre": "08:30",
           "cierra": "14:30"
         }
       ],
@@ -137,30 +137,29 @@
     },
     "excepciones": [
       {
-        "fecha": "2026-12-08",
-        "abierto": false,
-        "motivo": "Inmaculada Concepción"
-      },
-      {
-        "fecha": "2026-12-24",
-        "abierto": true,
-        "horario": [
-          {
-            "abre": "08:00",
-            "cierra": "13:00"
-          }
-        ],
-        "motivo": "Nochebuena"
-      },
-      {
         "fecha": "2026-12-25",
         "abierto": false,
         "motivo": "Navidad"
       },
       {
+        "fecha": "2026-12-26",
+        "abierto": false,
+        "motivo": "Descanso"
+      },
+      {
         "fecha": "2027-01-01",
         "abierto": false,
         "motivo": "Año Nuevo"
+      },
+      {
+        "fecha": "2027-01-02",
+        "abierto": false,
+        "motivo": "Descanso"
+      },
+      {
+        "fecha": "2027-01-07",
+        "abierto": false,
+        "motivo": "Descanso"
       }
     ]
   },
@@ -168,8 +167,8 @@
     "direccion": "Calle San José, 12",
     "localidad": "Fuenlabrada (Madrid)",
     "telefono": {
-      "texto": "634187747",
-      "enlace": "tel:+34634187747"
+      "texto": "916085919",
+      "enlace": "tel:+34916085919"
     },
     "whatsapp": {
       "enlace": "https://wa.me/34634187747"
