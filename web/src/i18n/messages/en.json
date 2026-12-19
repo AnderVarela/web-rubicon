@@ -213,6 +213,7 @@
   "legal.privacy.s1.p1": "The controller of your data is Florencio Calvo Roldan (Panadería Rubicón), located at {address}. You can write to us at {email}.",
   "legal.privacy.s2.title": "2. What data we process",
   "legal.privacy.s2.p1": "This website has no forms or sign-up. We only process your data if you write to us by email or WhatsApp, and only to reply to you.",
+  "legal.privacy.s2.p2": "In addition, when you visit the website your browser automatically sends your IP address and some technical data (browser, operating system, page requested). They are received by Cloudflare, Inc., the company that hosts the website, as data processor and only to serve the pages and protect them from attacks; we do not use them for anything else. Cloudflare participates in the EU-U.S. Data Privacy Framework, which covers this international data transfer.",
   "legal.privacy.table.channel": "Channel",
   "legal.privacy.table.data": "Data",
   "legal.privacy.table.purpose": "Purpose",
