@@ -1,11 +1,24 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import type { Producto } from '@/content';
 import { ProductSheet } from './product-sheet';
 
-const panes = CONTENT.catalogo[0];
-const espelta = panes.productos.find((product) => product.alergenos.includes('Sésamo'))!;
+// Producto propio del test: el catálogo de web.json cambia con cada exportación.
+const panes = { nombre: 'Panes' };
+const espelta: Producto = {
+  id: 'pan-de-espelta-y-semillas',
+  nombre: 'Pan de espelta y semillas',
+  descripcion: 'Espelta integral con pipas de girasol, lino y sésamo.',
+  descripcionLarga: 'Espelta integral con pipas de girasol, lino y sésamo.',
+  precio: 4.8,
+  unidad: 'unidad',
+  etiqueta: null,
+  ingredientes: 'Harina de **espelta** integral, agua, semillas de girasol, lino y **sésamo**, masa madre, sal.',
+  alergenos: ['Gluten', 'Sésamo'],
+  foto: null,
+  fotoFicha: null,
+};
 
 describe('ProductSheet', () => {
   it('enseña ingredientes, alérgenos y permite preguntar por WhatsApp por ese producto', () => {
