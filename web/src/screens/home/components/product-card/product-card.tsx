@@ -1,12 +1,13 @@
 import { useIntl } from 'react-intl';
 import { Icon, IconName, IconSize } from '@components/icon';
-import { Photo } from '@components/photo';
+import { Photo, preloadPhoto } from '@components/photo';
 import { Tag } from '@components/tag';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import { resolvePhoto, type Producto } from '@/content';
 import { ProductPrice, getPriceSentence } from '@screens/home/components/product-price';
+import { PRODUCT_SHEET_PHOTO_SIZES } from '@screens/home/components/product-sheet/product-sheet.const';
 import styles from './product-card.module.css';
-import { NO_TAG, PRODUCT_CARD_MESSAGES } from './product-card.const';
+import { NO_TAG, PRODUCT_CARD_MESSAGES, PRODUCT_CARD_PHOTO_SIZES } from './product-card.const';
 import { getTagTone } from './product-card.helper';
 
 export interface ProductCardProps {
@@ -21,9 +22,28 @@ export const ProductCard = ({ product, onOpen }: ProductCardProps) => {
     { name: product.nombre, price: getPriceSentence(product, intl), tag: product.etiqueta ?? NO_TAG },
   );
 
+  const photo = resolvePhoto(product.foto);
+  // Al pasar el ratón, enfocar o tocar la tarjeta, la foto de la ficha ya va de camino.
+  const preloadSheetPhoto = () => preloadPhoto(resolvePhoto(product.fotoFicha), PRODUCT_SHEET_PHOTO_SIZES);
+
   return (
-    <button type="button" aria-label={label} className={styles.productCard} onClick={() => onOpen(product)}>
-      <Photo src={resolvePhoto(product.foto)} alt="" className={styles.photo}>
+    <button
+      type="button"
+      aria-label={label}
+      className={styles.productCard}
+      onClick={() => onOpen(product)}
+      onPointerEnter={preloadSheetPhoto}
+      onPointerDown={preloadSheetPhoto}
+      onFocus={preloadSheetPhoto}
+    >
+      <Photo
+        src={photo?.src ?? null}
+        sources={photo?.sources}
+        preview={photo?.preview}
+        sizes={PRODUCT_CARD_PHOTO_SIZES}
+        alt=""
+        className={styles.photo}
+      >
         {product.etiqueta && <Tag label={product.etiqueta} tone={getTagTone(product.etiqueta)} className={styles.tag} />}
         <span aria-hidden="true" className={styles.reveal}>
           <Icon name={IconName.ARROW_UP_RIGHT} size={IconSize.S} />

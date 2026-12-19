@@ -5,7 +5,7 @@ import { Photo, PhotoTone } from '@components/photo';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import { resolvePhoto, type Persona } from '@/content';
 import styles from './team-card.module.css';
-import { TEAM_CARD_MESSAGES } from './team-card.const';
+import { TEAM_CARD_MESSAGES, TEAM_CARD_PHOTO_SIZES } from './team-card.const';
 
 export interface TeamCardProps {
   person: Persona;
@@ -18,7 +18,14 @@ export const TeamCard = ({ person }: TeamCardProps) => {
   return (
     <li className={styles.teamCard}>
       {photo ? (
-        <Photo src={photo} alt={person.nombre} tone={PhotoTone.ROSE} />
+        <Photo
+          src={photo.src}
+          sources={photo.sources}
+          preview={photo.preview}
+          sizes={TEAM_CARD_PHOTO_SIZES}
+          alt={person.nombre}
+          tone={PhotoTone.ROSE}
+        />
       ) : (
         <span role="img" aria-label={formatMessage({ id: TEAM_CARD_MESSAGES.noPhoto }, { name: person.nombre })} className={styles.noPhoto}>
           <span aria-hidden="true" className={styles.circle} />

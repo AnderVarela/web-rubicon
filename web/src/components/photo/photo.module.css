@@ -48,6 +48,15 @@
     transform 0.7s var(--ease-out-soft);
 }
 
+.preview {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: blur(12px);
+  transform: scale(1.1);
+}
+
 .loaded {
   opacity: 1;
 }
