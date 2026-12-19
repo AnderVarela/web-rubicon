@@ -1,0 +1,112 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+
+.heading {
+  grid-column: 1 / -1;
+}
+
+.headingBar {
+  margin-bottom: 0;
+}
+
+.summary {
+  min-width: 0;
+}
+
+.listWrap {
+  min-width: 0;
+}
+
+.summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rating {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  margin-top: var(--space-9);
+}
+
+.ratingDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.write {
+  padding: 0 var(--space-5);
+}
+
+.all {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.disclaimer {
+  max-width: 40ch;
+  margin-top: var(--space-7);
+}
+
+/* Cada card mide lo suyo: al pulsar «Leer más» solo crece la card pulsada. */
+.list {
+  align-items: start;
+}
+
+.empty {
+  max-width: 40ch;
+}
+
+/* Escritorio: mismo hueco entre cards en horizontal y en vertical, esté desplegada o no. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--reviews-columns), minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* La card trae el ancho de la fila con scroll del móvil; en columna su alto lo marca el contenido. */
+.column > * {
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--section-scroll-offset, 0px) + 48px);
+  }
+}

@@ -1,0 +1,74 @@
+.iconButton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition-property: transform, background-color, color, border-color, opacity;
+  transition-duration: var(--duration-base);
+}
+
+.iconButton:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.iconButton:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.size-m {
+  width: var(--size-touch);
+  height: var(--size-touch);
+}
+
+.size-l {
+  width: var(--size-touch-l);
+  height: var(--size-touch-l);
+}
+
+.outline {
+  border-color: var(--color-line-control);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-background-subtle);
+}
+
+/* En hover se invierte: fondo marrón e icono crema. */
+.outline:hover:not(:disabled) {
+  border-color: var(--color-background-inverse);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+}
+
+.outlineInverse {
+  border-color: var(--color-text-inverse);
+  color: var(--color-text-inverse-muted);
+  outline-color: var(--color-focus-ring-inverse);
+}
+
+/* En hover se invierte: fondo crema e icono marrón. */
+.outlineInverse:hover:not(:disabled) {
+  background: var(--color-background-base);
+  color: var(--color-text-primary);
+}
+
+.ghostInverse {
+  color: var(--color-text-inverse);
+  outline-color: var(--color-focus-ring-inverse);
+}
+
+.ghostInverse:hover {
+  background: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton:active:not(:disabled) {
+    transform: none;
+  }
+}

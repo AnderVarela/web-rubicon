@@ -3,102 +3,99 @@
   "version": 2,
   "generadoEn": "2026-10-18T10:00:00Z",
   "portada": {
-    "linea": "Horno de barrio · Fuenlabrada · desde 1987"
+    "linea": "Horno artesano · Fuenlabrada · desde 2005"
   },
-  "aviso": null,
-  "catalogo": [
-    {
-      "id": "panes",
-      "nombre": "Panes",
-      "productos": [
-        {
-          "id": "pan-de-masa-madre",
-          "nombre": "Pan de masa madre",
-          "descripcion": "Corteza crujiente y miga abierta. 48 horas de fermentación lenta.",
-          "descripcionLarga": "Nuestra pieza de siempre. Corteza crujiente, miga abierta y brillante, y ese punto ácido suave que solo dan 48 horas de fermentación lenta. Aguanta tierno tres o cuatro días.",
-          "precio": 4.2,
-          "unidad": "unidad",
-          "etiqueta": null,
-          "ingredientes": "Harina de **trigo**, agua, masa madre (**centeno**), sal.",
-          "alergenos": [
-            "Gluten"
-          ],
-          "foto": null,
-          "fotoFicha": null
-        },
-        {
-          "id": "hogaza-de-centeno",
-          "nombre": "Hogaza de centeno",
-          "descripcion": "Densa, aromática y con un punto ácido. Tierna toda la semana.",
-          "descripcionLarga": "Densa, aromática y con un punto ácido. Tierna toda la semana.",
-          "precio": 5.5,
-          "unidad": "unidad",
-          "etiqueta": "Novedad",
-          "ingredientes": "Harina de **centeno** integral, harina de **trigo**, agua, masa madre, sal, alcaravea.",
-          "alergenos": [
-            "Gluten"
-          ],
-          "foto": null,
-          "fotoFicha": null
-        }
-      ]
-    },
-    {
-      "id": "palmeritas",
-      "nombre": "Palmeritas",
-      "productos": [
-        {
-          "id": "palmerita-clasica",
-          "nombre": "Palmerita clásica",
-          "descripcion": "Hojaldre de mantequilla caramelizado.",
-          "descripcionLarga": "Hojaldre de mantequilla caramelizado.",
-          "precio": 5.75,
-          "unidad": "¼ kg",
-          "etiqueta": null,
-          "ingredientes": "Hojaldre de **trigo** y **mantequilla**, azúcar, sal.",
-          "alergenos": [
-            "Gluten",
-            "Leche"
-          ],
-          "foto": null,
-          "fotoFicha": null
-        }
-      ]
-    }
-  ],
+  "aviso": {
+    "texto": "Panadería Rubicón - Las mejores palmeritas de Madrid Sur.",
+    "hasta": null
+  },
+  "catalogo": [],
   "equipo": [
     {
-      "id": "andres",
-      "nombre": "Andrés",
-      "puesto": "Maestro panadero",
-      "descripcion": "Lleva treinta años levantándose a las tres. Cuida la masa madre como si fuera suya, porque lo es.",
-      "foto": null
+      "id": "florencio",
+      "nombre": "Florencio",
+      "puesto": "CEO y maestro panadero",
+      "descripcion": "Al frente de Rubicón y con las manos en la masa, cuida cada elaboración.",
+      "foto": "imagenes/equipo/florencio.jpg"
     },
     {
-      "id": "lucia",
-      "nombre": "Lucía",
-      "puesto": "Pastelera",
-      "descripcion": "Responsable del hojaldre y de que las palmeras salgan siempre doradas.",
-      "foto": null
+      "id": "teresa",
+      "nombre": "Teresa",
+      "puesto": "Gerente en tienda",
+      "descripcion": "Coordina la tienda en el día a día, sin olvidar nunca un “Buenos días”.",
+      "foto": "imagenes/equipo/teresa.jpg"
+    },
+    {
+      "id": "sonia",
+      "nombre": "Sonia",
+      "puesto": "Encargada",
+      "descripcion": "Polivalente y siempre en movimiento, echa una mano donde haga falta.",
+      "foto": "imagenes/equipo/sonia.jpg"
+    },
+    {
+      "id": "miguel",
+      "nombre": "Miguel",
+      "puesto": "Panadero oficial de 1ª",
+      "descripcion": "Desde bien temprano, con las manos en la masa dando vida a nuestros panes.",
+      "foto": "imagenes/equipo/miguel.jpg"
+    },
+    {
+      "id": "alejandro",
+      "nombre": "Alejandro",
+      "puesto": "Ayudante y Redes",
+      "descripcion": "Siempre dispuesto a ayudar y a compartir nuestro día a día en redes.",
+      "foto": "imagenes/equipo/alejandro.jpg"
+    },
+    {
+      "id": "yolanda",
+      "nombre": "Yolanda",
+      "puesto": "Dependienta",
+      "descripcion": "Te ayuda a elegir los productos y le encanta organizar los pedidos.",
+      "foto": "imagenes/equipo/yolanda.jpg"
+    },
+    {
+      "id": "vivi",
+      "nombre": "Vivi",
+      "puesto": "Dependienta",
+      "descripcion": "Su ayuda marca la diferencia en los momentos de más movimiento.",
+      "foto": "imagenes/equipo/vivi.jpg"
     }
   ],
   "resenas": {
     "valoracion": 4.8,
-    "total": 312,
-    "urlEscribir": "https://search.google.com/local/writereview?placeid=EJEMPLO",
-    "urlTodas": "https://www.google.com/maps/search/Panader%C3%ADa+Rubic%C3%B3n",
+    "total": 345,
+    "urlEscribir": "https://search.google.com/local/writereview?placeid=ChIJgQiyRwqLQQ0RtS9eevAwssE",
+    "urlTodas": "https://www.google.com/maps/place/?q=place_id:ChIJgQiyRwqLQQ0RtS9eevAwssE",
     "lista": [
       {
-        "autor": "Marta G.",
+        "autor": "Ander Varela",
         "puntuacion": 5,
-        "texto": "El pan de masa madre aguanta tres días como recién hecho. Y siempre te atienden con una sonrisa.",
-        "publicadaEn": "2026-09-26T09:00:00Z"
+        "texto": "Un diez de sitio. Si venís tenéis que probar las palmeritas sí o sí, las mejores que he comido nunca. Las de Kinder y las de Fondant espectaculares, volveré seguro.",
+        "publicadaEn": "2026-09-03T13:25:34.998440710Z"
       },
       {
-        "autor": "Javier R.",
-        "puntuacion": 4,
-        "texto": "El pan es de lo mejor que he probado en Madrid y las palmeritas son un vicio. Le quito una estrella porque los sábados por la mañana se forma bastante cola.",
-        "publicadaEn": "2026-09-08T09:00:00Z"
+        "autor": "Eugenio chimeno chimeno",
+        "puntuacion": 5,
+        "texto": "Establecimiento que he conocido por casualidad al ir a visita médica.\nTiene una amplia variedad de productos de alta calidad, buen precio y atención inmejorable.\nRecomiendo los hojaldres y Palmeritas, el resto no lo he podido probar, pero tiene una pinta genial....alta demanda también de sus empanadas.\nMe \"sacrificaré\" y probaré alguna cosa mas",
+        "publicadaEn": "2026-05-28T20:54:03.993555383Z"
+      },
+      {
+        "autor": "SalinaStyle",
+        "puntuacion": 5,
+        "texto": "Increíbles palmeritas hechas en la propia pastelería.\nLas chicas muy simpáticas, me explicó como las hacían y los premios que habían ganado estos años.\nTotalmente merecido.\n\nEnhorabuena a todos.",
+        "publicadaEn": "2026-05-16T12:46:06.338469341Z"
+      },
+      {
+        "autor": "V GP",
+        "puntuacion": 5,
+        "texto": "Mi obrador favorito!!! Todo artesanal, la calidad es de diez: las palmeritas son adictivas, las empanadas están espectaculares y el pan es auténtico, de los que ya no se encuentran. Se nota la mano de Teresa y su marido, que cuidan cada detalle del producto. Además, la atención de Yolanda y Sonia es maravillosa; son súper amables y profesionales, siempre te reciben con una sonrisa.\nDejo unas fotos de las joyas que me llevé.\"",
+        "publicadaEn": "2026-02-06T06:46:27.516023658Z"
+      },
+      {
+        "autor": "victoria garcia",
+        "puntuacion": 5,
+        "texto": "Llevamos comprando el pan, bollitos y empanadas desde que abrieron. La calidad es superior. Hace poco celebré mi cumpleaños y qué mejor que un buen roscón de nata. Todo un éxito! Esponjoso, con sabor y la nata es exquisita. Además del detalle sorpresa 💖",
+        "publicadaEn": "2025-12-19T10:15:09.781404262Z"
       }
     ]
   },
@@ -171,15 +168,19 @@
     "direccion": "Calle San José, 12",
     "localidad": "Fuenlabrada (Madrid)",
     "telefono": {
-      "texto": "+34 634 18 77 47",
+      "texto": "634187747",
       "enlace": "tel:+34634187747"
     },
     "whatsapp": {
       "enlace": "https://wa.me/34634187747"
     },
-    "email": "",
-    "redes": {},
-    "urlMapa": "https://www.google.com/maps?q=Calle%20San%20Jos%C3%A9%2012%2C%20Fuenlabrada&z=16&output=embed",
-    "urlComoLlegar": "https://www.google.com/maps/dir/?api=1&destination=Calle%20San%20Jos%C3%A9%2012%2C%20Fuenlabrada"
+    "email": "contacto@panaderiarubicon.es",
+    "redes": {
+      "instagram": "https://www.instagram.com/rubiconpanaderia/",
+      "facebook": "https://www.facebook.com/share/1DsLQrUpTD/",
+      "tiktok": "https://www.tiktok.com/@rubiconpanaderia"
+    },
+    "urlMapa": "https://www.google.com/maps?q=Calle%20San%20Jos%C3%A9%2C%2012%20Fuenlabrada%2C%20Madrid&z=16&output=embed",
+    "urlComoLlegar": "https://www.google.com/maps/place/RUBICÓN+Obrador+de+Pan+-+Especialidad+en+Palmeras+de+Chocolate/@40.2856566,-3.8008116,17z/data=!4m14!1m7!3m6!1s0xd418b0a47b20881:0xc1b230f07a5e2fb5!2sRUBICÓN+Obrador+de+Pan+-+Especialidad+en+Palmeras+de+Chocolate!8m2!3d40.2856566!4d-3.8008116!16s%2Fg%2F11cmfyd9l9!3m5!1s0xd418b0a47b20881:0xc1b230f07a5e2fb5!8m2!3d40.2856566!4d-3.8008116!16s%2Fg%2F11cmfyd9l9?entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D"
   }
 }
