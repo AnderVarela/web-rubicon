@@ -1623,11 +1623,11 @@
       "foto": "imagenes/equipo/miguel.jpg"
     },
     {
-      "id": "iolanda",
-      "nombre": "Iolanda",
+      "id": "yolanda",
+      "nombre": "Yolanda",
       "puesto": "Dependienta",
       "descripcion": "Siempre dispuesta a recibir y a ayudar a elegir los productos. Le encanta organizar todos los pedidos.",
-      "foto": null
+      "foto": "imagenes/equipo/yolanda.jpg"
     },
     {
       "id": "vivi",
