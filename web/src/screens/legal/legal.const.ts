@@ -1,6 +1,6 @@
 import { LegalDocumentId } from '@screens/components/legal-nav';
 
-export const LEGAL_UPDATED_AT = '2026-10-01';
+export const LEGAL_UPDATED_AT = '2026-12-19';
 export const LEGAL_MAIN_ID = 'documento';
 
 export const LEGAL_MESSAGES = {
@@ -70,7 +70,7 @@ export const LEGAL_DOCUMENT_CONTENT: Record<LegalDocumentId, LegalDocumentData> 
     titleId: `${PRIVACY}.title`,
     sections: [
       section(PRIVACY, 1),
-      section(PRIVACY, 2, 1, {
+      section(PRIVACY, 2, 2, {
         head: [`${PRIVACY}.table.channel`, `${PRIVACY}.table.data`, `${PRIVACY}.table.purpose`, `${PRIVACY}.table.retention`],
         rows: [
           [m(`${PRIVACY}.table.email`), m(`${PRIVACY}.table.emailData`), m(`${PRIVACY}.table.reply`), m(`${PRIVACY}.table.months12`)],
