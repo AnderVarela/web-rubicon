@@ -1588,16 +1588,9 @@
   ],
   "equipo": [
     {
-      "id": "alejandro",
-      "nombre": "Alejandro",
-      "puesto": "Ayudante y Redes",
-      "descripcion": "Siempre dispuesto a echar una mano donde haga falta. Además de compartir nuestro día a día en las redes.",
-      "foto": "imagenes/equipo/alejandro.jpg"
-    },
-    {
       "id": "florencio",
       "nombre": "Florencio",
-      "puesto": "Gerente y Maestro panadero",
+      "puesto": "CEO y maestro panadero",
       "descripcion": "Aunque esté al frente de Rubicón, da forma a la masa y cuida la presencia de cada elaboración.",
       "foto": "imagenes/equipo/florencio.jpg"
     },
@@ -1618,9 +1611,16 @@
     {
       "id": "miguel",
       "nombre": "Miguel",
-      "puesto": "Panadero",
+      "puesto": "Panadero oficial",
       "descripcion": "Desde bien temprano Miguel ya está con las manos en la masa, dando vida a cada uno de nuestros panes.",
       "foto": "imagenes/equipo/miguel.jpg"
+    },
+    {
+      "id": "alejandro",
+      "nombre": "Alejandro",
+      "puesto": "Ayudante y Redes",
+      "descripcion": "Siempre dispuesto a echar una mano donde haga falta. Además de compartir nuestro día a día en las redes.",
+      "foto": "imagenes/equipo/alejandro.jpg"
     },
     {
       "id": "yolanda",
