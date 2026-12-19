@@ -3,15 +3,12 @@ import { Logo, LogoAlign, LogoVariant } from '@components/logo';
 import styles from './photo.module.css';
 import { DEFAULT_PHOTO_RATIO, DEFAULT_PHOTO_TONE, PhotoRatio, PhotoTone } from './photo.const';
 import { getPhotoClassName } from './photo.helper';
-
-export interface PhotoSource {
-  type: string;
-  srcSet: string;
-}
+import type { PhotoSource } from './photo.types';
 
 export interface PhotoProps {
   src: string | null;
   sources?: PhotoSource[];
+  preview?: string | null;
   sizes?: string;
   priority?: boolean;
   alt: string;
@@ -27,6 +24,7 @@ export interface PhotoProps {
 export const Photo = ({
   src,
   sources = [],
+  preview,
   sizes,
   priority,
   alt,
@@ -54,6 +52,9 @@ export const Photo = ({
 
   return (
     <span className={getPhotoClassName(styles, { ratio, tone, zoomed, className })}>
+      {image && preview && !loaded && (
+        <span aria-hidden="true" className={styles.preview} style={{ backgroundImage: `url(${preview})` }} />
+      )}
       {image && sources.length > 0 && (
         <picture>
           {sources.map((source) => (

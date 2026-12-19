@@ -63,8 +63,27 @@ const preloadHeroPhoto = (): Plugin => ({
   },
 });
 
+// En los tests no hace falta generar de verdad las variantes de cada foto (son más de cien):
+// se sustituyen por un resultado con la misma forma que el de vite-imagetools.
+const IMAGETOOLS_QUERY = /\.(?:jpe?g|png|webp|avif)\?(.*)$/;
+
+const fakeImagetools = (): Plugin => ({
+  name: 'rubicon-fake-imagetools',
+  enforce: 'pre',
+  load(id) {
+    const query = id.match(IMAGETOOLS_QUERY)?.[1];
+    if (query === undefined) return null;
+    const file = `/${path.basename(id.split('?')[0])}`;
+    if (query.includes('inline')) return `export default 'data:image/webp;base64,${Buffer.from(file).toString('base64')}';`;
+    if (query.includes('as=picture')) {
+      return `export default ${JSON.stringify({ sources: { avif: `${file}.avif 320w`, jpg: `${file} 320w` }, img: { src: file, w: 320, h: 320 } })};`;
+    }
+    return null;
+  },
+});
+
 export default defineConfig({
-  plugins: [react(), imagetools(), staticPages(), preloadHeroPhoto()],
+  plugins: [react(), process.env.VITEST ? fakeImagetools() : imagetools(), staticPages(), preloadHeroPhoto()],
   resolve: {
     alias: {
       '@components': src('components'),

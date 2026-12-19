@@ -12,3 +12,6 @@ export const PRODUCT_SHEET_MESSAGES = {
 } as const;
 
 export const BOLD_MARK = '**';
+
+// La ficha ocupa todo el ancho en móvil y un panel lateral de 560 px en escritorio.
+export const PRODUCT_SHEET_PHOTO_SIZES = '(min-width: 1024px) 560px, 100vw';

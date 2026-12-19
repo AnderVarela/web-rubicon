@@ -13,7 +13,7 @@ import { AllergenList } from '@screens/home/components/allergen-list';
 import { getTagTone } from '@screens/home/components/product-card';
 import { ProductPrice, ProductPriceLayout } from '@screens/home/components/product-price';
 import styles from './product-sheet.module.css';
-import { PRODUCT_SHEET_ALLERGENS_ID, PRODUCT_SHEET_MESSAGES, PRODUCT_SHEET_TITLE_ID } from './product-sheet.const';
+import { PRODUCT_SHEET_ALLERGENS_ID, PRODUCT_SHEET_MESSAGES, PRODUCT_SHEET_PHOTO_SIZES, PRODUCT_SHEET_TITLE_ID } from './product-sheet.const';
 import { buildWhatsappLink, parseIngredients } from './product-sheet.helper';
 
 export interface ProductSheetProps {
@@ -31,6 +31,8 @@ export const ProductSheet = ({ product, categoryName, onClose }: ProductSheetPro
   const [shown, setShown] = useState(product);
   if (product && product !== shown) setShown(product);
 
+  const photo = shown && resolvePhoto(shown.fotoFicha);
+
   return (
     <Dialog
       open={Boolean(product)}
@@ -47,7 +49,15 @@ export const ProductSheet = ({ product, categoryName, onClose }: ProductSheetPro
             </Text>
             <IconButton ref={closeRef} icon={IconName.CLOSE} label={formatMessage({ id: PRODUCT_SHEET_MESSAGES.close })} onClick={onClose} />
           </div>
-          <Photo src={resolvePhoto(shown.fotoFicha)} alt={shown.nombre} ratio={PhotoRatio.LANDSCAPE} eager>
+          <Photo
+            src={photo?.src ?? null}
+            sources={photo?.sources}
+            preview={photo?.preview}
+            sizes={PRODUCT_SHEET_PHOTO_SIZES}
+            alt={shown.nombre}
+            ratio={PhotoRatio.LANDSCAPE}
+            eager
+          >
             {shown.etiqueta && <Tag label={shown.etiqueta} tone={getTagTone(shown.etiqueta)} className={styles.tag} />}
           </Photo>
           <div className={styles.body}>
