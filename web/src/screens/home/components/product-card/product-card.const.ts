@@ -1,8 +1,6 @@
 import { TagTone } from '@components/tag';
 
-export const PRODUCT_CARD_MESSAGES = { label: 'product.cardLabel' } as const;
-
-export const NO_TAG = 'none';
+export const PRODUCT_CARD_MESSAGES = { detail: 'product.cardDetail' } as const;
 
 // Color de cada etiqueta según el diseño; el resto, tono neutro.
 export const TAG_TONES: Record<string, TagTone> = {

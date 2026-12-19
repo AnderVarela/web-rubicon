@@ -3,11 +3,12 @@ import { Icon, IconName, IconSize } from '@components/icon';
 import { Photo, preloadPhoto } from '@components/photo';
 import { Tag } from '@components/tag';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
+import { VisuallyHidden } from '@components/visually-hidden';
 import { resolvePhoto, type Producto } from '@/content';
-import { ProductPrice, getPriceSentence } from '@screens/home/components/product-price';
+import { ProductPrice } from '@screens/home/components/product-price';
 import { PRODUCT_SHEET_PHOTO_SIZES } from '@screens/home/components/product-sheet/product-sheet.const';
 import styles from './product-card.module.css';
-import { NO_TAG, PRODUCT_CARD_MESSAGES, PRODUCT_CARD_PHOTO_SIZES } from './product-card.const';
+import { PRODUCT_CARD_MESSAGES, PRODUCT_CARD_PHOTO_SIZES } from './product-card.const';
 import { getTagTone } from './product-card.helper';
 
 export interface ProductCardProps {
@@ -16,11 +17,7 @@ export interface ProductCardProps {
 }
 
 export const ProductCard = ({ product, onOpen }: ProductCardProps) => {
-  const intl = useIntl();
-  const label = intl.formatMessage(
-    { id: PRODUCT_CARD_MESSAGES.label },
-    { name: product.nombre, price: getPriceSentence(product, intl), tag: product.etiqueta ?? NO_TAG },
-  );
+  const { formatMessage } = useIntl();
 
   const photo = resolvePhoto(product.foto);
   // Al pasar el ratón, enfocar o tocar la tarjeta, la foto de la ficha ya va de camino.
@@ -29,7 +26,6 @@ export const ProductCard = ({ product, onOpen }: ProductCardProps) => {
   return (
     <button
       type="button"
-      aria-label={label}
       className={styles.productCard}
       onClick={() => onOpen(product)}
       onPointerEnter={preloadSheetPhoto}
@@ -60,6 +56,8 @@ export const ProductCard = ({ product, onOpen }: ProductCardProps) => {
           {product.descripcion}
         </Text>
       </span>
+      {/* El nombre accesible es el texto visible de la tarjeta (WCAG 2.5.3) más esta pista. */}
+      <VisuallyHidden>{formatMessage({ id: PRODUCT_CARD_MESSAGES.detail })}</VisuallyHidden>
     </button>
   );
 };

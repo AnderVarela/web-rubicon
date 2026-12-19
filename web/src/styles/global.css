@@ -115,3 +115,19 @@ button {
     transition-duration: 0.01ms;
   }
 }
+
+/* «Detener animaciones» del pie (WCAG 2.2.2): lo mismo que reducir movimiento en el sistema,
+   pero forzado, para ganar a las animaciones de cada componente. */
+:root[data-motion='paused'] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion='paused'] *,
+:root[data-motion='paused'] *::before,
+:root[data-motion='paused'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}

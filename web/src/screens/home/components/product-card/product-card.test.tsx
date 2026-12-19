@@ -33,26 +33,25 @@ const zamburinas: Producto = {
 };
 
 describe('ProductCard', () => {
-  it('describe el producto con su precio y abre la ficha al pulsarlo', async () => {
+  it('se nombra con su texto visible y abre la ficha al pulsarla', async () => {
     const user = userEvent.setup();
     const onOpen = vi.fn();
     renderWithProviders(<ProductCard product={masaMadre} onOpen={onOpen} />);
 
-    const card = screen.getByRole('button', { name: new RegExp(`^${masaMadre.nombre}, 4,20`) });
-    expect(screen.getByText(masaMadre.descripcion)).toBeInTheDocument();
+    // jsdom no separa con espacios los bloques; el navegador sí («Pan de masa madre 4,20 € …»).
+    const card = screen.getByRole('button', { name: new RegExp(`^${masaMadre.nombre}\\s*4,20`) });
+    expect(card).toHaveAccessibleName(expect.stringContaining(masaMadre.descripcion));
+    expect(card).toHaveAccessibleName(expect.stringMatching(new RegExp(`${t('product.cardDetail')}$`)));
 
     await user.click(card);
     expect(onOpen).toHaveBeenCalledWith(masaMadre);
   });
 
-  it('anuncia «consultar precio» y la etiqueta cuando el producto no tiene precio', () => {
+  it('incluye en el nombre «Consultar en tienda» y la etiqueta tal como se ven', () => {
     renderWithProviders(<ProductCard product={zamburinas} onOpen={vi.fn()} />);
 
-    expect(
-      screen.getByRole('button', {
-        name: t('product.cardLabel', { name: zamburinas.nombre, price: t('product.cardPriceAsk'), tag: zamburinas.etiqueta! }),
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(zamburinas.etiqueta!)).toBeInTheDocument();
+    const card = screen.getByRole('button', { name: new RegExp(zamburinas.nombre) });
+    expect(card).toHaveAccessibleName(expect.stringContaining(zamburinas.etiqueta!));
+    expect(card).toHaveAccessibleName(expect.stringMatching(new RegExp(`${t('price.ask')}\\s*${t('price.askNote')}`)));
   });
 });
