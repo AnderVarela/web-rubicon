@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
+import { MOTION_STORAGE_KEY } from '@hooks/use-motion-preference';
 import { CookieSettings } from '@screens/components/cookie-settings';
 import { LegalNav } from './legal-nav';
 
@@ -26,5 +27,20 @@ describe('LegalNav', () => {
     await user.click(screen.getByRole('button', { name: t('cookies.configure') }));
 
     expect(screen.getByRole('dialog', { name: t('cookies.dialogTitle') })).toBeInTheDocument();
+  });
+
+  it('detiene las animaciones de la web y recuerda la elección', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<LegalNav />);
+
+    await user.click(screen.getByRole('button', { name: t('motion.pause') }));
+
+    expect(document.documentElement).toHaveAttribute('data-motion', 'paused');
+    expect(window.localStorage.getItem(MOTION_STORAGE_KEY)).not.toBeNull();
+
+    await user.click(screen.getByRole('button', { name: t('motion.resume') }));
+
+    expect(document.documentElement).not.toHaveAttribute('data-motion');
+    expect(window.localStorage.getItem(MOTION_STORAGE_KEY)).toBeNull();
   });
 });

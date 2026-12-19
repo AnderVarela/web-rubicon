@@ -22,4 +22,6 @@ export const LEGAL_DOCUMENTS: LegalDocumentLink[] = [
 export const LEGAL_NAV_MESSAGES = {
   label: 'footer.legal',
   configure: 'cookies.configure',
+  motionPause: 'motion.pause',
+  motionResume: 'motion.resume',
 } as const;

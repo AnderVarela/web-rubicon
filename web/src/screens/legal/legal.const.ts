@@ -99,6 +99,6 @@ export const LEGAL_DOCUMENT_CONTENT: Record<LegalDocumentId, LegalDocumentData> 
   },
   [LegalDocumentId.ACCESSIBILITY]: {
     titleId: `${ACCESSIBILITY}.title`,
-    sections: [section(ACCESSIBILITY, 1), section(ACCESSIBILITY, 2), section(ACCESSIBILITY, 3), section(ACCESSIBILITY, 4)],
+    sections: [section(ACCESSIBILITY, 1, 2), section(ACCESSIBILITY, 2), section(ACCESSIBILITY, 3), section(ACCESSIBILITY, 4)],
   },
 };
