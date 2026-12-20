@@ -1,14 +1,24 @@
 /// <reference types="vitest/config" />
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { imagetools } from 'vite-imagetools';
 import { LEGAL_DOCUMENTS } from './src/screens/components/legal-nav/legal-nav.const';
 import { HERO_PHOTO_SIZES } from './src/screens/home/components/hero/hero.const';
+import messages from './src/i18n/messages/es.json';
 
 const src = (dir = '') => path.resolve(import.meta.dirname, 'src', dir);
 const contenido = path.resolve(import.meta.dirname, '..', 'contenido');
+
+// Al compartir una página legal, la vista previa muestra su propia URL y su título.
+const SITE_URL = 'https://panaderiarubicon.es';
+const withPagePreview = (html: string, pagePath: string, messageId: string) => {
+  const title = `${messages[`${messageId}.title` as keyof typeof messages]} · Panadería Rubicón`;
+  return html
+    .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${SITE_URL}${pagePath}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`);
+};
 
 // Hosting estático: una página HTML por cada URL legal y un 404.html para el resto.
 const staticPages = (): Plugin => ({
@@ -17,10 +27,11 @@ const staticPages = (): Plugin => ({
   closeBundle() {
     const dist = path.resolve(import.meta.dirname, 'dist');
     const index = path.join(dist, 'index.html');
+    const html = readFileSync(index, 'utf8');
     for (const document of LEGAL_DOCUMENTS) {
       const folder = path.join(dist, document.path);
       mkdirSync(folder, { recursive: true });
-      copyFileSync(index, path.join(folder, 'index.html'));
+      writeFileSync(path.join(folder, 'index.html'), withPagePreview(html, document.path, document.messageId));
     }
     copyFileSync(index, path.join(dist, '404.html'));
   },
