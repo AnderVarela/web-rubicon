@@ -8,7 +8,7 @@ describe('HeroSeal', () => {
     const { container } = renderWithProviders(<HeroSeal line={CONTENT.portada.linea} />);
 
     expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
-    expect(container).toHaveTextContent(getSealText(CONTENT.portada.linea).trim());
+    expect(container.textContent).toBe(getSealText(CONTENT.portada.linea));
   });
 
   it('enlaza el texto con su propio círculo aunque haya varios sellos en la página', () => {

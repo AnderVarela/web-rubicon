@@ -1,6 +1,6 @@
 {
   "app.title": "Panadería Rubicón · Delicadamente pan",
-  "app.description": "Horno artesano en Fuenlabrada. Pan de masa madre, palmeritas y empanadas hechas cada mañana.",
+  "app.description": "Obrador artesano en Fuenlabrada. Pan de masa madre, palmeritas y empanadas hechas cada mañana.",
   "common.close": "Cerrar",
   "common.menu": "Menú",
   "common.loading": "Cargando…",
@@ -34,7 +34,7 @@
   "days.domingo": "domingo",
   "notice.close": "Cerrar aviso",
   "header.call": "Llamar al {phone}",
-  "hero.intro": "Somos un horno artesano donde elaboramos cada día nuestros panes y palmeritas, con dedicación y manteniendo la esencia de la panadería tradicional. Un negocio familiar donde la artesanía y el trato cercano van de la mano.",
+  "hero.intro": "Somos un obrador artesano donde elaboramos cada día nuestros panes y palmeritas, con dedicación y manteniendo la esencia de la panadería tradicional. Un negocio familiar donde la artesanía y el trato cercano van de la mano.",
   "hero.ctaCatalog": "Ver nuestro pan",
   "hero.ctaDirections": "Cómo llegar",
   "hero.today": "Hoy",
