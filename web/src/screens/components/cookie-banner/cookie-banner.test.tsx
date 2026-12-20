@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONSENT_STORAGE_KEY, ConsentChoice } from '@hooks/use-consent';
+import { ConsentChoice, readStoredChoice } from '@hooks/use-consent';
 import { CookieBanner } from './cookie-banner';
 
 describe('CookieBanner', () => {
@@ -14,7 +14,7 @@ describe('CookieBanner', () => {
     await user.click(screen.getByRole('button', { name: t('cookies.accept') }));
 
     expect(banner).not.toBeInTheDocument();
-    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe(ConsentChoice.ALL);
+    expect(readStoredChoice(window.localStorage)).toBe(ConsentChoice.ALL);
   });
 
   it('permite rechazar con un solo clic y no vuelve a preguntar', async () => {
@@ -22,7 +22,7 @@ describe('CookieBanner', () => {
     const { unmount } = renderWithProviders(<CookieBanner />);
 
     await user.click(screen.getByRole('button', { name: t('cookies.reject') }));
-    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe(ConsentChoice.TECHNICAL);
+    expect(readStoredChoice(window.localStorage)).toBe(ConsentChoice.TECHNICAL);
     unmount();
 
     renderWithProviders(<CookieBanner />);

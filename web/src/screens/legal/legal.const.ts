@@ -1,6 +1,6 @@
 import { LegalDocumentId } from '@screens/components/legal-nav';
 
-export const LEGAL_UPDATED_AT = '2026-12-19';
+export const LEGAL_UPDATED_AT = '2026-12-20';
 export const LEGAL_MAIN_ID = 'documento';
 
 export const LEGAL_MESSAGES = {
@@ -71,13 +71,14 @@ export const LEGAL_DOCUMENT_CONTENT: Record<LegalDocumentId, LegalDocumentData> 
     sections: [
       section(PRIVACY, 1),
       section(PRIVACY, 2, 2, {
-        head: [`${PRIVACY}.table.channel`, `${PRIVACY}.table.data`, `${PRIVACY}.table.purpose`, `${PRIVACY}.table.retention`],
+        head: [`${PRIVACY}.table.channel`, `${PRIVACY}.table.data`, `${PRIVACY}.table.purpose`, `${PRIVACY}.table.legalBasis`, `${PRIVACY}.table.retention`],
         rows: [
-          [m(`${PRIVACY}.table.email`), m(`${PRIVACY}.table.emailData`), m(`${PRIVACY}.table.reply`), m(`${PRIVACY}.table.months12`)],
-          [m(`${PRIVACY}.table.whatsapp`), m(`${PRIVACY}.table.whatsappData`), m(`${PRIVACY}.table.reply`), m(`${PRIVACY}.table.months12`)],
+          [m(`${PRIVACY}.table.email`), m(`${PRIVACY}.table.emailData`), m(`${PRIVACY}.table.reply`), m(`${PRIVACY}.table.consent`), m(`${PRIVACY}.table.months12`)],
+          [m(`${PRIVACY}.table.whatsapp`), m(`${PRIVACY}.table.whatsappData`), m(`${PRIVACY}.table.reply`), m(`${PRIVACY}.table.consent`), m(`${PRIVACY}.table.months12`)],
         ],
       }),
-      section(PRIVACY, 3),
+      section(PRIVACY, 3, 2),
+      section(PRIVACY, 4),
     ],
   },
   [LegalDocumentId.COOKIES]: {
