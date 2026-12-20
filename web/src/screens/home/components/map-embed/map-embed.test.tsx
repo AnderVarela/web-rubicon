@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, t } from '@test/render-with-providers';
 import { CONTENT } from '@/content';
-import { CONSENT_STORAGE_KEY, ConsentChoice, consentStore } from '@hooks/use-consent';
+import { CONSENT_STORAGE_KEY, ConsentChoice, readStoredChoice, consentStore } from '@hooks/use-consent';
 import { MapEmbed } from './map-embed';
 import { MAP_LOAD_TIMEOUT_MS } from './map-embed.const';
 
@@ -24,7 +24,7 @@ describe('MapEmbed', () => {
     await user.click(screen.getByRole('button', { name: t('map.load') }));
     const map = screen.getByTitle(t('map.title'));
     expect(map).toHaveAttribute('src', CONTENT.contacto.urlMapa);
-    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBe(ConsentChoice.ALL);
+    expect(readStoredChoice(window.localStorage)).toBe(ConsentChoice.ALL);
 
     fireEvent.load(map);
     expect(screen.getByText(t('map.loaded'))).toBeInTheDocument();
