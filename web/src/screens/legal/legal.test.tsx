@@ -11,7 +11,7 @@ describe('Legal', () => {
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5);
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(document.title).toBe(t('legal.pageTitle', { title: t('legal.cookies.title') }));
-    expect(screen.getByText(t('legal.updated', { date: '19 de diciembre de 2026' }))).toBeInTheDocument();
+    expect(screen.getByText(t('legal.updated', { date: '20 de diciembre de 2026' }))).toBeInTheDocument();
   });
 
   it('desde una página legal se puede volver a cualquier sección de la portada', () => {
