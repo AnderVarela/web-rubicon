@@ -147,6 +147,17 @@
         "motivo": "Descanso"
       },
       {
+        "fecha": "2026-12-27",
+        "abierto": true,
+        "horario": [
+          {
+            "abre": "08:30",
+            "cierra": "14:30"
+          }
+        ],
+        "motivo": "Abrimos por Navidad"
+      },
+      {
         "fecha": "2027-01-01",
         "abierto": false,
         "motivo": "Año Nuevo"
