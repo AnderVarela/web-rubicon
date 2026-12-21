@@ -23,8 +23,11 @@
     <meta property="og:image:alt" content="Logo de Rubicón junto a estantes con pan recién hecho: pan y palmeritas hechos cada día en Fuenlabrada" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#fbf6ef" />
-    <!-- La web solo tiene diseño claro: evita que el modo oscuro del navegador invierta los colores. -->
-    <meta name="color-scheme" content="light" />
+    <!--
+      La web declara modo claro y oscuro, pero el oscuro es idéntico al claro (global.css).
+      Así algunos navegadores (Samsung Internet) no la oscurecen invirtiendo los colores.
+    -->
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/simbolo.svg" />
     <!--
       Imágenes de la primera pantalla: se piden a la vez que el JS en vez de esperar
