@@ -70,6 +70,37 @@
   --color-stone-light: #fff6e8;
   --color-mortar: #6a5242;
 
+  /* Dibujo del roscón */
+  --color-roscon-crust-1: #8e4a1f;
+  --color-roscon-crust-2: #c27637;
+  --color-roscon-crust-3: #e3a65e;
+  --color-roscon-crust-4: #c47736;
+  --color-roscon-crust-5: #874519;
+  --color-roscon-crust-top: #b05f25;
+  --color-roscon-crust-bottom: #b8692b;
+  --color-roscon-crust-light: #d88a43;
+  --color-roscon-gloss: #fff4e0;
+  --color-roscon-crumb-1: #f3d39e;
+  --color-roscon-crumb-2: #e9c084;
+  --color-roscon-crumb-hole: #d6a866;
+  --color-roscon-sugar: #f6e6cc;
+  --color-roscon-sugar-grain: #fff8ec;
+  --color-roscon-almond: #efd8b4;
+  --color-roscon-almond-line: #c69f72;
+  --color-roscon-fruit-red: #c42f36;
+  --color-roscon-fruit-green: #3f8a3a;
+  --color-roscon-fruit-orange: #e9822a;
+  --color-roscon-fruit-yellow: #f0b53a;
+  --color-roscon-fruit-shine: rgb(255 255 255 / 35%);
+  --color-roscon-shadow: rgb(59 42 32 / 30%);
+  --color-roscon-nata: #fffdf8;
+  --color-roscon-nata-line: #e6d8c2;
+  --color-roscon-crema: #f4cf6b;
+  --color-roscon-trufa: #4b2b1e;
+  --color-roscon-chocolate: #6e3f24;
+  --color-roscon-crema-tostada: #e0a04a;
+  --color-roscon-crema-chocolate: #7a4a2e;
+
   /* Mapa ilustrado */
   --color-map: #eadcc8;
   --color-map-park: #d9e3cf;
@@ -97,6 +128,8 @@
   --shadow-oven: 0 22px 52px rgb(59 42 32 / 26%);
   --shadow-oven-inner:
     inset 0 18px 30px -8px rgb(34 23 15 / 55%), inset 0 0 0 2px rgb(34 23 15 / 35%), inset 0 -10px 18px -10px rgb(34 23 15 / 40%);
+  --shadow-builder: 0 1px 2px rgb(59 42 32 / 6%), 0 24px 50px -30px rgb(59 42 32 / 45%);
+  --shadow-option: 0 1px 2px rgb(59 42 32 / 12%), 0 6px 14px -8px rgb(59 42 32 / 35%);
   --shadow-pin: 0 10px 24px -6px rgb(59 42 32 / 50%);
   --shadow-sheet: 0 30px 80px -20px rgb(34 23 15 / 50%);
 

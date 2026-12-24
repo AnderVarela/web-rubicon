@@ -116,13 +116,25 @@ export interface Portada {
   fotoTarjeta: FotoPath;
 }
 
+// Lo que se dibuja dentro del roscón.
+export type CapaRoscon = 'nata' | 'crema' | 'trufa' | 'chocolate' | 'crema-tostada' | 'crema-chocolate';
+
+export interface RellenoRoscon {
+  nombre: string;
+  capas: CapaRoscon[];
+}
+
 export interface Roscones {
   visible: boolean;
   titulo: string;
+  tituloDestacado: string;
   texto: string;
+  textoTamanos: string;
+  textoRellenos: string;
+  textoReserva: string;
   nota: string;
   tamanos: string[];
-  rellenos: string[];
+  rellenos: RellenoRoscon[];
 }
 
 export interface FotoInstagram {

@@ -19,8 +19,12 @@
   },
   "roscones": {
     "visible": true,
-    "titulo": "El roscón de Reyes, a tu gusto",
-    "texto": "Masa de azahar, fruta escarchada y almendra, como manda la tradición, en cuatro tamaños y siete rellenos. Los roscones no se reservan: ven a por el tuyo a la tienda.",
+    "titulo": "El roscón de Reyes,",
+    "tituloDestacado": "a tu gusto",
+    "texto": "Masa de azahar, fruta escarchada y almendra, como manda la tradición. Elige tamaño y relleno y mira cómo queda el tuyo.",
+    "textoTamanos": "tamaños, del rosquito al de kilo",
+    "textoRellenos": "rellenos, o solo, como siempre",
+    "textoReserva": "Sin reserva: ven a por el tuyo a la tienda",
     "nota": "Solo en temporada de Reyes.",
     "tamanos": [
       "Rosquito",
@@ -29,13 +33,48 @@
       "Kilo"
     ],
     "rellenos": [
-      "Solo",
-      "Nata",
-      "Crema",
-      "Trufa",
-      "Chocolate",
-      "Crema tostada y nata",
-      "Crema de chocolate y nata"
+      {
+        "nombre": "Solo",
+        "capas": []
+      },
+      {
+        "nombre": "Nata",
+        "capas": [
+          "nata"
+        ]
+      },
+      {
+        "nombre": "Crema",
+        "capas": [
+          "crema"
+        ]
+      },
+      {
+        "nombre": "Trufa",
+        "capas": [
+          "trufa"
+        ]
+      },
+      {
+        "nombre": "Chocolate",
+        "capas": [
+          "chocolate"
+        ]
+      },
+      {
+        "nombre": "Crema tostada y nata",
+        "capas": [
+          "crema-tostada",
+          "nata"
+        ]
+      },
+      {
+        "nombre": "Crema de chocolate y nata",
+        "capas": [
+          "crema-chocolate",
+          "nata"
+        ]
+      }
     ]
   },
   "catalogo": [
