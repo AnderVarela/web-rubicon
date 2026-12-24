@@ -69,3 +69,10 @@
   background: var(--color-background-subtle);
   font-weight: var(--font-weight-semibold);
 }
+
+/* El alto contraste del sistema quita fondos y sombras: lo elegido se marca con un borde. */
+@media (forced-colors: active) {
+  .selected {
+    border: 2px solid Highlight;
+  }
+}

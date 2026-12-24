@@ -138,6 +138,7 @@ button {
   }
 }
 
+/* Forzado: si no, ganan las duraciones de cada componente. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -146,14 +147,15 @@ button {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
-/* «Detener animaciones» del pie (WCAG 2.2.2): lo mismo que reducir movimiento en el sistema,
-   pero forzado, para ganar a las animaciones de cada componente. */
+/* «Detener animaciones» del pie (WCAG 2.2.2): lo mismo que reducir movimiento en el sistema. */
 :root[data-motion='paused'] {
   scroll-behavior: auto;
 }
