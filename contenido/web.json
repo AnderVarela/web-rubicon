@@ -54,7 +54,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-0.jpg",
           "fotoFicha": null
         },
         {
@@ -180,7 +180,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-9.jpg",
           "fotoFicha": null
         },
         {
@@ -194,7 +194,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-10.jpg",
           "fotoFicha": null
         },
         {
@@ -208,7 +208,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-11.jpg",
           "fotoFicha": null
         },
         {
@@ -250,7 +250,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-14.jpg",
           "fotoFicha": null
         },
         {
@@ -292,7 +292,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-17.jpg",
           "fotoFicha": null
         },
         {
@@ -432,7 +432,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-27.jpg",
           "fotoFicha": null
         },
         {
@@ -614,7 +614,7 @@
           "etiqueta": null,
           "ingredientes": null,
           "alergenos": null,
-          "foto": null,
+          "foto": "imagenes/productos/panes-40.jpg",
           "fotoFicha": null
         },
         {
@@ -629,6 +629,20 @@
           "ingredientes": null,
           "alergenos": null,
           "foto": null,
+          "fotoFicha": null
+        },
+        {
+          "id": "panes-42",
+          "nombre": "Pan de agua",
+          "nombreCompleto": "Pan de agua",
+          "descripcion": null,
+          "descripcionLarga": null,
+          "precio": null,
+          "unidad": null,
+          "etiqueta": null,
+          "ingredientes": null,
+          "alergenos": null,
+          "foto": "imagenes/productos/panes-42.jpg",
           "fotoFicha": null
         }
       ]
