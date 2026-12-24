@@ -1,14 +1,13 @@
 .home {
   --hero-offset-desktop: var(--size-header);
   --section-scroll-offset: 0px;
-
   min-height: 100vh;
   padding-bottom: var(--size-dock);
   background: var(--color-background-base);
 }
 
 .withBanner {
-  padding-bottom: 240px;
+  padding-bottom: 260px;
 }
 
 .top {
@@ -30,13 +29,19 @@
   .home,
   .withBanner {
     --section-scroll-offset: var(--size-header);
-
     padding-bottom: 0;
   }
 
   .withNotice {
     --hero-offset-desktop: calc(var(--size-header) + var(--size-notice));
     --section-scroll-offset: calc(var(--size-header) + var(--size-notice));
+  }
+
+  /* La portada llena la pantalla, con la cinta pegada al borde de abajo. */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
   }
 
   .top {

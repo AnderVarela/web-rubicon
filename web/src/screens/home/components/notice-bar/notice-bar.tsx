@@ -1,5 +1,5 @@
 import { useIntl } from 'react-intl';
-import { Icon, IconName, IconSize } from '@components/icon';
+import { Icon, IconName, IconSize, IconTone } from '@components/icon';
 import { IconButton, IconButtonVariant } from '@components/icon-button';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import styles from './notice-bar.module.css';
@@ -15,7 +15,7 @@ export const NoticeBar = ({ text, onClose }: NoticeBarProps) => {
 
   return (
     <div role="status" className={styles.noticeBar}>
-      <Icon name={IconName.INFO} size={IconSize.S} />
+      <Icon name={IconName.INFO} size={IconSize.S} tone={IconTone.INVERSE_ACCENT} />
       <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.CAPTION} tone={TypographyTone.INHERIT} className={styles.text}>
         {text}
       </Text>

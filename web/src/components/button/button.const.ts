@@ -1,12 +1,12 @@
 export enum ButtonVariant {
   PRIMARY = 'primary',
   SECONDARY = 'secondary',
-  OUTLINE = 'outline',
+  // Sobre fondo oscuro: relleno crema y solo contorno.
   INVERSE = 'inverse',
-  PLAIN = 'plain',
-  PLAIN_INVERSE = 'plainInverse',
+  OUTLINE_INVERSE = 'outlineInverse',
   LINK = 'link',
   LINK_INVERSE = 'linkInverse',
+  PLAIN_INVERSE = 'plainInverse',
 }
 
 export enum ButtonSize {

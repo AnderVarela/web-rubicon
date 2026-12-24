@@ -1,3 +1,3 @@
 export { ProductCard } from './product-card';
 export type { ProductCardProps } from './product-card';
-export { getTagTone } from './product-card.helper';
+export { ProductCardVariant } from './product-card.const';

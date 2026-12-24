@@ -52,6 +52,15 @@ if (!Element.prototype.scrollBy) {
   };
 }
 
+if (!('ResizeObserver' in window)) {
+  class ResizeObserverStub {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  Object.defineProperty(window, 'ResizeObserver', { value: ResizeObserverStub, writable: true, configurable: true });
+}
+
 if (!('IntersectionObserver' in window)) {
   class IntersectionObserverStub {
     observe() {}

@@ -24,32 +24,32 @@ describe('useSectionHash', () => {
   });
 
   it('cambia el ancla de la URL según la sección que se ve, sin llenar el historial', async () => {
-    const tops: Record<string, number> = { catalogo: 900, nosotros: 2000 };
+    const tops: Record<string, number> = { pan: 900, nosotros: 2000 };
     placeSections(tops);
     renderWithProviders(<Home />);
     await scrollPage();
     const historyLength = window.history.length;
 
-    tops.catalogo = -500;
+    tops.pan = -500;
     tops.nosotros = 100;
     await scrollPage();
     expect(window.location.hash).toBe('#nosotros');
 
     tops.nosotros = 2000;
-    tops.catalogo = 100;
+    tops.pan = 100;
     await scrollPage();
-    expect(window.location.hash).toBe('#catalogo');
+    expect(window.location.hash).toBe('#pan');
     expect(window.history.length).toBe(historyLength);
   });
 
   it('quita el ancla al volver arriba del todo, para recargar en la portada', async () => {
-    const tops: Record<string, number> = { catalogo: 100 };
+    const tops: Record<string, number> = { pan: 100 };
     placeSections(tops);
     renderWithProviders(<Home />);
     await scrollPage();
-    expect(window.location.hash).toBe('#catalogo');
+    expect(window.location.hash).toBe('#pan');
 
-    tops.catalogo = 900;
+    tops.pan = 900;
     await scrollPage();
 
     expect(window.location.hash).toBe('');

@@ -2,12 +2,21 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
   border-radius: 50%;
   font-family: var(--font-family-display);
-  font-size: var(--font-size-body-l);
   color: var(--color-text-primary);
+}
+
+.size-s {
+  width: 34px;
+  height: 34px;
+  font-size: var(--font-size-body-lead);
+}
+
+.size-m {
+  width: 44px;
+  height: 44px;
+  font-size: var(--font-size-title-xs);
 }
 
 .peach {

@@ -26,7 +26,7 @@ const mockViewport = (initial: boolean) => {
   };
 };
 
-const Layout = () => <p>{useMediaQuery(MEDIA_DESKTOP) ? t('common.menu') : t('common.close')}</p>;
+const Layout = () => <p>{useMediaQuery(MEDIA_DESKTOP) ? t('menu.open') : t('common.close')}</p>;
 
 describe('useMediaQuery', () => {
   it('cambia la composición cuando la ventana pasa a tamaño escritorio', () => {
@@ -35,13 +35,13 @@ describe('useMediaQuery', () => {
     expect(screen.getByText(t('common.close'))).toBeInTheDocument();
 
     act(() => resize(true));
-    expect(screen.getByText(t('common.menu'))).toBeInTheDocument();
+    expect(screen.getByText(t('menu.open'))).toBeInTheDocument();
   });
 
   it('empieza en escritorio si la ventana ya es grande', () => {
     mockViewport(true);
     renderWithProviders(<Layout />);
 
-    expect(screen.getByText(t('common.menu'))).toBeInTheDocument();
+    expect(screen.getByText(t('menu.open'))).toBeInTheDocument();
   });
 });

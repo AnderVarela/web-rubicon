@@ -1,31 +1,15 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(40px, 5vw, 80px);
+  gap: clamp(40px, 6vw, 104px);
   align-items: start;
 }
 
-.heading {
-  grid-column: 1 / -1;
-}
-
-.headingBar {
-  margin-bottom: 0;
-}
-
 .summary {
-  min-width: 0;
-}
-
-.listWrap {
-  min-width: 0;
-}
-
-.summary {
-  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
 }
 
 .rating {
@@ -56,31 +40,24 @@
   margin-top: var(--space-8);
 }
 
-.write {
-  padding: 0 var(--space-5);
-}
-
-.all {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
 .disclaimer {
   max-width: 40ch;
   margin-top: var(--space-7);
 }
 
-/* Cada card mide lo suyo: al pulsar «Leer más» solo crece la card pulsada. */
-.list {
-  align-items: start;
+.reviews {
+  min-width: 0;
 }
 
-.empty {
-  max-width: 40ch;
+.others {
+  margin-top: clamp(28px, 3vw, 40px);
 }
 
-/* Escritorio: mismo hueco entre cards en horizontal y en vertical, esté desplegada o no. */
+/* Cada tarjeta mide lo suyo: al pulsar «Leer más» solo crece la pulsada. */
+.row {
+  align-items: flex-start;
+}
+
 .columns {
   display: grid;
   grid-template-columns: repeat(var(--reviews-columns), minmax(0, 1fr));
@@ -95,18 +72,13 @@
   min-width: 0;
 }
 
-/* La card trae el ancho de la fila con scroll del móvil; en columna su alto lo marca el contenido. */
+/* La tarjeta trae el ancho de la fila del móvil; en columna, su alto lo marca el contenido. */
 .column > * {
   flex: none;
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .summary {
-    position: sticky;
-    top: calc(var(--section-scroll-offset, 0px) + 48px);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 }

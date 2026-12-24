@@ -8,7 +8,7 @@ describe('Legal', () => {
     renderWithProviders(<Legal documentId={LegalDocumentId.COOKIES} />);
 
     expect(screen.getByRole('heading', { level: 1, name: t('legal.cookies.title') })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5);
+    expect(within(screen.getByRole('main')).getAllByRole('heading', { level: 2 })).toHaveLength(5);
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(document.title).toBe(t('legal.pageTitle', { title: t('legal.cookies.title') }));
     expect(screen.getByText(t('legal.updated', { date: '20 de diciembre de 2026' }))).toBeInTheDocument();
@@ -18,7 +18,7 @@ describe('Legal', () => {
     renderWithProviders(<Legal documentId={LegalDocumentId.ACCESSIBILITY} />);
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: t('nav.catalog') })).toHaveAttribute('href', '/#catalogo');
+    expect(within(footer).getByRole('link', { name: t('nav.bread') })).toHaveAttribute('href', '/#pan');
     expect(screen.getByRole('link', { name: t('legal.back') })).toHaveAttribute('href', '/');
   });
 });

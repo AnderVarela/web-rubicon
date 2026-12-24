@@ -1,13 +1,14 @@
 .noticeBar {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
   min-height: var(--size-notice);
-  padding: 6px var(--space-2) 6px var(--space-5);
-  background: var(--color-background-inverse);
+  padding: 2px var(--space-2) 2px var(--space-5);
+  background: var(--color-background-deep);
   color: var(--color-text-inverse);
-  letter-spacing: 0.01em;
 }
 
 .text {
@@ -15,5 +16,6 @@
 }
 
 .close {
+  width: 40px;
   height: 36px;
 }

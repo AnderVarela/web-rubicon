@@ -1,0 +1,41 @@
+.marquee {
+  flex: none;
+  overflow: hidden;
+  border-block: 1px solid var(--color-line-marquee);
+  background: var(--color-background-deep);
+  color: var(--color-text-inverse);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding: clamp(12px, 1.8vh, 18px) 0;
+  animation: var(--animation-marquee) 180s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.phrase {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-7);
+  padding-right: var(--space-7);
+  font-family: var(--font-family-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-style: italic;
+  font-weight: var(--font-weight-light);
+  white-space: nowrap;
+}
+
+.symbol {
+  width: 18px;
+  color: var(--color-text-inverse-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

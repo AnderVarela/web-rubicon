@@ -15,7 +15,7 @@ export const StarRating = ({ value, label, size = StarRatingSize.S }: StarRating
       <Icon
         key={index}
         name={filled ? IconName.STAR_FILL : IconName.STAR}
-        size={size === StarRatingSize.M ? IconSize.M : IconSize.XS}
+        size={size === StarRatingSize.M ? IconSize.L : IconSize.S}
       />
     ))}
   </span>

@@ -6,14 +6,13 @@
 }
 
 .link {
+  color: inherit;
   text-decoration: none;
-  transition-property: transform, color, background-color;
-  transition-duration: var(--duration-base);
 }
 
 /* Cabecera de escritorio */
 .header .list {
-  gap: var(--space-1);
+  gap: 2px;
 }
 
 .header .link {
@@ -24,8 +23,7 @@
   padding: 0 var(--space-4);
   font-size: var(--font-size-body-ms);
   font-weight: var(--font-weight-medium);
-  letter-spacing: 0.01em;
-  color: var(--color-text-primary);
+  white-space: nowrap;
 }
 
 .header .current {
@@ -36,9 +34,9 @@
   position: absolute;
   left: var(--space-4);
   right: var(--space-4);
-  bottom: 6px;
-  height: 1px;
-  background: var(--color-line-strong);
+  bottom: 7px;
+  height: 1.5px;
+  background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s var(--ease-out-soft);
@@ -58,14 +56,13 @@
 .footer .link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 34px;
   font-size: var(--font-size-body-ms);
-  line-height: var(--line-height-base);
-  color: var(--color-text-inverse);
-  outline-color: var(--color-focus-ring-inverse);
+  color: var(--color-text-inverse-soft);
 }
 
 .footer .link:hover {
+  color: var(--color-text-inverse);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -73,7 +70,7 @@
 /* Menú móvil */
 .menu {
   flex: 1;
-  padding: var(--space-4) var(--space-5) 0;
+  padding: var(--space-3) var(--space-5) 0;
 }
 
 .menu .list {
@@ -84,11 +81,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  min-height: 76px;
+  min-height: 78px;
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--color-line-inverse);
-  color: var(--color-text-inverse);
-  outline-color: var(--color-focus-ring-inverse);
   animation: var(--animation-rise) 0.65s var(--ease-out-soft) backwards;
 }
 
@@ -108,29 +103,17 @@
   animation-delay: 260ms;
 }
 
-.number {
-  width: 22px;
-  font-size: var(--font-size-eyebrow);
-  color: var(--color-text-inverse-muted);
-  font-variant-numeric: tabular-nums;
-}
-
 .menu .label {
   flex: 1;
   font-family: var(--font-family-display);
-  font-size: clamp(36px, 10vw, 44px);
+  font-size: clamp(36px, 10vw, 46px);
   font-weight: var(--font-weight-light);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .menu .current .label {
   font-style: italic;
-}
-
-.here {
-  font-size: var(--font-size-eyebrow);
-  color: var(--color-text-inverse-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,6 +7,7 @@ export enum LogoVariant {
 export enum LogoTone {
   PRIMARY = 'primary',
   INVERSE = 'inverse',
+  INHERIT = 'inherit',
 }
 
 export enum LogoAlign {

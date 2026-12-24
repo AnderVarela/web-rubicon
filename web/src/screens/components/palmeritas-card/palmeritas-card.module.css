@@ -1,0 +1,61 @@
+.palmeritasCard {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 8px 14px;
+  border-radius: var(--radius-l);
+  text-decoration: none;
+  transform: rotate(var(--card-rotation, -3deg));
+  transition: transform 0.4s var(--ease-out-soft);
+  animation: card-drop 1s var(--ease-out-soft) 0.7s backwards;
+}
+
+.light {
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+}
+
+.ink {
+  background: var(--color-background-inverse);
+  box-shadow: var(--shadow-card-ink);
+  color: var(--color-text-inverse);
+}
+
+.palmeritasCard:hover {
+  transform: rotate(-1deg) translateY(-4px);
+}
+
+.photo {
+  border-radius: 14px;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 0 6px;
+}
+
+.title {
+  font-family: var(--font-family-display);
+  font-size: clamp(15px, 1.4vw, 19px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+@keyframes card-drop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palmeritasCard {
+    animation: none;
+  }
+}

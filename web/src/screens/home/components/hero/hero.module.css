@@ -1,189 +1,138 @@
 .hero {
-  z-index: 1;
-  padding: var(--hero-offset, 0px) 0 0;
+  padding: 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px);
+  gap: var(--space-10);
   align-items: center;
+  padding-top: var(--space-7);
+  padding-bottom: 80px;
 }
 
 .copy {
-  position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: var(--space-6);
+  min-width: 0;
 }
 
-/*
- * Entrada de la columna de texto: un solo movimiento continuo, no bloques
- * que aparecen uno detrás de otro. Recorrido corto (10px), escalonado de
- * 60ms y animaciones largas que se solapan: se lee como una ola suave.
- * El halo no se anima: es fondo y moverlo marca el escalón.
- */
-.copy > :not(.halo) {
-  animation: hero-rise 0.9s var(--ease-out-soft) backwards;
-  animation-delay: var(--hero-delay, 0ms);
+/* Entrada de la columna de texto, bloque a bloque. */
+.copy > * {
+  animation: var(--animation-rise) 0.9s var(--ease-out-soft) backwards;
 }
 
-.title {
-  --hero-delay: 60ms;
+.copy > :nth-child(1) {
+  animation-delay: 120ms;
 }
 
-.intro {
-  --hero-delay: 120ms;
+.copy > :nth-child(2) {
+  animation-delay: 210ms;
 }
 
-.pill {
-  --hero-delay: 180ms;
+.copy > :nth-child(3) {
+  animation-delay: 300ms;
 }
 
-.actions {
-  --hero-delay: 240ms;
-}
-
-.facts {
-  --hero-delay: 300ms;
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.halo {
-  position: absolute;
-  z-index: -1;
-  inset: -40px -56px -48px -56px;
-  background: var(--color-background-base);
-  filter: blur(32px);
-  pointer-events: none;
-}
-
-.eyebrow {
-  margin-bottom: var(--space-10);
-}
-
-.title {
-  width: min(100%, 460px);
+.copy > :nth-child(4) {
+  animation-delay: 390ms;
 }
 
 .intro {
-  width: min(100%, 460px);
-  margin-top: clamp(24px, 3vw, 36px);
-}
-
-.pill {
-  margin-top: var(--space-7);
+  max-width: 42ch;
+  margin-top: clamp(18px, 2.6vh, 32px);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  width: min(100%, 460px);
-  margin-top: var(--space-7);
-}
-
-.action {
-  flex: 1 1 170px;
-  white-space: nowrap;
+  margin-top: clamp(20px, 3vh, 36px);
 }
 
 .facts {
-  display: none;
-  width: min(100%, 420px);
-  margin: var(--space-8) 0 0;
-  border-top: 1px solid var(--color-line-strong);
-}
-
-.fact {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: center;
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-line);
+  margin-top: clamp(22px, 4vh, 52px);
 }
 
 .figure {
   position: relative;
-  margin: 0 calc(-1 * var(--page-gutter));
-  animation: var(--animation-fade) 0.9s ease-out 200ms backwards;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--space-3) 0 0;
 }
 
 .frame {
-  position: relative;
-  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background: var(--color-peach);
+  aspect-ratio: 6 / 7;
 }
 
+.seal {
+  position: absolute;
+  top: 46%;
+  right: -4px;
+  width: 96px;
+}
+
+.card {
+  left: -6px;
+  bottom: -28px;
+  width: 140px;
+}
+
+/* En escritorio la portada y la cinta llenan la pantalla (home.module.css): los tamaños dependen también del alto. */
 @media (min-width: 1024px) {
   .hero {
+    --hero-padding-top: clamp(14px, 2.4vh, 40px);
+    --hero-padding-bottom: clamp(52px, 7vh, 88px);
+    --font-size-hero: clamp(60px, min(7.2vw, 10.5vh), 104px);
+    /* 80 px: lo que ocupa la cinta de debajo. */
+    --hero-frame-height: max(
+      400px,
+      min(calc(100vh - var(--hero-offset-desktop, var(--size-header)) - 80px - var(--hero-padding-top) - var(--hero-padding-bottom)), 640px)
+    );
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
     padding-top: var(--hero-offset-desktop, var(--size-header));
   }
 
   .grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    padding-top: clamp(24px, 3vw, 40px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(48px, 6vw, 104px);
+    padding-top: var(--hero-padding-top);
+    padding-bottom: var(--hero-padding-bottom);
   }
 
-  .copy {
-    padding-top: 0;
-  }
-
-  .eyebrow {
-    margin-bottom: var(--space-9);
-  }
-
-  .title {
-    width: min(100%, 420px);
-  }
-
-  .intro,
-  .pill {
-    display: none;
-  }
-
-  .actions {
-    --hero-delay: 120ms;
-
-    width: min(100%, 420px);
-  }
-
-  .facts {
-    --hero-delay: 180ms;
-
-    display: block;
-  }
-
+  /* En pantallas bajas el arco se estrecha con el alto: más ancho cortaría el rótulo de la foto. */
   .figure {
-    margin: 0;
-    padding: clamp(10px, 1.4vw, 18px);
-    background: var(--color-background-subtle);
+    justify-self: end;
+    width: min(100%, calc(var(--hero-frame-height) * 0.8 + var(--space-10)));
+    padding: 0 0 0 var(--space-10);
   }
 
   .frame {
     aspect-ratio: auto;
-    height: min(calc(100vh - 250px), 680px);
+    height: var(--hero-frame-height);
+  }
+
+  .seal {
+    top: 47%;
+    right: -28px;
+    width: clamp(112px, 9vw, 136px);
+  }
+
+  .card {
+    left: -8px;
+    bottom: -36px;
+    width: clamp(170px, 13vw, 210px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy > :not(.halo),
-  .figure {
+  .copy > * {
     animation: none;
   }
 }

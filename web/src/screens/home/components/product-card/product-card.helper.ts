@@ -1,4 +1,3 @@
-import { TagTone } from '@components/tag';
-import { TAG_TONES } from './product-card.const';
+import { PLACEHOLDER_TONES } from './product-card.const';
 
-export const getTagTone = (tag: string) => TAG_TONES[tag] ?? TagTone.NEUTRAL;
+export const getPlaceholderTone = (index: number) => PLACEHOLDER_TONES[index % PLACEHOLDER_TONES.length];

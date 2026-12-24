@@ -1,5 +1,6 @@
 .scrollRow {
   display: flex;
+  gap: var(--space-4);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -15,22 +16,4 @@
 
 .scrollRow > * {
   scroll-snap-align: start;
-}
-
-.gap-s {
-  gap: var(--space-4);
-}
-
-.gap-m {
-  gap: var(--space-5);
-}
-
-@media (min-width: 1024px) {
-  .desktopGrid {
-    display: grid;
-    grid-template-columns: repeat(var(--scroll-row-columns), minmax(0, 1fr));
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
 }

@@ -1,18 +1,65 @@
 .actionTile {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 76px;
-  padding: 14px var(--space-3);
-  background: var(--color-background-inverse);
-  color: var(--color-text-inverse);
-  font-size: var(--font-size-body-s);
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 68px;
+  padding: 14px 18px;
+  border-radius: var(--radius-l);
   text-decoration: none;
-  outline-color: var(--color-focus-ring-inverse);
   transition: background-color var(--duration-base);
 }
 
-.actionTile:hover {
-  background: var(--color-ink-soft);
+.texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.base {
+  background: var(--color-background-base);
+  color: var(--color-text-primary);
+}
+
+.base:hover {
+  background: var(--color-paper);
+}
+
+.inverse {
+  background: var(--color-background-inverse);
   color: var(--color-text-inverse);
+}
+
+.inverse:hover {
+  background: var(--color-ink-hover);
+}
+
+.inverse .subtitle {
+  color: var(--color-text-inverse-soft);
+}
+
+.menu {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 84px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--color-deep-soft);
+  color: var(--color-text-inverse);
+}
+
+.menu:hover {
+  background: var(--color-ink);
+}
+
+@media (min-width: 560px) {
+  .base,
+  .inverse {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-height: 112px;
+    padding: 18px;
+  }
 }

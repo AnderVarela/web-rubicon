@@ -14,7 +14,6 @@ export interface PhotoProps {
   alt: string;
   ratio?: PhotoRatio;
   tone?: PhotoTone;
-  zoomed?: boolean;
   eager?: boolean;
   className?: string;
   children?: ReactNode;
@@ -30,7 +29,6 @@ export const Photo = ({
   alt,
   ratio = DEFAULT_PHOTO_RATIO,
   tone = DEFAULT_PHOTO_TONE,
-  zoomed,
   eager,
   className,
   children,
@@ -51,7 +49,7 @@ export const Photo = ({
   );
 
   return (
-    <span className={getPhotoClassName(styles, { ratio, tone, zoomed, className })}>
+    <span className={getPhotoClassName(styles, { ratio, tone, className })}>
       {image && preview && !loaded && (
         <span aria-hidden="true" className={styles.preview} style={{ backgroundImage: `url(${preview})` }} />
       )}

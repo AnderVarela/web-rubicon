@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import { CONTENT, formatPhone } from '@/content';
 import { SiteFooter } from './site-footer';
 
 describe('SiteFooter', () => {
@@ -8,7 +8,7 @@ describe('SiteFooter', () => {
     renderWithProviders(<SiteFooter />);
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: CONTENT.contacto.telefono.texto })).toHaveAttribute('href', CONTENT.contacto.telefono.enlace);
+    expect(within(footer).getByRole('link', { name: formatPhone(CONTENT.contacto.telefono.texto) })).toHaveAttribute('href', CONTENT.contacto.telefono.enlace);
     expect(within(footer).getByRole('link', { name: CONTENT.contacto.email })).toHaveAttribute('href', `mailto:${CONTENT.contacto.email}`);
     expect(within(footer).getByText('Martes a sábado, 8:00 – 14:30')).toBeInTheDocument();
     expect(within(footer).getByRole('navigation', { name: t('footer.sections') })).toBeInTheDocument();

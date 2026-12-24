@@ -20,14 +20,14 @@ describe('Section', () => {
     const user = userEvent.setup();
     renderWithProviders(
       <>
-        <a href="#visitanos">{t('common.menu')}</a>
+        <a href="#visitanos">{t('menu.open')}</a>
         <Section id="visitanos" labelledBy="visitanos-titulo">
           <h2 id="visitanos-titulo">{t('brand.name')}</h2>
         </Section>
       </>,
     );
 
-    await user.click(screen.getByRole('link', { name: t('common.menu') }));
+    await user.click(screen.getByRole('link', { name: t('menu.open') }));
 
     expect(window.location.hash).toBe('#visitanos');
   });

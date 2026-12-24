@@ -1,0 +1,112 @@
+.roscon {
+  padding: clamp(56px, 7vw, 104px) 0 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: var(--radius-3xl);
+  background: var(--color-peach);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.text {
+  margin-top: var(--space-5);
+}
+
+.directions {
+  margin-top: var(--space-7);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 18px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  padding: clamp(22px, 2.6vw, 32px);
+  border-radius: var(--radius-xl);
+  background: var(--color-background-base);
+}
+
+.panelTitle {
+  margin-bottom: var(--space-3);
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: var(--space-4) 6px var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--color-background-subtle);
+  font-family: var(--font-family-display);
+  font-size: 19px;
+  line-height: 1;
+  text-align: center;
+}
+
+.ring {
+  width: var(--ring-size);
+  aspect-ratio: 1;
+  border: var(--ring-stroke) solid var(--color-caramel);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.fillings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filling {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line-soft);
+  font-size: var(--font-size-body-ms);
+}
+
+@media (min-width: 480px) {
+  .sizes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}

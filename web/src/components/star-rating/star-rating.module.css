@@ -1,12 +1,12 @@
 .starRating {
   display: inline-flex;
-  color: var(--color-text-primary);
+  color: var(--color-text-accent);
 }
 
 .size-s {
-  gap: 3px;
+  gap: 2px;
 }
 
 .size-m {
-  gap: 2px;
+  gap: 3px;
 }

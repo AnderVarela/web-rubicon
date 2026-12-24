@@ -59,6 +59,12 @@ export const formatGroupLine = (group: DayGroup, formatMessage: Format) =>
     ),
   );
 
+// «Martes a sábado, 8:30 – 14:30. Domingo y lunes, cerrado.»
+export const formatWeekSentences = (semana: Semana, formatMessage: Format) =>
+  groupWeek(semana)
+    .map((group) => `${formatGroupLine(group, formatMessage)}.`)
+    .join(' ');
+
 export interface WeekDay {
   day: DiaSemana;
   ranges: Franja[];

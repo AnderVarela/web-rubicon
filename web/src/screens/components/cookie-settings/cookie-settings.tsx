@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useIntl } from 'react-intl';
-import { Button, ButtonSize } from '@components/button';
+import { Button, ButtonSize, ButtonVariant } from '@components/button';
 import { Dialog, DialogPlacement } from '@components/dialog';
 import { IconName } from '@components/icon';
 import { IconButton } from '@components/icon-button';
@@ -72,7 +72,7 @@ export const CookieSettings = () => {
         <Button size={ButtonSize.M} onClick={rejectAll} className={styles.action}>
           {formatMessage({ id: COOKIE_SETTINGS_MESSAGES.reject })}
         </Button>
-        <Button size={ButtonSize.M} onClick={() => save(maps)} className={styles.action}>
+        <Button size={ButtonSize.M} variant={ButtonVariant.SECONDARY} onClick={() => save(maps)} className={styles.action}>
           {formatMessage({ id: COOKIE_SETTINGS_MESSAGES.save })}
         </Button>
         <Button size={ButtonSize.M} onClick={acceptAll} className={styles.action}>

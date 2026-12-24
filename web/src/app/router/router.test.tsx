@@ -5,7 +5,7 @@ import { Router } from './router';
 describe('Router', () => {
   it('abre la portada o la página legal según la dirección', () => {
     const { unmount } = renderWithProviders(<Router pathname="/" />);
-    expect(screen.getByRole('heading', { level: 1, name: t('brand.nameWithSlogan') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: t('hero.title') })).toBeInTheDocument();
     unmount();
 
     renderWithProviders(<Router pathname="/privacidad" />);

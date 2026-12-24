@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
 import { Icon, IconName, IconSize } from '@components/icon';
+import { Logo, LogoAlign, LogoTone, LogoVariant } from '@components/logo';
 import { Text, TypographyTone, TypographyVariant } from '@components/text';
 import { CONTENT } from '@/content';
 import { useConsent } from '@hooks/use-consent';
@@ -32,13 +33,13 @@ export const MapEmbed = () => {
   };
 
   const openInMaps = (
-    <Button href={urlComoLlegar} external variant={ButtonVariant.PLAIN} size={ButtonSize.S} icon={IconName.ARROW_UP_RIGHT} iconSize={IconSize.XS} className={styles.open}>
+    <Button href={urlComoLlegar} external variant={ButtonVariant.LINK} size={ButtonSize.S}>
       {formatMessage({ id: MAP_EMBED_MESSAGES.open })}
     </Button>
   );
 
   return (
-    <div className={styles.mapEmbed}>
+    <div>
       <div className={styles.frame}>
         <span aria-hidden="true" className={styles.illustration}>
           <span className={[styles.street, styles.streetA].join(' ')} />
@@ -48,7 +49,9 @@ export const MapEmbed = () => {
           <span className={[styles.street, styles.streetE].join(' ')} />
           <span className={[styles.park, styles.parkA].join(' ')} />
           <span className={[styles.park, styles.parkB].join(' ')} />
-          <span className={styles.pin} />
+          <span className={styles.pin}>
+            <Logo variant={LogoVariant.SYMBOL} tone={LogoTone.INVERSE} align={LogoAlign.CENTER} className={styles.symbol} />
+          </span>
         </span>
         {mapsAllowed && !failed && (
           <iframe
@@ -89,7 +92,7 @@ export const MapEmbed = () => {
           </div>
         )}
       </div>
-      <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.SECONDARY} className={styles.caption}>
+      <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.caption}>
         {loaded
           ? formatMessage({ id: MAP_EMBED_MESSAGES.loaded })
           : formatMessage({ id: MAP_EMBED_MESSAGES.caption }, { address: direccion, town: localidad })}

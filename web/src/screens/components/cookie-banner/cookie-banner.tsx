@@ -1,6 +1,6 @@
 import { useIntl } from 'react-intl';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
-import { Icon, IconName, IconSize } from '@components/icon';
+import { Icon, IconName, IconSize, IconTone } from '@components/icon';
 import { Text, TypographyVariant } from '@components/text';
 import { useConsent } from '@hooks/use-consent';
 import { LegalDocumentId, getLegalPath } from '@screens/components/legal-nav';
@@ -17,7 +17,7 @@ export const CookieBanner = () => {
   return (
     <section aria-label={formatMessage({ id: COOKIE_BANNER_MESSAGES.region })} className={styles.cookieBanner}>
       <Text variant={TypographyVariant.TITLE_XS} className={styles.title}>
-        <Icon name={IconName.COOKIE} size={IconSize.L} />
+        <Icon name={IconName.COOKIE} size={IconSize.L} tone={IconTone.ACCENT} />
         {formatMessage({ id: COOKIE_BANNER_MESSAGES.title })}
       </Text>
       <Text variant={TypographyVariant.BODY_S} className={styles.text}>
@@ -33,7 +33,7 @@ export const CookieBanner = () => {
         <Button size={ButtonSize.M} onClick={rejectAll} className={styles.action}>
           {formatMessage({ id: COOKIE_BANNER_MESSAGES.reject })}
         </Button>
-        <Button size={ButtonSize.M} aria-haspopup="dialog" onClick={openSettings} className={styles.action}>
+        <Button size={ButtonSize.M} variant={ButtonVariant.SECONDARY} aria-haspopup="dialog" onClick={openSettings} className={styles.action}>
           {formatMessage({ id: COOKIE_BANNER_MESSAGES.settings })}
         </Button>
       </div>

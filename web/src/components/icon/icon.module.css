@@ -40,12 +40,12 @@
   color: var(--color-text-secondary);
 }
 
-.tone-inverse {
-  color: var(--color-text-inverse);
+.tone-accent {
+  color: var(--color-text-accent);
 }
 
-.tone-inverseMuted {
-  color: var(--color-text-inverse-muted);
+.tone-inverseAccent {
+  color: var(--color-text-inverse-accent);
 }
 
 .tone-whatsapp {
