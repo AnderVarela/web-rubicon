@@ -49,14 +49,35 @@
       "description": "Sección de temporada del roscón de Reyes",
       "type": "object",
       "additionalProperties": false,
-      "required": ["visible", "titulo", "texto", "nota", "tamanos", "rellenos"],
+      "required": ["visible", "titulo", "tituloDestacado", "texto", "textoTamanos", "textoRellenos", "textoReserva", "nota", "tamanos", "rellenos"],
       "properties": {
         "visible": { "type": "boolean", "description": "true = la sección se ve en la web; false = no se pinta" },
         "titulo": { "type": "string", "minLength": 1 },
+        "tituloDestacado": { "type": "string", "minLength": 1, "description": "Final del título, en cursiva" },
         "texto": { "type": "string" },
-        "nota": { "type": "string", "description": "Línea pequeña bajo el botón: «Solo en temporada de Reyes.»" },
-        "tamanos": { "type": "array", "description": "De menor a mayor", "items": { "type": "string", "minLength": 1 } },
-        "rellenos": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        "textoTamanos": { "type": "string", "minLength": 1, "description": "Detrás del número de tamaños, que se cuenta solo: «4 tamaños, del rosquito al de kilo»" },
+        "textoRellenos": { "type": "string", "minLength": 1, "description": "Detrás del número de rellenos, que se cuenta solo: «7 rellenos, o solo, como siempre»" },
+        "textoReserva": { "type": "string", "minLength": 1 },
+        "nota": { "type": "string", "description": "Línea pequeña al final del texto: «Solo en temporada de Reyes.»" },
+        "tamanos": { "type": "array", "description": "De menor a mayor", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "rellenos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nombre", "capas"],
+            "properties": {
+              "nombre": { "type": "string", "minLength": 1 },
+              "capas": {
+                "type": "array",
+                "description": "Lo que se ve en el dibujo, de abajo arriba. Vacío = sin relleno",
+                "maxItems": 2,
+                "items": { "enum": ["nata", "crema", "trufa", "chocolate", "crema-tostada", "crema-chocolate"] }
+              }
+            }
+          }
+        }
       }
     },
 

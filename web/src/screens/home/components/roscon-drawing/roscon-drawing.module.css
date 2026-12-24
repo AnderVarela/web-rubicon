@@ -1,0 +1,90 @@
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring {
+  transform: scale(var(--roscon-scale));
+  transform-origin: 150px 150px;
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.shifted {
+  transform: translateY(var(--roscon-shift));
+  transition: transform 0.55s var(--ease-out-soft);
+}
+
+.layer {
+  transform: translateY(var(--roscon-shift)) scaleY(var(--roscon-scale));
+  transform-origin: 150px 178px;
+  transition:
+    transform 0.55s var(--ease-out-soft),
+    fill 0.4s;
+}
+
+.edge {
+  fill: none;
+  transition: stroke 0.4s;
+}
+
+.shadow {
+  fill: var(--color-roscon-shadow);
+}
+
+.shine {
+  fill: var(--color-roscon-fruit-shine);
+}
+
+.crustTop,
+.crustBottom,
+.crustLight {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.crustTop {
+  stroke: var(--color-roscon-crust-top);
+}
+
+.crustBottom {
+  stroke: var(--color-roscon-crust-bottom);
+}
+
+.crustLight {
+  stroke: var(--color-roscon-crust-light);
+}
+
+.crust1 {
+  stop-color: var(--color-roscon-crust-1);
+}
+
+.crust2 {
+  stop-color: var(--color-roscon-crust-2);
+}
+
+.crust3 {
+  stop-color: var(--color-roscon-crust-3);
+}
+
+.crust4 {
+  stop-color: var(--color-roscon-crust-4);
+}
+
+.crust5 {
+  stop-color: var(--color-roscon-crust-5);
+}
+
+.gloss {
+  stop-color: var(--color-roscon-gloss);
+}
+
+.crumb1 {
+  stop-color: var(--color-roscon-crumb-1);
+}
+
+.crumb2 {
+  stop-color: var(--color-roscon-crumb-2);
+}

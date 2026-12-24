@@ -40,3 +40,25 @@
 .on .knob {
   transform: translateX(20px);
 }
+
+/* El alto contraste del sistema quita los fondos: se dibuja con los colores del propio sistema. */
+@media (forced-colors: active) {
+  .track {
+    background: Canvas;
+    box-shadow: inset 0 0 0 2px ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .knob {
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  .on {
+    background: Highlight;
+  }
+
+  .on .knob {
+    background: HighlightText;
+  }
+}
