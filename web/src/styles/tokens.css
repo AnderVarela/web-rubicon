@@ -56,19 +56,19 @@
   --color-status-closed: #b0654a;
 
   /* Marco de la portada: boca de horno de piedra */
-  --color-stone-1: #73513a;
-  --color-stone-2: #694832;
-  --color-stone-3: #7a5940;
-  --color-stone-4: #62422e;
-  --color-stone-5: #704d37;
-  --color-stone-6: #7e5f47;
-  --color-stone-7: #644631;
-  --color-stone-8: #76543c;
-  --color-stone-9: #80654d;
-  --color-stone-10: #593a28;
-  --color-stone-key: #5c3c27;
+  --color-stone-1: #3b2a20;
+  --color-stone-2: #432f24;
+  --color-stone-3: #35261c;
+  --color-stone-4: #3f2c21;
+  --color-stone-5: #47332a;
+  --color-stone-6: #32231a;
+  --color-stone-7: #3d2b21;
+  --color-stone-8: #4a3529;
+  --color-stone-9: #382820;
+  --color-stone-10: #2e2018;
+  --color-stone-key: #2a1d16;
   --color-stone-light: #fff6e8;
-  --color-mortar: #b89c7e;
+  --color-mortar: #6a5242;
 
   /* Mapa ilustrado */
   --color-map: #eadcc8;
