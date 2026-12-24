@@ -272,7 +272,7 @@
   "search.noResults.text": "Try another word or ask us on <link>WhatsApp</link>.",
   "instagram.title": "The latest from the bakehouse, on Instagram",
   "instagram.text": "We share our day to day in the bakehouse and the shop. Follow us on {networks}.",
-  "instagram.follow": "Follow {handle}",
+  "instagram.profile": "Instagram: {handle}",
   "instagram.photos": "Instagram photos",
   "instagram.photo": "{description}. See on Instagram (opens in a new tab)",
   "faq.title": "Frequently asked questions",
