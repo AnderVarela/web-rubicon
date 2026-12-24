@@ -255,7 +255,7 @@
   "roscon.summary": "{size} · {filling}",
   "roscon.order": "Ask for it like this at the counter.",
   "palmeritas.title": "{count, plural, one {# palmerita} other {# palmeritas}}. <em>No two alike.</em>",
-  "palmeritas.lead": "Caramelised butter puff pastry and {count, plural, one {one way} other {# ways}} of finishing it.",
+  "palmeritas.lead": "We make them in our own bakehouse, from the classics to the most indulgent.",
   "palmeritas.leadPrice": "They are sold at {price} per {unit}.",
   "palmeritas.leadPriceExcept": "They are sold at {price} per {unit} ({exceptions}).",
   "palmeritas.priceException": "{name}, {price}",

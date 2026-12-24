@@ -255,7 +255,7 @@
   "roscon.summary": "{size} · {filling}",
   "roscon.order": "Pídelo así en el mostrador.",
   "palmeritas.title": "{count, plural, one {# palmerita} other {# palmeritas}}. <em>Ninguna igual.</em>",
-  "palmeritas.lead": "Hojaldre de mantequilla caramelizado y {count, plural, one {una manera} other {# maneras}} de terminarlo.",
+  "palmeritas.lead": "Las hacemos en nuestro obrador, desde las clásicas hasta las más golosas.",
   "palmeritas.leadPrice": "Se venden a {price} el {unit}.",
   "palmeritas.leadPriceExcept": "Se venden a {price} el {unit} ({exceptions}).",
   "palmeritas.priceException": "{name}, {price}",
