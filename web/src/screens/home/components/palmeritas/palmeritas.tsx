@@ -10,13 +10,12 @@ import type { Categoria, Producto } from '@/content';
 import { MEDIA_DESKTOP, MEDIA_TABLET, useMediaQuery } from '@hooks/use-media-query';
 import { SectionId } from '@screens/components/section-nav';
 import { ProductCard, ProductCardVariant } from '@screens/home/components/product-card';
-import { formatPrice } from '@screens/home/components/product-price';
 import { ShowMore } from '@screens/home/components/show-more';
 import { useShowMore } from '@screens/home/hooks/use-show-more';
 import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './palmeritas.module.css';
 import { ALL_FAMILIES, PALMERITAS_LIST_ID, PALMERITAS_MESSAGES, PALMERITAS_TITLE_ID } from './palmeritas.const';
-import { filterByFamily, getCommonPrice, getFamilyFilters, getFamilyName, getItemStyle, getVisibleLimit } from './palmeritas.helper';
+import { filterByFamily, getFamilyFilters, getFamilyName, getItemStyle, getVisibleLimit } from './palmeritas.helper';
 
 export interface PalmeritasProps {
   category: Categoria;
@@ -24,8 +23,7 @@ export interface PalmeritasProps {
 }
 
 export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
-  const intl = useIntl();
-  const { formatMessage, formatList } = intl;
+  const { formatMessage } = useIntl();
   const desktop = useMediaQuery(MEDIA_DESKTOP);
   const tablet = useMediaQuery(MEDIA_TABLET);
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -39,21 +37,6 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
   const showingAll = family === ALL_FAMILIES;
   const products = filterByFamily(category.productos, family);
   const visible = showingAll && !expanded ? products.slice(0, limit) : products;
-  const price = getCommonPrice(category.productos);
-  const leadPrice =
-    price &&
-    formatMessage(
-      { id: price.exceptions.length > 0 ? PALMERITAS_MESSAGES.leadPriceExcept : PALMERITAS_MESSAGES.leadPrice },
-      {
-        price: formatPrice(price.precio, intl),
-        unit: price.unidad,
-        exceptions: formatList(
-          price.exceptions.map(({ nombre, precio }) =>
-            formatMessage({ id: PALMERITAS_MESSAGES.priceException }, { name: nombre, price: formatPrice(precio, intl) }),
-          ),
-        ),
-      },
-    );
   // Solo se prometen ingredientes y alérgenos cuando ya están en web.json.
   const hasDetails = category.productos.some(({ ingredientes, alergenos }) => ingredientes !== null && alergenos !== null);
 
@@ -72,7 +55,6 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
           </Text>
           <Text variant={TypographyVariant.LEAD} tone={TypographyTone.INVERSE_SOFT}>
             {formatMessage({ id: PALMERITAS_MESSAGES.lead })}{' '}
-            {leadPrice && `${leadPrice} `}
             {formatMessage({ id: hasDetails ? PALMERITAS_MESSAGES.leadDetail : PALMERITAS_MESSAGES.leadPhoto })}
           </Text>
         </Reveal>
