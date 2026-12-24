@@ -139,3 +139,30 @@
     aspect-ratio: auto;
   }
 }
+
+/* Las de palmeritas toman las filas de su rejilla: foto arriba y texto en la última. */
+@supports (grid-template-rows: subgrid) {
+  .dark,
+  .darkBig {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    height: auto;
+  }
+
+  .dark .photo,
+  .darkBig .photo {
+    grid-row: 1 / -2;
+  }
+
+  .dark .body,
+  .darkBig .body {
+    grid-row: -2 / -1;
+  }
+
+  /* El alto lo marcan las fotos de al lado; el mínimo es por si no hay ninguna. */
+  .darkBig .photo {
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+}

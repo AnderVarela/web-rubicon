@@ -71,7 +71,7 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
             {formatMessage({ id: PALMERITAS_MESSAGES.title }, { count: total, em: renderEmphasis })}
           </Text>
           <Text variant={TypographyVariant.LEAD} tone={TypographyTone.INVERSE_SOFT}>
-            {formatMessage({ id: PALMERITAS_MESSAGES.lead }, { count: total })}{' '}
+            {formatMessage({ id: PALMERITAS_MESSAGES.lead })}{' '}
             {leadPrice && `${leadPrice} `}
             {formatMessage({ id: hasDetails ? PALMERITAS_MESSAGES.leadDetail : PALMERITAS_MESSAGES.leadPhoto })}
           </Text>

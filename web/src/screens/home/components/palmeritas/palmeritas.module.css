@@ -88,3 +88,19 @@
     animation: none;
   }
 }
+
+/* Cada tarjeta ocupa dos filas de la rejilla, foto y texto, y las comparte con las de su lado:
+   las fotos acaban a la misma altura y los nombres empiezan a la vez, también junto a la grande. */
+@supports (grid-template-rows: subgrid) {
+  .list > li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  @media (min-width: 1024px) {
+    .list > .big {
+      grid-row: span 4;
+    }
+  }
+}
