@@ -97,13 +97,12 @@ button {
 }
 
 /* La foto en arco se descubre de abajo arriba. */
-/* --arch-round: esquinas del arco que se descubre; por defecto, las de --radius-arch. */
 @keyframes rb-arch {
   from {
-    clip-path: inset(12% 0 0 0 round var(--arch-round, 999px 999px 28px 28px));
+    clip-path: inset(12% 0 0 0 round var(--radius-arch));
   }
   to {
-    clip-path: inset(0 round var(--arch-round, 999px 999px 28px 28px));
+    clip-path: inset(0 round var(--radius-arch));
   }
 }
 

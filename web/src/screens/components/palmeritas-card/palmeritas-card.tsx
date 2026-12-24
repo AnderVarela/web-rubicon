@@ -4,21 +4,15 @@ import { Photo, PhotoRatio, PhotoTone } from '@components/photo';
 import { CONTENT, findPalmeritas, resolvePhoto } from '@/content';
 import { SectionId, getSectionHref } from '@screens/components/section-nav';
 import styles from './palmeritas-card.module.css';
-import {
-  DEFAULT_PALMERITAS_CARD_TONE,
-  PALMERITAS_CARD_MESSAGES,
-  PALMERITAS_CARD_PHOTO_SIZES,
-  type PalmeritasCardTone,
-} from './palmeritas-card.const';
+import { PALMERITAS_CARD_MESSAGES, PALMERITAS_CARD_PHOTO_SIZES } from './palmeritas-card.const';
 
 export interface PalmeritasCardProps {
   fromHome?: boolean;
-  tone?: PalmeritasCardTone;
   className?: string;
 }
 
 // Tarjeta inclinada con foto que lleva a las palmeritas. Sin palmeritas en web.json no se pinta.
-export const PalmeritasCard = ({ fromHome = true, tone = DEFAULT_PALMERITAS_CARD_TONE, className }: PalmeritasCardProps) => {
+export const PalmeritasCard = ({ fromHome = true, className }: PalmeritasCardProps) => {
   const { formatMessage } = useIntl();
   const palmeritas = findPalmeritas(CONTENT.catalogo);
   if (!palmeritas) return null;
@@ -30,7 +24,7 @@ export const PalmeritasCard = ({ fromHome = true, tone = DEFAULT_PALMERITAS_CARD
     <a
       href={getSectionHref(SectionId.PALMERITAS, fromHome)}
       aria-label={formatMessage({ id: PALMERITAS_CARD_MESSAGES.link }, values)}
-      className={[styles.palmeritasCard, styles[tone], className].filter(Boolean).join(' ')}
+      className={[styles.palmeritasCard, className].filter(Boolean).join(' ')}
     >
       <Photo
         src={photo?.src ?? null}

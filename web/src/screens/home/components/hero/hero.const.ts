@@ -5,8 +5,8 @@ export const HERO_MESSAGES = {
   intro: 'hero.intro',
   ctaCatalog: 'hero.ctaCatalog',
   ctaDirections: 'visit.directions',
-  photoAlt: 'hero.photoAlt',
+  photoLink: 'hero.photoLink',
 } as const;
 
-// Ancho que ocupa la foto dentro del marco: algo menos de la mitad de la rejilla en escritorio, casi todo el ancho en móvil.
-export const HERO_PHOTO_SIZES = '(min-width: 1320px) 410px, (min-width: 1024px) calc(36vw - 52px), calc(90vw - 32px)';
+// Ancho que ocupa la foto dentro del marco: media rejilla en escritorio, casi todo el ancho en móvil.
+export const HERO_PHOTO_SIZES = '(min-width: 1320px) 526px, (min-width: 1024px) calc(43vw - 40px), calc(100vw - 24px)';

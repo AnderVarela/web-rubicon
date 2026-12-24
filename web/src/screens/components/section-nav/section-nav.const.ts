@@ -1,7 +1,7 @@
 export enum SectionId {
   HOME = 'inicio',
-  ROSCON = 'roscon',
   PALMERITAS = 'palmeritas',
+  ROSCON = 'roscon',
   BREAD = 'pan',
   ABOUT = 'nosotros',
   REVIEWS = 'resenas',
@@ -18,7 +18,7 @@ export interface NavItem {
 
 // Secciones del menú, en el orden de la página.
 export const NAV_ITEMS: NavItem[] = [
-  { id: SectionId.PALMERITAS, messageId: 'nav.palmeritas' },
+  { id: SectionId.PALMERITAS, messageId: 'nav.palmeritas', covers: SectionId.ROSCON },
   { id: SectionId.BREAD, messageId: 'nav.bread' },
   { id: SectionId.ABOUT, messageId: 'nav.about', covers: SectionId.REVIEWS },
   { id: SectionId.VISIT, messageId: 'nav.visit', covers: SectionId.INSTAGRAM },
@@ -27,8 +27,8 @@ export const NAV_ITEMS: NavItem[] = [
 // Nombre de la sección visible, para la barra inferior del móvil.
 export const SECTION_MESSAGES: Record<SectionId, string> = {
   [SectionId.HOME]: 'nav.home',
-  [SectionId.ROSCON]: 'nav.home',
   [SectionId.PALMERITAS]: 'nav.palmeritas',
+  [SectionId.ROSCON]: 'nav.roscon',
   [SectionId.BREAD]: 'nav.bread',
   [SectionId.ABOUT]: 'nav.about',
   [SectionId.REVIEWS]: 'nav.reviews',

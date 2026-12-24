@@ -22,6 +22,11 @@ describe('Hero', () => {
     const directions = screen.getByRole('link', { name: t('visit.directions') });
     expect(directions).toHaveAttribute('href', CONTENT.contacto.urlComoLlegar);
     expect(directions).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('img', { name: t('hero.photoAlt') })).toBeInTheDocument();
+  });
+
+  it('la foto de la panera también lleva al pan', () => {
+    renderWithProviders(<Hero />);
+
+    expect(screen.getByRole('link', { name: t('hero.photoLink') })).toHaveAttribute('href', '#pan');
   });
 });

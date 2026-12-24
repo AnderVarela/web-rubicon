@@ -67,8 +67,8 @@ export const Home = () => {
           <Hero />
           <Marquee phrases={portada.frases} />
         </div>
-        {roscones.visible && <Roscon roscones={roscones} />}
         {palmeritas && <Palmeritas category={palmeritas} onOpenProduct={setProduct} />}
+        {roscones.visible && <Roscon roscones={roscones} />}
         <Bread categories={getBreadCategories(catalogo)} onOpenProduct={setProduct} />
         <About />
         <Reviews />

@@ -16,8 +16,8 @@ describe('SectionSkip', () => {
   it('no lleva a secciones ocultas y, tras la última, va al pie', () => {
     const { catalogo, roscones } = CONTENT;
 
-    expect(getSkipTarget(SectionId.HOME, { catalogo, roscones: { ...roscones, visible: true } })).toBe(SectionId.ROSCON);
-    expect(getSkipTarget(SectionId.HOME, { catalogo, roscones: { ...roscones, visible: false } })).toBe(SectionId.PALMERITAS);
+    expect(getSkipTarget(SectionId.PALMERITAS, { catalogo, roscones: { ...roscones, visible: true } })).toBe(SectionId.ROSCON);
+    expect(getSkipTarget(SectionId.PALMERITAS, { catalogo, roscones: { ...roscones, visible: false } })).toBe(SectionId.BREAD);
     expect(getSkipTarget(SectionId.HOME, { catalogo: [], roscones: { ...roscones, visible: false } })).toBe(SectionId.BREAD);
     expect(getSkipTarget(SectionId.VISIT, CONTENT)).toBe(SITE_FOOTER_ID);
   });

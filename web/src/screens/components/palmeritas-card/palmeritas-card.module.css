@@ -6,22 +6,13 @@
   gap: 10px;
   padding: 8px 8px 14px;
   border-radius: var(--radius-l);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
   text-decoration: none;
   transform: rotate(var(--card-rotation, -3deg));
   transition: transform 0.4s var(--ease-out-soft);
   animation: card-drop 1s var(--ease-out-soft) 0.7s backwards;
-}
-
-.light {
-  background: var(--color-paper);
-  box-shadow: var(--shadow-card);
-  color: var(--color-text-primary);
-}
-
-.ink {
-  background: var(--color-background-inverse);
-  box-shadow: var(--shadow-card-ink);
-  color: var(--color-text-inverse);
 }
 
 .palmeritasCard:hover {

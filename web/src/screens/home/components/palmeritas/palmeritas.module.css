@@ -1,5 +1,5 @@
 .palmeritas {
-  margin-top: clamp(56px, 7vw, 104px);
+  margin-top: clamp(32px, 4vw, 56px);
   padding: clamp(72px, 9vw, 136px) 0;
 }
 

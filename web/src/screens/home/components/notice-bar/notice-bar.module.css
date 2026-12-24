@@ -3,19 +3,53 @@
 
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-3);
-  min-height: var(--size-notice);
-  padding: 2px var(--space-2) 2px var(--space-5);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-1) var(--space-3) 18px;
   background: var(--color-background-deep);
   color: var(--color-text-inverse);
 }
 
-.text {
-  line-height: 1.35;
+.noticeBar .icon {
+  width: 20px;
+  height: 20px;
 }
 
-.close {
-  width: 40px;
-  height: 36px;
+.noticeBar .text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-body-ms);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.noticeBar .close {
+  width: var(--size-touch);
+  height: var(--size-touch);
+}
+
+@media (min-width: 720px) {
+  .noticeBar {
+    justify-content: center;
+    min-height: var(--size-notice);
+    padding: 2px var(--space-2) 2px var(--space-5);
+  }
+
+  .noticeBar .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .noticeBar .text {
+    flex: none;
+    max-width: calc(100% - 80px);
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.35;
+  }
+
+  .noticeBar .close {
+    width: 40px;
+    height: 36px;
+  }
 }

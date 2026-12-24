@@ -1,4 +1,6 @@
 .hero {
+  --font-size-hero: min(14vw, clamp(54px, 13vw, 110px));
+
   padding: 0;
 }
 
@@ -59,25 +61,42 @@
   position: relative;
   min-width: 0;
   margin: 0;
-  padding: 0 var(--space-3) 0 0;
+  aspect-ratio: 4 / 5;
 }
 
 .frame {
-  width: 100%;
-  aspect-ratio: 6 / 7;
+  display: block;
+  height: 100%;
+  padding: clamp(12px, 1.3vw, 18px);
+  border-radius: var(--radius-2xl);
+  background: var(--color-frame);
+  box-shadow: var(--shadow-frame);
+  animation: var(--animation-rise) 1.1s var(--ease-out-soft) 0.15s backwards;
+}
+
+.window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 18px;
 }
 
 .seal {
   position: absolute;
-  top: 46%;
-  right: -4px;
-  width: 96px;
+  bottom: 11%;
+  left: -10px;
+  width: 86px;
 }
 
-.card {
-  left: -6px;
-  bottom: -28px;
-  width: 140px;
+@media (hover: hover) {
+  .window img {
+    transition: transform 1.2s var(--ease-out-soft);
+  }
+
+  .frame:hover .window img {
+    transform: scale(1.03);
+  }
 }
 
 /* En escritorio la portada y la cinta llenan la pantalla (home.module.css): los tamaños dependen también del alto. */
@@ -101,39 +120,30 @@
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(48px, 6vw, 104px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(40px, 5vw, 88px);
     padding-top: var(--hero-padding-top);
     padding-bottom: var(--hero-padding-bottom);
   }
 
-  /* En pantallas bajas el arco se estrecha con el alto: más ancho cortaría el rótulo de la foto. */
   .figure {
-    justify-self: end;
-    width: min(100%, calc(var(--hero-frame-height) * 0.8 + var(--space-10)));
-    padding: 0 0 0 var(--space-10);
-  }
-
-  .frame {
     aspect-ratio: auto;
     height: var(--hero-frame-height);
   }
 
   .seal {
-    top: 47%;
-    right: -28px;
-    width: clamp(112px, 9vw, 136px);
-  }
-
-  .card {
-    left: -8px;
-    bottom: -36px;
-    width: clamp(170px, 13vw, 210px);
+    left: -34px;
+    width: clamp(104px, 8.4vw, 128px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy > * {
+  .copy > *,
+  .frame {
     animation: none;
+  }
+
+  .window img {
+    transition: none;
   }
 }

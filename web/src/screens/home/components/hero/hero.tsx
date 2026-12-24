@@ -5,13 +5,11 @@ import { IconName } from '@components/icon';
 import { Photo, PhotoRatio, PhotoTone, toPhotoSources } from '@components/photo';
 import { Section } from '@components/section';
 import { Text, TypographyKinds, TypographyVariant } from '@components/text';
-import heroPhoto from '@/assets/photos/hero-photo.jpg?w=320;480;634&format=avif;webp;jpg&as=picture';
+import paneraPhoto from '@/assets/photos/panera.jpg?w=320;480;634&format=avif;webp;jpg&as=picture';
 import { CONTENT } from '@/content';
-import { PalmeritasCard, PalmeritasCardTone } from '@screens/components/palmeritas-card';
 import { Seal, SealTone } from '@screens/components/seal';
 import { SectionId, getSectionHref } from '@screens/components/section-nav';
 import { HeroFacts } from '@screens/home/components/hero-facts';
-import { OvenFrame } from '@screens/home/components/oven-frame';
 import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './hero.module.css';
 import { HERO_MESSAGES, HERO_PHOTO_SIZES, HERO_TITLE_ID } from './hero.const';
@@ -40,19 +38,20 @@ export const Hero = () => {
         <HeroFacts className={styles.facts} />
       </div>
       <figure className={styles.figure}>
-        <OvenFrame className={styles.frame}>
-          <Photo
-            src={heroPhoto.img.src}
-            sources={toPhotoSources(heroPhoto.sources)}
-            sizes={HERO_PHOTO_SIZES}
-            priority
-            alt={formatMessage({ id: HERO_MESSAGES.photoAlt })}
-            ratio={PhotoRatio.FILL}
-            tone={PhotoTone.DARK}
-          />
-        </OvenFrame>
+        <a href={getSectionHref(SectionId.BREAD, true)} aria-label={formatMessage({ id: HERO_MESSAGES.photoLink })} className={styles.frame}>
+          <span className={styles.window}>
+            <Photo
+              src={paneraPhoto.img.src}
+              sources={toPhotoSources(paneraPhoto.sources)}
+              sizes={HERO_PHOTO_SIZES}
+              priority
+              alt=""
+              ratio={PhotoRatio.FILL}
+              tone={PhotoTone.DARK}
+            />
+          </span>
+        </a>
         <Seal line={portada.linea} tone={SealTone.INK} className={styles.seal} />
-        <PalmeritasCard tone={PalmeritasCardTone.INK} className={styles.card} />
       </figure>
     </Section>
   );

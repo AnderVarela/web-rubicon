@@ -40,7 +40,7 @@ const staticPages = (): Plugin => ({
 // La foto de portada solo se pediría cuando React la pinta, después de bajar y ejecutar el JS.
 // Este plugin la precarga desde el <head> con el mismo srcset AVIF que usa <Hero>, para que
 // llegue a la vez que el JS. Las URLs con hash solo existen en el bundle: las saca de ahí.
-const HERO_AVIF_SRCSET = /\/assets\/hero-photo-[\w-]+\.avif \d+w(?:, \/assets\/hero-photo-[\w-]+\.avif \d+w)*/;
+const HERO_AVIF_SRCSET = /\/assets\/panera-[\w-]+\.avif \d+w(?:, \/assets\/panera-[\w-]+\.avif \d+w)*/;
 
 const preloadHeroPhoto = (): Plugin => ({
   name: 'rubicon-preload-hero-photo',
