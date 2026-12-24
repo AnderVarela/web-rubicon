@@ -34,28 +34,28 @@ describe('useActiveSection', () => {
   });
 
   it('cambia la sección marcada en la barra inferior a medida que el usuario baja', async () => {
-    const tops: Record<string, number> = { catalogo: 900, nosotros: 2000 };
+    const tops: Record<string, number> = { pan: 900, nosotros: 2000 };
     placeSections(tops);
-    const cleanup = addSectionAnchors(['catalogo', 'nosotros']);
+    const cleanup = addSectionAnchors([]);
     renderWithProviders(<Home />);
     const dock = screen.getByRole('navigation', { name: t('dock.label') });
     expect(within(dock).getByText(t('nav.home'))).toBeInTheDocument();
 
-    tops.catalogo = 100;
+    tops.pan = 100;
     await scrollPage();
 
-    expect(within(dock).getByText(t('nav.catalog'))).toBeInTheDocument();
+    expect(within(dock).getByText(t('nav.bread'))).toBeInTheDocument();
     cleanup();
   });
 
   it('vuelve a «Inicio» cuando el usuario sube hasta arriba', async () => {
-    const tops: Record<string, number> = { catalogo: 100 };
+    const tops: Record<string, number> = { pan: 100 };
     placeSections(tops);
-    const cleanup = addSectionAnchors(['catalogo']);
+    const cleanup = addSectionAnchors(['pan']);
     renderWithProviders(<Home />);
     await scrollPage();
 
-    tops.catalogo = 900;
+    tops.pan = 900;
     await scrollPage();
 
     expect(within(screen.getByRole('navigation', { name: t('dock.label') })).getByText(t('nav.home'))).toBeInTheDocument();

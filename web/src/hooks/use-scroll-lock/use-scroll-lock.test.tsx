@@ -10,7 +10,7 @@ const Harness = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{t('common.menu')}</Button>
+      <Button onClick={() => setOpen(true)}>{t('menu.open')}</Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={t('brand.name')}>
         <Button onClick={() => setOpen(false)}>{t('common.close')}</Button>
       </Dialog>
@@ -23,7 +23,7 @@ describe('useScrollLock', () => {
     const user = userEvent.setup();
     renderWithProviders(<Harness />);
 
-    await user.click(screen.getByRole('button', { name: t('common.menu') }));
+    await user.click(screen.getByRole('button', { name: t('menu.open') }));
     expect(document.body).toHaveAttribute(SCROLL_LOCK_ATTRIBUTE, 'true');
 
     await user.click(screen.getByRole('button', { name: t('common.close') }));

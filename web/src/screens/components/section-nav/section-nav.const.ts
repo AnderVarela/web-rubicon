@@ -1,26 +1,40 @@
 export enum SectionId {
   HOME = 'inicio',
-  CATALOG = 'catalogo',
+  ROSCON = 'roscon',
+  PALMERITAS = 'palmeritas',
+  BREAD = 'pan',
   ABOUT = 'nosotros',
   REVIEWS = 'resenas',
+  INSTAGRAM = 'instagram',
   VISIT = 'visitanos',
 }
 
 export interface NavItem {
   id: SectionId;
   messageId: string;
-  number: string;
+  // Secciones que también cuentan como esta al marcar dónde está el visitante.
+  covers?: SectionId;
 }
 
 // Secciones del menú, en el orden de la página.
 export const NAV_ITEMS: NavItem[] = [
-  { id: SectionId.CATALOG, messageId: 'nav.catalog', number: '01' },
-  { id: SectionId.ABOUT, messageId: 'nav.about', number: '02' },
-  { id: SectionId.REVIEWS, messageId: 'nav.reviews', number: '03' },
-  { id: SectionId.VISIT, messageId: 'nav.visit', number: '04' },
+  { id: SectionId.PALMERITAS, messageId: 'nav.palmeritas' },
+  { id: SectionId.BREAD, messageId: 'nav.bread' },
+  { id: SectionId.ABOUT, messageId: 'nav.about', covers: SectionId.REVIEWS },
+  { id: SectionId.VISIT, messageId: 'nav.visit', covers: SectionId.INSTAGRAM },
 ];
 
-export const HOME_NAV_ITEM: NavItem = { id: SectionId.HOME, messageId: 'nav.home', number: '—' };
+// Nombre de la sección visible, para la barra inferior del móvil.
+export const SECTION_MESSAGES: Record<SectionId, string> = {
+  [SectionId.HOME]: 'nav.home',
+  [SectionId.ROSCON]: 'nav.home',
+  [SectionId.PALMERITAS]: 'nav.palmeritas',
+  [SectionId.BREAD]: 'nav.bread',
+  [SectionId.ABOUT]: 'nav.about',
+  [SectionId.REVIEWS]: 'nav.reviews',
+  [SectionId.INSTAGRAM]: 'nav.instagram',
+  [SectionId.VISIT]: 'nav.visit',
+};
 
 export enum SectionNavVariant {
   HEADER = 'header',
@@ -30,7 +44,6 @@ export enum SectionNavVariant {
 
 export const SECTION_NAV_MESSAGES = {
   label: 'nav.label',
-  here: 'nav.here',
 } as const;
 
 export const ARIA_CURRENT_LOCATION = 'location';

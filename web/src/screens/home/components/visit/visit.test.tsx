@@ -9,10 +9,9 @@ describe('Visit', () => {
 
     const section = screen.getByRole('region', { name: t('visit.title') });
     expect(within(section).getByRole('link', { name: new RegExp(`^${t('visit.call')}`) })).toHaveAttribute('href', CONTENT.contacto.telefono.enlace);
-    expect(within(section).getByRole('link', { name: new RegExp(`^${t('visit.whatsapp')}`) })).toHaveAttribute('target', '_blank');
-    expect(within(section).getByText(t('visit.whatsappWarning'))).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: new RegExp(`${t('visit.whatsapp')} ${t('visit.whatsappNote')}`) })).toHaveAttribute('target', '_blank');
+    expect(within(section).getByText(t('visit.reserve'))).toBeInTheDocument();
     expect(within(section).getByRole('table', { name: t('hours.caption') })).toBeInTheDocument();
-    expect(within(section).getByRole('list', { name: t('social.label') })).toBeInTheDocument();
   });
 
   it('no enseña el apartado de email cuando la tienda no lo ha configurado', () => {

@@ -4,6 +4,19 @@
   scroll-margin-top: var(--section-scroll-offset, 0px);
 }
 
+.skip {
+  position: absolute;
+  top: var(--section-skip-top, var(--space-4));
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.skip > * {
+  pointer-events: auto;
+}
+
 .base {
   background: var(--color-background-base);
 }
@@ -12,6 +25,15 @@
   background: var(--color-background-subtle);
 }
 
-.transparent {
-  background: transparent;
+.rose {
+  background: var(--color-rose);
+}
+
+.deep {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+  --color-selection: var(--color-caramel-light);
+  --color-selection-text: var(--color-deep);
+
+  background: var(--color-background-deep);
+  color: var(--color-text-inverse);
 }

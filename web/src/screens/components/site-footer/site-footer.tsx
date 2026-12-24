@@ -1,15 +1,16 @@
 import { useIntl } from 'react-intl';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
 import { Container } from '@components/container';
-import { Text, TypographyTone, TypographyVariant } from '@components/text';
-import { CONTENT } from '@/content';
+import { Logo, LogoTone, LogoVariant } from '@components/logo';
+import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
+import { CONTENT, formatPhone } from '@/content';
 import { useNow } from '@hooks/use-now';
 import { LegalNav } from '@screens/components/legal-nav';
 import { OpeningHours, OpeningHoursVariant } from '@screens/components/opening-hours';
 import { SectionNav, SectionNavVariant } from '@screens/components/section-nav';
-import { SocialLinks, SocialLinksVariant } from '@screens/components/social-links';
+import { SocialLinks } from '@screens/components/social-links';
 import styles from './site-footer.module.css';
-import { SITE_FOOTER_MESSAGES } from './site-footer.const';
+import { SITE_FOOTER_ID, SITE_FOOTER_MESSAGES } from './site-footer.const';
 
 export interface SiteFooterProps {
   fromHome?: boolean;
@@ -21,33 +22,34 @@ export const SiteFooter = ({ fromHome = true }: SiteFooterProps) => {
   const { contacto } = CONTENT;
 
   return (
-    <footer className={styles.siteFooter}>
+    <footer id={SITE_FOOTER_ID} className={styles.siteFooter}>
       <Container>
         <div className={styles.columns}>
+          <div className={styles.brand}>
+            <Logo variant={LogoVariant.WORDMARK_SLOGAN} tone={LogoTone.INVERSE} label={formatMessage({ id: SITE_FOOTER_MESSAGES.brand })} className={styles.logo} />
+            <Text variant={TypographyVariant.BODY_MS} tone={TypographyTone.INVERSE_SOFT} className={styles.description}>
+              {formatMessage({ id: SITE_FOOTER_MESSAGES.description }, { address: contacto.direccion, town: contacto.localidad })}
+            </Text>
+          </div>
           <div>
-            <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.INVERSE_MUTED} className={styles.columnTitle}>
-              {formatMessage({ id: SITE_FOOTER_MESSAGES.address })}
+            <Text kind={TypographyKinds.H2} variant={TypographyVariant.TITLE_XS} tone={TypographyTone.INVERSE_ACCENT} className={styles.columnTitle}>
+              {formatMessage({ id: SITE_FOOTER_MESSAGES.visit })}
             </Text>
             <Text variant={TypographyVariant.BODY_MS} tone={TypographyTone.INVERSE} className={styles.address}>
               {contacto.direccion}
               <br />
               {contacto.localidad}
             </Text>
-            <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.INVERSE_MUTED} className={styles.columnTitle}>
-              {formatMessage({ id: SITE_FOOTER_MESSAGES.hours })}
-            </Text>
-            <div className={styles.inverse}>
-              <OpeningHours variant={OpeningHoursVariant.SUMMARY} />
-            </div>
+            <OpeningHours variant={OpeningHoursVariant.SUMMARY} />
           </div>
           <div>
-            <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.INVERSE_MUTED} className={styles.columnTitle}>
+            <Text kind={TypographyKinds.H2} variant={TypographyVariant.TITLE_XS} tone={TypographyTone.INVERSE_ACCENT} className={styles.columnTitle}>
               {formatMessage({ id: SITE_FOOTER_MESSAGES.contact })}
             </Text>
             <ul className={styles.links}>
               <li>
                 <Button href={contacto.telefono.enlace} variant={ButtonVariant.PLAIN_INVERSE} size={ButtonSize.S}>
-                  {contacto.telefono.texto}
+                  {formatPhone(contacto.telefono.texto)}
                 </Button>
               </li>
               <li>
@@ -65,16 +67,13 @@ export const SiteFooter = ({ fromHome = true }: SiteFooterProps) => {
             </ul>
           </div>
           <div>
-            <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.INVERSE_MUTED} className={styles.columnTitle}>
-              {formatMessage({ id: SITE_FOOTER_MESSAGES.bakery })}
-            </Text>
-            <SectionNav variant={SectionNavVariant.FOOTER} fromHome={fromHome} labelId={SITE_FOOTER_MESSAGES.sections} />
-          </div>
-          <div>
-            <Text variant={TypographyVariant.EYEBROW} tone={TypographyTone.INVERSE_MUTED} className={styles.columnTitle}>
+            <Text kind={TypographyKinds.H2} variant={TypographyVariant.TITLE_XS} tone={TypographyTone.INVERSE_ACCENT} className={styles.columnTitle}>
               {formatMessage({ id: SITE_FOOTER_MESSAGES.follow })}
             </Text>
-            <SocialLinks variant={SocialLinksVariant.OUTLINE_INVERSE} />
+            <SocialLinks />
+            <div className={styles.sections}>
+              <SectionNav variant={SectionNavVariant.FOOTER} fromHome={fromHome} labelId={SITE_FOOTER_MESSAGES.sections} />
+            </div>
           </div>
         </div>
         <div className={styles.bottom}>

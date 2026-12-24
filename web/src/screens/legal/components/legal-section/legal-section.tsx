@@ -22,7 +22,7 @@ export const LegalSection = ({ section, values }: LegalSectionProps) => {
           {formatMessage({ id }, values)}
         </Text>
       ))}
-      {section.table && <LegalTable table={section.table} values={values} />}
+      {section.table && <LegalTable table={section.table} values={values} labelledBy={section.titleId} />}
     </section>
   );
 };

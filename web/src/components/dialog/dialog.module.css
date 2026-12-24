@@ -19,6 +19,7 @@
   z-index: var(--z-sheet);
   overflow-y: auto;
   overscroll-behavior: contain;
+  box-shadow: var(--shadow-sheet);
   transition:
     transform var(--duration-slow) var(--ease-out-soft),
     opacity 0.3s;
@@ -34,17 +35,22 @@
 }
 
 .inverse {
-  background: var(--color-background-inverse);
+  --color-focus-ring: var(--color-focus-ring-inverse);
+  --color-selection: var(--color-caramel-light);
+  --color-selection-text: var(--color-deep);
+
+  background: var(--color-background-deep);
   color: var(--color-text-inverse);
 }
 
-/* Panel lateral (escritorio) */
+/* Panel lateral flotante (escritorio) */
 .side {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(560px, 100vw);
-  transform: translateX(100%);
+  top: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: min(540px, calc(100vw - 24px));
+  border-radius: var(--radius-2xl);
+  transform: translateX(calc(100% + 24px));
 }
 
 /* Hoja inferior (móvil) */
@@ -53,6 +59,7 @@
   right: 0;
   bottom: 0;
   max-height: 92vh;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
   transform: translateY(100%);
 }
 
@@ -62,6 +69,7 @@
   left: 50%;
   width: min(520px, calc(100vw - 32px));
   max-height: 90vh;
+  border-radius: var(--radius-2xl);
   opacity: 0;
   transform: translate(-50%, calc(-50% + 16px));
 }

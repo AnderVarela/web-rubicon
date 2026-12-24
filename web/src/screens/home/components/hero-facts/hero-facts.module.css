@@ -1,0 +1,94 @@
+/* En el móvil, una fila por dato: la etiqueta a la izquierda y el valor con su detalle a la derecha. */
+.heroFacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 600px);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+.item + .item {
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+
+.fact {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 3px var(--space-3);
+  min-width: 0;
+  padding: 14px 0;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.label {
+  grid-row: span 2;
+  padding-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-body-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.fact:hover .value {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.detail {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-s);
+  line-height: 1.35;
+}
+
+@media (min-width: 720px) {
+  .heroFacts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .item + .item {
+    box-shadow: inset 1px 0 0 var(--color-line);
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: var(--space-4) var(--space-4) var(--space-2);
+    transition: background-color var(--duration-base);
+  }
+
+  .label {
+    padding-top: 0;
+  }
+
+  /* El primero va alineado con el texto: sin margen a la izquierda, se subraya en vez de llevar fondo. */
+  .item:first-child .fact {
+    padding-left: 0;
+  }
+
+  .item + .item .fact:hover {
+    background: var(--color-surface-hover);
+  }
+
+  .item + .item .fact:hover .value {
+    text-decoration: none;
+  }
+}

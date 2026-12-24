@@ -9,7 +9,7 @@ const Harness = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen((value) => !value)}>{t('common.menu')}</Button>
+      <Button onClick={() => setOpen((value) => !value)}>{t('menu.open')}</Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={t('brand.name')} backdrop={false}>
         <Button onClick={() => setOpen(false)}>{t('common.close')}</Button>
       </Dialog>
@@ -22,7 +22,7 @@ describe('usePresence', () => {
     const user = userEvent.setup();
     renderWithProviders(<Harness />);
 
-    await user.click(screen.getByRole('button', { name: t('common.menu') }));
+    await user.click(screen.getByRole('button', { name: t('menu.open') }));
     await user.click(screen.getByRole('button', { name: t('common.close') }));
 
     expect(screen.getByRole('dialog', { name: t('brand.name') })).toBeInTheDocument();

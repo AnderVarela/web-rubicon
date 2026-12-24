@@ -1,13 +1,10 @@
-.mapEmbed {
-  min-width: 0;
-}
-
 .frame {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--color-background-placeholder);
+  border-radius: var(--radius-2xl);
+  background: var(--color-map);
 }
 
 .iframe {
@@ -39,7 +36,7 @@
   left: -10%;
   right: -10%;
   top: 38%;
-  height: 14px;
+  height: 16px;
   transform: rotate(-8deg);
 }
 
@@ -47,7 +44,7 @@
   left: -10%;
   right: -10%;
   top: 70%;
-  height: 8px;
+  height: 9px;
   transform: rotate(4deg);
 }
 
@@ -55,7 +52,7 @@
   top: -10%;
   bottom: -10%;
   left: 30%;
-  width: 10px;
+  width: 11px;
   transform: rotate(12deg);
 }
 
@@ -63,7 +60,7 @@
   top: -10%;
   bottom: -10%;
   left: 68%;
-  width: 16px;
+  width: 17px;
   transform: rotate(-6deg);
 }
 
@@ -71,13 +68,14 @@
   top: -10%;
   bottom: -10%;
   left: 84%;
-  width: 6px;
+  width: 7px;
   transform: rotate(20deg);
 }
 
 .park {
   position: absolute;
-  background: var(--color-sage);
+  border-radius: 14px;
+  background: var(--color-map-park);
 }
 
 .parkA {
@@ -97,13 +95,21 @@
 .pin {
   position: absolute;
   left: 52%;
-  top: 46%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  border-radius: 50%;
+  top: 28%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50% 50% 50% 4px;
   background: var(--color-ink);
   box-shadow: var(--shadow-pin);
+  transform: rotate(-45deg);
+}
+
+.symbol {
+  width: 24px;
+  transform: rotate(45deg);
 }
 
 .card {
@@ -112,14 +118,15 @@
   left: var(--space-4);
   right: var(--space-4);
   bottom: var(--space-4);
-  max-width: 380px;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
   padding: var(--space-5);
+  border-radius: var(--radius-l);
   background: var(--color-background-base);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-soft);
 }
 
 .notice {
@@ -134,21 +141,18 @@
   gap: var(--space-2) var(--space-4);
 }
 
-.open {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .caption {
-  margin-top: var(--space-3);
-  letter-spacing: 0.04em;
-  text-transform: none;
+  margin: var(--space-3) 0 0 var(--space-1);
 }
 
 @media (min-width: 1024px) {
   .frame {
     aspect-ratio: auto;
-    height: var(--map-height, min(calc(100vh - var(--section-scroll-offset, 0px) - 112px), 760px));
+    height: max(360px, min(calc(100vh - var(--section-scroll-offset, 0px) - 88px), 680px));
+  }
+
+  .pin {
+    top: 44%;
   }
 }
 

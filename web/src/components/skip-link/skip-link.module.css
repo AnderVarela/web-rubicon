@@ -1,18 +1,31 @@
 .skipLink {
-  position: fixed;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: calc(var(--z-cookie-dialog) + 1);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
   font-size: var(--font-size-body-s);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
-  outline-color: var(--color-focus-ring-inverse);
+}
+
+.page {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: calc(var(--z-cookie-dialog) + 1);
   transform: translateY(calc(-100% - var(--space-4)));
 }
 
-.skipLink:focus-visible {
+.page:focus-visible {
   transform: none;
+}
+
+/* Recortado del todo no se ve ni se puede pulsar con el ratón, pero el teclado y los lectores de pantalla llegan a él. */
+.inline {
+  display: inline-block;
+  clip-path: inset(50%);
+}
+
+.inline:focus-visible {
+  clip-path: none;
 }

@@ -5,17 +5,13 @@ import { CONTENT } from '@/content';
 import { SiteHeader } from './site-header';
 
 describe('SiteHeader', () => {
-  it('ofrece volver al inicio, saltar a cada sección y llamar a la tienda', () => {
+  it('ofrece volver al inicio, saltar a cada sección y abrir la ruta a la tienda', () => {
     renderWithProviders(<SiteHeader activeId={SectionId.REVIEWS} scrolled />);
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: t('nav.homeLink') })).toHaveAttribute('href', '#inicio');
-    expect(within(header).getByRole('link', { name: t('nav.reviews') })).toHaveAttribute('aria-current', 'location');
-    const { telefono } = CONTENT.contacto;
-    expect(within(header).getByRole('link', { name: t('header.call', { phone: telefono.texto }) })).toHaveAttribute(
-      'href',
-      telefono.enlace,
-    );
+    expect(within(header).getByRole('link', { name: t('nav.about') })).toHaveAttribute('aria-current', 'location');
+    expect(within(header).getByRole('link', { name: t('visit.directions') })).toHaveAttribute('href', CONTENT.contacto.urlComoLlegar);
   });
 
   it('no marca ninguna sección mientras el usuario está en la portada', () => {

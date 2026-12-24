@@ -35,6 +35,9 @@ body {
   background: var(--color-background-base);
   color: var(--color-text-primary);
   font-family: var(--font-family-base);
+  font-size: var(--font-size-body-lead);
+  line-height: var(--line-height-relaxed);
+  caret-color: var(--color-caramel);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-kerning: normal;
@@ -66,6 +69,7 @@ button {
 
 ::selection {
   background: var(--color-selection);
+  color: var(--color-selection-text);
 }
 
 @keyframes rb-pulse {
@@ -86,19 +90,38 @@ button {
   }
 }
 
-@keyframes rb-shimmer {
-  0% {
-    background-position: 100% 0;
+@keyframes rb-marquee {
+  to {
+    transform: translateX(-50%);
   }
-  100% {
-    background-position: 0 0;
+}
+
+/* La foto en arco se descubre de abajo arriba. */
+/* --arch-round: esquinas del arco que se descubre; por defecto, las de --radius-arch. */
+@keyframes rb-arch {
+  from {
+    clip-path: inset(12% 0 0 0 round var(--arch-round, 999px 999px 28px 28px));
+  }
+  to {
+    clip-path: inset(0 round var(--arch-round, 999px 999px 28px 28px));
+  }
+}
+
+@keyframes rb-seal {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @keyframes rb-rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -115,6 +138,7 @@ button {
   }
 }
 
+/* Forzado: si no, ganan las duraciones de cada componente. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -123,14 +147,15 @@ button {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
-/* «Detener animaciones» del pie (WCAG 2.2.2): lo mismo que reducir movimiento en el sistema,
-   pero forzado, para ganar a las animaciones de cada componente. */
+/* «Detener animaciones» del pie (WCAG 2.2.2): lo mismo que reducir movimiento en el sistema. */
 :root[data-motion='paused'] {
   scroll-behavior: auto;
 }

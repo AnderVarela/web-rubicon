@@ -10,11 +10,11 @@ describe('Button', () => {
     const onClick = vi.fn();
     renderWithProviders(
       <Button icon={IconName.MENU} onClick={onClick}>
-        {t('common.menu')}
+        {t('menu.open')}
       </Button>,
     );
 
-    const button = screen.getByRole('button', { name: t('common.menu') });
+    const button = screen.getByRole('button', { name: t('menu.open') });
     await user.click(button);
     await user.tab();
     await user.tab({ shift: true });
@@ -29,7 +29,7 @@ describe('Button', () => {
     renderWithProviders(
       <>
         <Button href="https://wa.me/34634187747" external>
-          {t('common.menu')}
+          {t('menu.open')}
         </Button>
         <Button disabled onClick={onClick}>
           {t('common.close')}
@@ -37,7 +37,7 @@ describe('Button', () => {
       </>,
     );
 
-    const link = screen.getByRole('link', { name: t('common.menu') });
+    const link = screen.getByRole('link', { name: t('menu.open') });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
 

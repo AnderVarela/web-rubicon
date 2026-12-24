@@ -143,10 +143,12 @@ La web es **una sola página**. Las secciones no tienen URL propia sino un **anc
 | Sección | Nombre en menú (ES) | Ancla ES | Nombre en menú (EN) | Ancla EN |
 |---|---|---|---|---|
 | Introducción | (logo) | `/` | (logo) | `/en/` |
-| Catálogo | Nuestro pan | `/#catalogo` | Our bakery | `/en/#catalogue` |
-| Categoría del catálogo | — | `/#catalogo-{categoria}` | — | `/en/#catalogue-{category}` |
+| Roscón de Reyes (solo si `roscones.visible`) | — | `/#roscon` | — | `/en/#roscon` |
+| Palmeritas | Palmeritas | `/#palmeritas` | Palmeritas | `/en/#palmeritas` |
+| Resto del catálogo | Nuestro pan | `/#pan` | Our bread | `/en/#bread` |
 | Nosotros | Nosotros | `/#nosotros` | About us | `/en/#about` |
-| Reseñas | Reseñas | `/#resenas` | Reviews | `/en/#reviews` |
+| Reseñas | (dentro de Nosotros) | `/#resenas` | (dentro de About us) | `/en/#reviews` |
+| Instagram | (dentro de Visítanos) | `/#instagram` | (dentro de Visit us) | `/en/#instagram` |
 | Visítanos | Visítanos | `/#visitanos` | Visit us | `/en/#visit` |
 
 Los nombres del menú se validan con el cliente.
@@ -163,15 +165,9 @@ Los nombres del menú se validan con el cliente.
 
 > Los textos legales van en páginas propias, enlazadas desde el footer, porque la ley exige que sean accesibles de forma permanente, fácil y directa, y porque dentro de la página principal la harían innecesariamente larga.
 
-Categorías del catálogo, en este orden:
+Los enlaces antiguos que empiezan por `/#catalogo` llevan a `/#pan`.
 
-| Categoría | Ancla ES | Ancla EN |
-|---|---|---|
-| Panes | `catalogo-panes` | `catalogue-breads` |
-| Palmeritas | `catalogo-palmeritas` | `catalogue-palmeritas` |
-| Empanadas | `catalogo-empanadas` | `catalogue-empanadas` |
-| Palmeras | `catalogo-palmeras` | `catalogue-palmeras` |
-| Otros | `catalogo-otros` | `catalogue-others` |
+El catálogo se reparte así: **Palmeritas** tiene su propia sección, con filtros por familia; **Panes**, **Empanadas** y **Bollería y más** son las pestañas de Nuestro pan, que además tiene un buscador para todo el catálogo. Las pestañas no tienen ancla propia.
 
 > "Palmeritas", "palmeras" y "empanadas" son productos típicos. En inglés se mantiene el nombre original con una descripción breve (p. ej. *Palmeras — puff pastry hearts*) `[PENDIENTE: confirmar]`.
 

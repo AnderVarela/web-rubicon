@@ -5,7 +5,7 @@ import { TagTone } from './tag.const';
 
 describe('Tag', () => {
   it('destaca un producto con su etiqueta', () => {
-    renderWithProviders(<Tag label={t('brand.name')} tone={TagTone.NEW} />);
+    renderWithProviders(<Tag label={t('brand.name')} tone={TagTone.INVERSE} />);
 
     expect(screen.getByText(t('brand.name'))).toBeInTheDocument();
   });
@@ -13,10 +13,10 @@ describe('Tag', () => {
   it('forma parte del nombre de la tarjeta que lo contiene aunque no tenga tono propio', () => {
     renderWithProviders(
       <button type="button">
-        {t('common.menu')} <Tag label={t('brand.name')} />
+        {t('menu.open')} <Tag label={t('brand.name')} />
       </button>,
     );
 
-    expect(screen.getByRole('button', { name: `${t('common.menu')} ${t('brand.name')}` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `${t('menu.open')} ${t('brand.name')}` })).toBeInTheDocument();
   });
 });

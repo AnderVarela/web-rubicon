@@ -5,18 +5,24 @@
   "description": "Lo genera la app de gestión al exportar y se sube a mano al repositorio. Contiene solo lo que la web muestra, ya filtrado, ordenado y listo para pintar: la web no filtra ni consulta nada más.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "generadoEn", "portada", "aviso", "catalogo", "equipo", "resenas", "horario", "contacto"],
+  "required": ["version", "generadoEn", "portada", "aviso", "roscones", "catalogo", "equipo", "resenas", "instagram", "horario", "contacto"],
   "properties": {
     "$schema": { "type": "string" },
-    "version": { "const": 2, "description": "Versión del formato; sube si cambia de forma incompatible" },
+    "version": { "const": 3, "description": "Versión del formato; sube si cambia de forma incompatible" },
     "generadoEn": { "type": "string", "format": "date-time", "description": "Cuándo se exportó" },
 
     "portada": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["linea"],
+      "required": ["linea", "frases", "fotoTarjeta"],
       "properties": {
-        "linea": { "type": "string", "description": "Línea pequeña sobre el logo" }
+        "linea": { "type": "string", "description": "Texto que gira alrededor del sello" },
+        "frases": {
+          "description": "Frases de la cinta que pasa bajo la portada. Vacía = no se pinta la cinta",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "fotoTarjeta": { "$ref": "#/$defs/foto", "description": "Tarjeta flotante que lleva a las palmeritas (portada y página 404), 4:5" }
       }
     },
 
@@ -39,16 +45,75 @@
       ]
     },
 
+    "roscones": {
+      "description": "Sección de temporada del roscón de Reyes",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visible", "titulo", "tituloDestacado", "texto", "textoTamanos", "textoRellenos", "textoReserva", "nota", "tamanos", "rellenos"],
+      "properties": {
+        "visible": { "type": "boolean", "description": "true = la sección se ve en la web; false = no se pinta" },
+        "titulo": { "type": "string", "minLength": 1 },
+        "tituloDestacado": { "type": "string", "minLength": 1, "description": "Final del título, en cursiva" },
+        "texto": { "type": "string" },
+        "textoTamanos": { "type": "string", "minLength": 1, "description": "Detrás del número de tamaños, que se cuenta solo: «4 tamaños, del rosquito al de kilo»" },
+        "textoRellenos": { "type": "string", "minLength": 1, "description": "Detrás del número de rellenos, que se cuenta solo: «7 rellenos, o solo, como siempre»" },
+        "textoReserva": { "type": "string", "minLength": 1 },
+        "nota": { "type": "string", "description": "Línea pequeña al final del texto: «Solo en temporada de Reyes.»" },
+        "tamanos": {
+          "type": "array",
+          "description": "De menor a mayor",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nombre", "forma"],
+            "properties": {
+              "nombre": { "type": "string", "minLength": 1 },
+              "forma": { "enum": ["redondo", "alargado"], "description": "Cómo se dibuja visto desde arriba" }
+            }
+          }
+        },
+        "rellenos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nombre", "capas"],
+            "properties": {
+              "nombre": { "type": "string", "minLength": 1 },
+              "capas": {
+                "type": "array",
+                "description": "Lo que se ve en el dibujo, de abajo arriba. Vacío = sin relleno",
+                "maxItems": 2,
+                "items": { "enum": ["nata", "crema", "trufa", "chocolate", "crema-tostada", "crema-chocolate"] }
+              }
+            }
+          }
+        }
+      }
+    },
+
     "catalogo": {
-      "description": "Solo categorías con algo que mostrar, en el orden de las pestañas",
+      "description": "Solo categorías con algo que mostrar, en el orden de las pestañas. La categoría «palmeritas» tiene su propia sección; el resto va en «Nuestro pan».",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["id", "nombre", "productos"],
         "properties": {
-          "id": { "$ref": "#/$defs/id", "description": "Ancla de la sección: #catalogo-{id}" },
+          "id": { "$ref": "#/$defs/id", "description": "La web reconoce «palmeritas» para darle su propia sección" },
           "nombre": { "type": "string" },
+          "familias": {
+            "description": "Filtros de la sección, en orden. Cada producto dice a cuál pertenece en «familia»",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "nombre"],
+              "properties": { "id": { "$ref": "#/$defs/id" }, "nombre": { "type": "string" } }
+            }
+          },
           "productos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/producto" } }
         }
       }
@@ -80,7 +145,7 @@
         "urlEscribir": { "type": "string" },
         "urlTodas": { "type": "string" },
         "lista": {
-          "description": "Solo las reseñas elegidas en la app. Vacía = la web muestra solo la invitación a escribir una.",
+          "description": "Solo las reseñas elegidas en la app. La primera es la destacada. Vacía = la web muestra solo la invitación a escribir una.",
           "type": "array",
           "maxItems": 6,
           "items": {
@@ -92,6 +157,27 @@
               "puntuacion": { "type": "integer", "minimum": 1, "maximum": 5 },
               "texto": { "type": "string" },
               "publicadaEn": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+
+    "instagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fotos"],
+      "properties": {
+        "fotos": {
+          "description": "Fotos de la tira de Instagram, 9:16. Se sirven desde la propia web: no se carga nada de Instagram",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["foto", "descripcion"],
+            "properties": {
+              "foto": { "$ref": "#/$defs/foto" },
+              "descripcion": { "type": "string", "minLength": 1, "description": "Qué se ve, para lectores de pantalla" }
             }
           }
         }
@@ -204,24 +290,26 @@
     },
     "foto": {
       "description": "Ruta relativa a contenido/, o null si no hay foto",
-      "oneOf": [{ "type": "string", "pattern": "^imagenes/(productos|equipo)/[a-z0-9][a-z0-9._-]*$" }, { "type": "null" }]
+      "oneOf": [{ "type": "string", "pattern": "^imagenes/(productos|equipo|instagram|portada)/[a-z0-9][a-z0-9._-]*$" }, { "type": "null" }]
     },
     "producto": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "nombre", "descripcion", "descripcionLarga", "precio", "unidad", "etiqueta", "ingredientes", "alergenos", "foto", "fotoFicha"],
+      "required": ["id", "nombre", "nombreCompleto", "descripcion", "descripcionLarga", "precio", "unidad", "etiqueta", "ingredientes", "alergenos", "foto", "fotoFicha"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
-        "nombre": { "type": "string" },
-        "descripcion": { "type": "string", "description": "Tarjeta del catálogo" },
-        "descripcionLarga": { "type": "string", "description": "Ficha. Siempre viene rellena: si no hay larga, es la corta" },
+        "nombre": { "type": "string", "description": "Tarjeta del catálogo, sin repetir la categoría: «Pistacho»" },
+        "nombreCompleto": { "type": "string", "description": "Ficha y buscador: «Palmerita de pistacho»" },
+        "familia": { "$ref": "#/$defs/id", "description": "Una de las «familias» de su categoría" },
+        "descripcion": { "type": ["string", "null"], "description": "Tarjeta del catálogo; null = no se pinta" },
+        "descripcionLarga": { "type": ["string", "null"], "description": "Ficha; null = se usa la corta, si la hay" },
         "precio": { "type": ["number", "null"], "description": "Euros, IVA incluido; null = «Consultar en tienda»" },
-        "unidad": { "type": "string", "description": "Texto listo para mostrar: «unidad», «¼ kg»…" },
+        "unidad": { "type": ["string", "null"], "description": "Texto listo para mostrar: «unidad», «¼ kg»… null si no hay precio" },
         "etiqueta": { "type": ["string", "null"], "description": "Texto listo para mostrar: «Novedad»…" },
-        "ingredientes": { "type": "string", "description": "Los alérgenos van entre **asteriscos**" },
+        "ingredientes": { "type": ["string", "null"], "description": "Los alérgenos van entre **asteriscos**; null = pendiente, la ficha remite a la tienda" },
         "alergenos": {
-          "description": "Nombres listos para mostrar, en el orden del reglamento. Vacío = «Sin alérgenos declarados». El icono de cada uno lo elige la web.",
-          "type": "array",
+          "description": "Nombres listos para mostrar, en el orden del reglamento. null = pendiente de confirmar, la ficha remite a la tienda. Vacío = «Sin alérgenos declarados». El icono de cada uno lo elige la web.",
+          "type": ["array", "null"],
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -230,9 +318,11 @@
             ]
           }
         },
-        "foto": { "$ref": "#/$defs/foto", "description": "Tarjeta del catálogo: ya recortada a 1:1" },
-        "fotoFicha": { "$ref": "#/$defs/foto", "description": "Ficha del producto: ya recortada a 4:3" }
-      }
+        "foto": { "$ref": "#/$defs/foto", "description": "Tarjeta del catálogo: 4:5 en palmeritas y 4:3 en el resto" },
+        "fotoFicha": { "$ref": "#/$defs/foto", "description": "Ficha del producto; null = se usa la de la tarjeta" }
+      },
+      "if": { "properties": { "precio": { "type": "number" } } },
+      "then": { "properties": { "unidad": { "type": "string" } } }
     }
   }
 }

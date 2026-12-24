@@ -1,0 +1,64 @@
+.roscon {
+  padding: clamp(56px, 7vw, 104px) 0 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(32px, 4.6vw, 64px);
+  border-radius: var(--radius-3xl);
+  background: var(--color-peach);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.text {
+  margin-top: var(--space-5);
+}
+
+.points {
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line-soft);
+  list-style: none;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  font-size: var(--font-size-body-m);
+  line-height: 1.4;
+}
+
+.number,
+.pin {
+  flex: none;
+  width: 44px;
+  color: var(--color-text-accent);
+}
+
+.number {
+  font-family: var(--font-family-display);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 22px;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+}

@@ -9,7 +9,7 @@ const Harness = ({ withActions }: { withActions: boolean }) => {
   const [open, setOpen] = useState(true);
   return (
     <>
-      <Button>{t('common.menu')}</Button>
+      <Button>{t('menu.open')}</Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={t('brand.name')}>
         {withActions ? <Button>{t('common.close')}</Button> : <p>{t('brand.nameWithSlogan')}</p>}
       </Dialog>

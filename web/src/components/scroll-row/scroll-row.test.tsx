@@ -4,27 +4,24 @@ import { renderWithProviders, t } from '@test/render-with-providers';
 import { ScrollRow } from './scroll-row';
 
 describe('ScrollRow', () => {
-  it('se puede alcanzar con el teclado y responde a las flechas para desplazarse', async () => {
+  it('se puede alcanzar con el teclado para desplazarla cuando dentro no hay nada enfocable', async () => {
     const user = userEvent.setup();
-    const onKeyDown = vi.fn();
     renderWithProviders(
-      <ScrollRow role="region" label={t('brand.name')} focusable onKeyDown={onKeyDown}>
-        <span>{t('common.menu')}</span>
+      <ScrollRow role="group" label={t('brand.name')} focusable>
+        <span>{t('menu.open')}</span>
       </ScrollRow>,
     );
 
     await user.tab();
-    expect(screen.getByRole('region', { name: t('brand.name') })).toHaveFocus();
 
-    await user.keyboard('{ArrowRight}');
-    expect(onKeyDown).toHaveBeenCalled();
+    expect(screen.getByRole('group', { name: t('brand.name') })).toHaveFocus();
   });
 
   it('funciona como lista sin ser una parada de tabulación más cuando no hace falta', async () => {
     const user = userEvent.setup();
     renderWithProviders(
       <ScrollRow role="list" label={t('brand.name')}>
-        <span role="listitem">{t('common.menu')}</span>
+        <span role="listitem">{t('menu.open')}</span>
       </ScrollRow>,
     );
 

@@ -3,12 +3,12 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--color-text-primary);
   cursor: pointer;
-  transition-property: transform, background-color, color, border-color, opacity;
+  transition-property: transform, background-color, color, box-shadow, opacity;
   transition-duration: var(--duration-base);
 }
 
@@ -21,35 +21,42 @@
   opacity: 0.3;
 }
 
+.size-s {
+  width: 32px;
+  height: 32px;
+}
+
 .size-m {
   width: var(--size-touch);
   height: var(--size-touch);
 }
 
 .size-l {
-  width: var(--size-touch-l);
-  height: var(--size-touch-l);
+  width: var(--size-button);
+  height: var(--size-button);
 }
 
-.outline {
-  border-color: var(--color-line-control);
-}
-
-.ghost:hover:not(:disabled) {
+.soft {
   background: var(--color-background-subtle);
 }
 
+.soft:hover:not(:disabled) {
+  background: var(--color-peach);
+}
+
 /* En hover se invierte: fondo marrón e icono crema. */
+.outline {
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+}
+
 .outline:hover:not(:disabled) {
-  border-color: var(--color-background-inverse);
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
 .outlineInverse {
-  border-color: var(--color-text-inverse);
-  color: var(--color-text-inverse-muted);
-  outline-color: var(--color-focus-ring-inverse);
+  box-shadow: inset 0 0 0 1px var(--color-line-control-inverse);
+  color: var(--color-text-inverse);
 }
 
 /* En hover se invierte: fondo crema e icono marrón. */
@@ -59,12 +66,12 @@
 }
 
 .ghostInverse {
+  border-radius: 8px;
   color: var(--color-text-inverse);
-  outline-color: var(--color-focus-ring-inverse);
 }
 
 .ghostInverse:hover {
-  background: var(--color-ink-soft);
+  background: var(--color-surface-inverse-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,7 +13,7 @@ describe('contenido', () => {
       { '/contenido/imagenes/productos/pan.jpg': 'data:image/webp;base64,AAAA' },
     );
 
-    expect(CONTENT.version).toBe(2);
+    expect(CONTENT.version).toBe(3);
     expect(resolve('imagenes/productos/pan.jpg')).toEqual({
       src: '/assets/pan-320.jpg',
       sources: [

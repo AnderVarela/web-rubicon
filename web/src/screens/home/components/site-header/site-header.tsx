@@ -1,6 +1,7 @@
 import { useIntl } from 'react-intl';
-import { Button, ButtonSize, ButtonVariant, IconPosition } from '@components/button';
-import { IconName, IconSize } from '@components/icon';
+import { Button, ButtonSize } from '@components/button';
+import { Container } from '@components/container';
+import { IconName } from '@components/icon';
 import { Logo } from '@components/logo';
 import { CONTENT } from '@/content';
 import { SectionId, SectionNav, SectionNavVariant } from '@screens/components/section-nav';
@@ -13,33 +14,27 @@ export interface SiteHeaderProps {
   scrolled: boolean;
 }
 
-// Cabecera de escritorio (en móvil la navegación va en la barra inferior).
+// En móvil, solo logo y estado (la navegación va en la barra inferior); en escritorio, menú y «Cómo llegar».
 export const SiteHeader = ({ activeId, scrolled }: SiteHeaderProps) => {
   const { formatMessage } = useIntl();
-  const { telefono } = CONTENT.contacto;
 
   return (
     <header className={[styles.siteHeader, scrolled && styles.scrolled].filter(Boolean).join(' ')}>
-      <div className={styles.inner}>
+      <Container className={styles.inner}>
         <a href={`#${SectionId.HOME}`} aria-label={formatMessage({ id: SITE_HEADER_MESSAGES.home })} className={styles.home}>
           <Logo className={styles.logo} />
         </a>
-        <SectionNav variant={SectionNavVariant.HEADER} activeId={activeId} />
+        <StoreStatus variant={StoreStatusVariant.SHORT} className={styles.shortStatus} />
+        <div className={styles.nav}>
+          <SectionNav variant={SectionNavVariant.HEADER} activeId={activeId} />
+        </div>
         <div className={styles.extra}>
-          <StoreStatus variant={StoreStatusVariant.SHORT} />
-          <Button
-            href={telefono.enlace}
-            variant={ButtonVariant.OUTLINE}
-            size={ButtonSize.S}
-            icon={IconName.PHONE}
-            iconSize={IconSize.XS}
-            iconPosition={IconPosition.START}
-            aria-label={formatMessage({ id: SITE_HEADER_MESSAGES.call }, { phone: telefono.texto })}
-          >
-            {telefono.texto}
+          <StoreStatus className={styles.status} />
+          <Button href={CONTENT.contacto.urlComoLlegar} external size={ButtonSize.M} icon={IconName.ARROW_UP_RIGHT} className={styles.directions}>
+            {formatMessage({ id: SITE_HEADER_MESSAGES.directions })}
           </Button>
         </div>
-      </div>
+      </Container>
     </header>
   );
 };

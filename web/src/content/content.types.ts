@@ -1,24 +1,33 @@
-// Tipos de contenido/web.json (formato versión 2). Ver contenido/web.schema.json.
+// Tipos de contenido/web.json (formato versión 3). Ver contenido/web.schema.json.
 
 export type FotoPath = string | null;
 
 export interface Producto {
   id: string;
   nombre: string;
-  descripcion: string;
-  descripcionLarga: string;
+  nombreCompleto: string;
+  familia?: string;
+  descripcion: string | null;
+  descripcionLarga: string | null;
   precio: number | null;
-  unidad: string;
+  unidad: string | null;
   etiqueta: string | null;
-  ingredientes: string;
-  alergenos: Alergeno[];
+  // null = pendiente de confirmar: la ficha remite a la tienda.
+  ingredientes: string | null;
+  alergenos: Alergeno[] | null;
   foto: FotoPath;
   fotoFicha: FotoPath;
+}
+
+export interface Familia {
+  id: string;
+  nombre: string;
 }
 
 export interface Categoria {
   id: string;
   nombre: string;
+  familias?: Familia[];
   productos: Producto[];
 }
 
@@ -101,14 +110,56 @@ export type Alergeno =
   | 'Altramuces'
   | 'Moluscos';
 
+export interface Portada {
+  linea: string;
+  frases: string[];
+  fotoTarjeta: FotoPath;
+}
+
+// Lo que se dibuja dentro del roscón.
+export type CapaRoscon = 'nata' | 'crema' | 'trufa' | 'chocolate' | 'crema-tostada' | 'crema-chocolate';
+
+// Cómo se dibuja visto desde arriba.
+export type FormaRoscon = 'redondo' | 'alargado';
+
+export interface TamanoRoscon {
+  nombre: string;
+  forma: FormaRoscon;
+}
+
+export interface RellenoRoscon {
+  nombre: string;
+  capas: CapaRoscon[];
+}
+
+export interface Roscones {
+  visible: boolean;
+  titulo: string;
+  tituloDestacado: string;
+  texto: string;
+  textoTamanos: string;
+  textoRellenos: string;
+  textoReserva: string;
+  nota: string;
+  tamanos: TamanoRoscon[];
+  rellenos: RellenoRoscon[];
+}
+
+export interface FotoInstagram {
+  foto: FotoPath;
+  descripcion: string;
+}
+
 export interface Contenido {
-  version: 2;
+  version: 3;
   generadoEn: string;
-  portada: { linea: string };
+  portada: Portada;
   aviso: Aviso | null;
+  roscones: Roscones;
   catalogo: Categoria[];
   equipo: Persona[];
   resenas: Resenas;
+  instagram: { fotos: FotoInstagram[] };
   horario: Horario;
   contacto: Contacto;
 }

@@ -1,19 +1,19 @@
 .productCard {
-  flex: 0 0 clamp(236px, 70vw, 292px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-text-primary);
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform var(--duration-fast);
 }
 
-.productCard:active {
-  transform: scale(0.98);
+.photo {
+  flex: none;
 }
 
 .tag {
@@ -22,71 +22,147 @@
   left: var(--space-3);
 }
 
-.reveal {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: var(--color-background-base);
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity var(--duration-medium),
-    transform 0.45s var(--ease-out-soft);
-}
-
 .body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
 }
 
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.name {
-  line-height: var(--line-height-snug);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  text-decoration-color: transparent;
-  transition: text-decoration-color 0.3s;
-}
-
-.description {
+.detail {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
-.productCard:hover .reveal,
-.productCard:focus-visible .reveal {
+/* El foco se marca en la foto, que es lo que se reconoce de la tarjeta. */
+.productCard:focus-visible {
+  outline: none;
+}
+
+.productCard:focus-visible .photo {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Palmeritas */
+.dark,
+.darkBig {
+  gap: 14px;
+}
+
+.dark .photo,
+.darkBig .photo {
+  border-radius: 18px;
+}
+
+.dark .body,
+.darkBig .body {
+  gap: var(--space-1);
+  padding: 0 2px;
+}
+
+.dark .name,
+.darkBig .name {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title-xs);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.darkBig .name {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+
+.darkBig .photo {
+  aspect-ratio: 16 / 11;
+}
+
+.go {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-background-base);
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out-soft);
+}
+
+.productCard:hover .go,
+.productCard:focus-visible .go {
   opacity: 1;
   transform: none;
 }
 
-.productCard:hover .name,
-.productCard:focus-visible .name {
+/* Nuestro pan */
+.light {
+  gap: var(--space-3);
+}
+
+.light .photo {
+  border-radius: var(--radius-m);
+}
+
+.light .name {
+  font-size: var(--font-size-body-ms);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-wrap: pretty;
+  transition: text-decoration-color var(--duration-base);
+}
+
+.light:hover .name,
+.light:focus-visible .name {
   text-decoration-color: currentColor;
 }
 
 @media (hover: hover) {
   .productCard:hover {
-    --photo-zoom: 1.04;
+    --photo-zoom: 1.045;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .productCard:active {
-    transform: none;
+/* A doble alto, la foto grande llena lo que dejan las dos filas de al lado. */
+@media (min-width: 1024px) {
+  .darkBig .photo {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}
+
+/* Las de palmeritas toman las filas de su rejilla: foto arriba y texto en la última. */
+@supports (grid-template-rows: subgrid) {
+  .dark,
+  .darkBig {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    height: auto;
   }
 
+  .dark .photo,
+  .darkBig .photo {
+    grid-row: 1 / -2;
+  }
+
+  .dark .body,
+  .darkBig .body {
+    grid-row: -2 / -1;
+  }
+
+  /* El alto lo marcan las fotos de al lado; el mínimo es por si no hay ninguna. */
+  .darkBig .photo {
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
 }

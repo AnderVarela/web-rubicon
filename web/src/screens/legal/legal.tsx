@@ -1,6 +1,5 @@
 import { useIntl } from 'react-intl';
 import { Container } from '@components/container';
-import { Eyebrow } from '@components/eyebrow';
 import { SkipLink } from '@components/skip-link';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import { CONTENT } from '@/content';
@@ -32,12 +31,12 @@ export const Legal = ({ documentId }: LegalProps) => {
   return (
     <>
       <SkipLink targetId={LEGAL_MAIN_ID} label={intl.formatMessage({ id: LEGAL_MESSAGES.skipToContent })} />
+      <CookieBanner />
       <LegalHeader />
       <Container className={styles.layout}>
         <LegalDocNav current={documentId} />
         <main id={LEGAL_MAIN_ID} tabIndex={-1} className={styles.article}>
-          <Eyebrow>{intl.formatMessage({ id: LEGAL_MESSAGES.eyebrow })}</Eyebrow>
-          <Text kind={TypographyKinds.H1} variant={TypographyVariant.TITLE_XL} className={styles.title}>
+          <Text kind={TypographyKinds.H1} variant={TypographyVariant.TITLE_XL}>
             {title}
           </Text>
           <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.updated}>
@@ -52,7 +51,6 @@ export const Legal = ({ documentId }: LegalProps) => {
         </main>
       </Container>
       <SiteFooter fromHome={false} />
-      <CookieBanner />
       <CookieSettings />
     </>
   );

@@ -1,0 +1,75 @@
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring {
+  transform: scale(var(--roscon-scale));
+  transform-origin: 150px 150px;
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.shifted {
+  transform: translateY(var(--roscon-shift));
+  transition: transform 0.55s var(--ease-out-soft);
+}
+
+.layer {
+  transform: translateY(var(--roscon-shift)) scaleY(var(--roscon-scale));
+  transform-origin: 150px 178px;
+  transition:
+    transform 0.55s var(--ease-out-soft),
+    fill 0.4s;
+}
+
+/* La forma va también en CSS para que pase de redonda a alargada poco a poco.
+   Safari no lo admite: ahí vale el atributo «d» y el cambio es inmediato. */
+.band {
+  fill: none;
+  d: var(--roscon-path);
+  transition:
+    d 0.7s var(--ease-out-soft),
+    stroke 0.4s;
+}
+
+.topping {
+  transition: transform 0.7s var(--ease-out-soft);
+}
+
+.shadow {
+  fill: var(--color-roscon-shadow);
+}
+
+.shine {
+  fill: var(--color-roscon-fruit-shine);
+}
+
+.crustTop,
+.crustBottom,
+.crustLight {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.crustTop {
+  stroke: var(--color-roscon-crust-top);
+}
+
+.crustBottom {
+  stroke: var(--color-roscon-crust-bottom);
+}
+
+.crustLight {
+  stroke: var(--color-roscon-crust-light);
+}
+
+.crumb1 {
+  stop-color: var(--color-roscon-crumb-1);
+}
+
+.crumb2 {
+  stop-color: var(--color-roscon-crumb-2);
+}

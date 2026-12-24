@@ -16,8 +16,8 @@ describe('Emphasis', () => {
   });
 
   it('se puede usar como etiqueta <em> dentro de los mensajes enriquecidos', () => {
-    const { container } = renderWithProviders(<p>{renderEmphasis([t('common.menu')])}</p>);
+    const { container } = renderWithProviders(<p>{renderEmphasis([t('menu.open')])}</p>);
 
-    expect(container.querySelector('em')).toHaveTextContent(t('common.menu'));
+    expect(container.querySelector('em')).toHaveTextContent(t('menu.open'));
   });
 });

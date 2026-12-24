@@ -28,6 +28,21 @@ describe('Home', () => {
 
     expect(screen.getByRole('button', { name: t('menu.open') })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+
+  it('con teclado se llega al aviso de cookies nada más entrar y, al configurarlo, el foco no se pierde', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+
+    await user.tab();
+    expect(screen.getByRole('link', { name: t('common.skipToContent') })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('link', { name: t('cookies.policy') })).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: t('cookies.settings') }));
+    await user.click(screen.getByRole('button', { name: t('cookies.save') }));
+    await waitFor(() => expect(screen.getByRole('main')).toHaveFocus());
   });
 
   it('en móvil, el visitante abre el menú, salta a «Nosotros» y vuelve a la página', async () => {
@@ -35,7 +50,7 @@ describe('Home', () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);
 
-    expect(screen.getByRole('heading', { level: 1, name: t('brand.nameWithSlogan') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: t('hero.title') })).toBeInTheDocument();
     const menuButton = screen.getByRole('button', { name: t('menu.open') });
     await user.click(menuButton);
 
@@ -66,11 +81,26 @@ describe('Home', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Cerramos por vacaciones');
     await user.click(screen.getByRole('button', { name: t('notice.close') }));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getAllByRole('link')[0]).toHaveFocus();
     unmount();
 
     withNotice({ texto: 'Aviso antiguo', hasta: '2000-01-01' });
     renderWithProviders(<Home />);
     expect(screen.queryByText('Aviso antiguo')).not.toBeInTheDocument();
     restore();
+  });
+
+  it('cada sección empieza por un enlace para saltársela, encadenado con la siguiente hasta el pie', () => {
+    decideCookies();
+    renderWithProviders(<Home />);
+
+    const sections = [...screen.getByRole('main').querySelectorAll('section[id]')];
+    const skips = sections.map((section) => section.querySelector('a, button, input, [tabindex]'));
+
+    expect(skips.map((skip) => skip?.getAttribute('href'))).toEqual([
+      ...sections.slice(1).map(({ id }) => `#${id}`),
+      `#${screen.getByRole('contentinfo').id}`,
+    ]);
+    skips.forEach((skip) => expect(skip).toHaveAccessibleName(expect.stringMatching(/^Saltar la sección/)));
   });
 });

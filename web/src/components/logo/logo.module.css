@@ -33,6 +33,10 @@
   color: var(--color-text-inverse);
 }
 
+.tone-inherit {
+  color: inherit;
+}
+
 .align-start {
   mask-position: left center;
   -webkit-mask-position: left center;
@@ -46,4 +50,12 @@
 .align-end {
   mask-position: right center;
   -webkit-mask-position: right center;
+}
+
+/* El alto contraste del sistema cambia los fondos, y el logo es un fondo recortado. */
+@media (forced-colors: active) {
+  .logo {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }

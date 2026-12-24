@@ -7,11 +7,11 @@ describe('Text', () => {
   it('muestra un encabezado que el lector de pantalla anuncia con su nivel', () => {
     renderWithProviders(
       <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY}>
-        {t('common.menu')}
+        {t('menu.open')}
       </Text>,
     );
 
-    expect(screen.getByRole('heading', { level: 2, name: t('common.menu') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: t('menu.open') })).toBeInTheDocument();
   });
 
   it('asocia una etiqueta a su campo para que se pueda pulsar y leer', () => {

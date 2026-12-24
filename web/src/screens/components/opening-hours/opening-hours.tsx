@@ -1,4 +1,5 @@
 import { useIntl } from 'react-intl';
+import { Tag, TagTone } from '@components/tag';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
 import { CONTENT } from '@/content';
 import { useNow } from '@hooks/use-now';
@@ -18,11 +19,11 @@ export const OpeningHours = ({ variant = OpeningHoursVariant.TABLE }: OpeningHou
 
   if (variant === OpeningHoursVariant.SUMMARY) {
     return (
-      <Text variant={TypographyVariant.BODY_MS} tone={TypographyTone.INHERIT} tabular className={styles.summary}>
+      <Text variant={TypographyVariant.BODY_MS} tone={TypographyTone.INHERIT} tabular>
         {groupWeek(horario.semana).map((group) => (
-          <Text key={group.days.join()} kind={TypographyKinds.SPAN} variant={TypographyVariant.BODY_MS} tone={TypographyTone.INHERIT} className={styles.line}>
+          <span key={group.days.join()} className={[styles.line, !group.ranges.length && styles.summaryClosed].filter(Boolean).join(' ')}>
             {formatGroupLine(group, formatMessage)}
-          </Text>
+          </span>
         ))}
       </Text>
     );
@@ -31,25 +32,23 @@ export const OpeningHours = ({ variant = OpeningHoursVariant.TABLE }: OpeningHou
   const week = getCurrentWeek(horario, getZonedNow(now, horario.zonaHoraria));
 
   return (
-    <div className={styles.openingHours}>
-      <table className={styles.table}>
-        <Text kind={TypographyKinds.CAPTION} variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY} className={styles.caption}>
-          {formatMessage({ id: OPENING_HOURS_MESSAGES.caption })}
-        </Text>
-        <tbody>
-          {week.map(({ day, ranges, isToday }) => (
-            <tr key={day} aria-current={isToday ? 'date' : undefined} className={[styles.row, isToday && styles.today].filter(Boolean).join(' ')}>
-              <th scope="row" className={styles.day}>
-                {capitalize(getDayName(day, formatMessage))}
-                {isToday && <span className={styles.badge}>{formatMessage({ id: OPENING_HOURS_MESSAGES.today })}</span>}
-              </th>
-              <td className={[styles.hours, !ranges.length && styles.closed].filter(Boolean).join(' ')}>
-                {ranges.length ? formatRanges(ranges, formatMessage) : formatMessage({ id: OPENING_HOURS_MESSAGES.closed })}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className={styles.table}>
+      <Text kind={TypographyKinds.CAPTION} variant={TypographyVariant.TITLE_M} className={styles.caption}>
+        {formatMessage({ id: OPENING_HOURS_MESSAGES.caption })}
+      </Text>
+      <tbody>
+        {week.map(({ day, ranges, isToday }) => (
+          <tr key={day} aria-current={isToday ? 'date' : undefined} className={isToday ? styles.today : undefined}>
+            <th scope="row" className={styles.day}>
+              {capitalize(getDayName(day, formatMessage))}
+              {isToday && <Tag label={formatMessage({ id: OPENING_HOURS_MESSAGES.today })} tone={TagTone.INVERSE} className={styles.badge} />}
+            </th>
+            <td className={[styles.hours, !ranges.length && styles.closed].filter(Boolean).join(' ')}>
+              {ranges.length ? formatRanges(ranges, formatMessage) : formatMessage({ id: OPENING_HOURS_MESSAGES.closed })}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 };

@@ -10,7 +10,7 @@ const Harness = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{t('common.menu')}</Button>
+      <Button onClick={() => setOpen(true)}>{t('menu.open')}</Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={t('brand.name')} placement={DialogPlacement.SIDE}>
         <Button onClick={() => setOpen(false)}>{t('common.close')}</Button>
         <a href="#inicio">{t('brand.nameWithSlogan')}</a>
@@ -23,7 +23,7 @@ describe('Dialog', () => {
   it('abre el panel, mantiene el foco dentro y lo devuelve al botón al cerrar', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Harness />);
-    const opener = screen.getByRole('button', { name: t('common.menu') });
+    const opener = screen.getByRole('button', { name: t('menu.open') });
 
     await user.click(opener);
     const dialog = screen.getByRole('dialog', { name: t('brand.name') });
@@ -47,11 +47,11 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     renderWithProviders(<Harness />);
 
-    await user.click(screen.getByRole('button', { name: t('common.menu') }));
+    await user.click(screen.getByRole('button', { name: t('menu.open') }));
     await user.tab();
     await user.keyboard('{Escape}');
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.getByRole('button', { name: t('common.menu') })).toHaveFocus();
+    expect(screen.getByRole('button', { name: t('menu.open') })).toHaveFocus();
   });
 });

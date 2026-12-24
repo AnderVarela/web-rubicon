@@ -17,7 +17,7 @@ describe('Container', () => {
     renderWithProviders(
       <section aria-label={t('brand.name')}>
         <Container>
-          <p>{t('common.menu')}</p>
+          <p>{t('menu.open')}</p>
         </Container>
       </section>,
     );

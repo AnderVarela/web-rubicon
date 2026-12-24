@@ -1,16 +1,18 @@
 import { useIntl } from 'react-intl';
-import { Button, ButtonJustify, ButtonVariant } from '@components/button';
-import { Eyebrow } from '@components/eyebrow';
+import { Button, ButtonVariant } from '@components/button';
+import { renderEmphasis } from '@components/emphasis';
 import { IconName } from '@components/icon';
-import { Logo, LogoVariant } from '@components/logo';
 import { Photo, PhotoRatio, PhotoTone, toPhotoSources } from '@components/photo';
-import { Section, SectionTone } from '@components/section';
-import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
-import heroPhoto from '@/assets/photos/hero-photo.jpg?w=480;800;1183&format=avif;webp;jpg&as=picture';
+import { Section } from '@components/section';
+import { Text, TypographyKinds, TypographyVariant } from '@components/text';
+import heroPhoto from '@/assets/photos/hero-photo.jpg?w=320;480;634&format=avif;webp;jpg&as=picture';
 import { CONTENT } from '@/content';
-import { SectionId } from '@screens/components/section-nav';
-import { StoreStatus, StoreStatusVariant } from '@screens/components/store-status';
-import { HeroSeal } from '@screens/home/components/hero-seal';
+import { PalmeritasCard, PalmeritasCardTone } from '@screens/components/palmeritas-card';
+import { Seal, SealTone } from '@screens/components/seal';
+import { SectionId, getSectionHref } from '@screens/components/section-nav';
+import { HeroFacts } from '@screens/home/components/hero-facts';
+import { OvenFrame } from '@screens/home/components/oven-frame';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './hero.module.css';
 import { HERO_MESSAGES, HERO_PHOTO_SIZES, HERO_TITLE_ID } from './hero.const';
 
@@ -19,53 +21,26 @@ export const Hero = () => {
   const { portada, contacto } = CONTENT;
 
   return (
-    <Section id={SectionId.HOME} labelledBy={HERO_TITLE_ID} tone={SectionTone.TRANSPARENT} className={styles.hero} containerClassName={styles.grid}>
+    <Section id={SectionId.HOME} skip={<SectionSkip id={SectionId.HOME} />} labelledBy={HERO_TITLE_ID} className={styles.hero} containerClassName={styles.grid}>
       <div className={styles.copy}>
-        <span aria-hidden="true" className={styles.halo} />
-        <Eyebrow className={styles.eyebrow}>{portada.linea}</Eyebrow>
-        <Text kind={TypographyKinds.H1} id={HERO_TITLE_ID} className={styles.title}>
-          <Logo variant={LogoVariant.WORDMARK_SLOGAN} label={formatMessage({ id: HERO_MESSAGES.title })} />
+        <Text kind={TypographyKinds.H1} variant={TypographyVariant.HERO} id={HERO_TITLE_ID}>
+          {formatMessage({ id: HERO_MESSAGES.title }, { em: renderEmphasis })}
         </Text>
-        <Text variant={TypographyVariant.BODY_L} className={styles.intro}>
+        <Text variant={TypographyVariant.LEAD} className={styles.intro}>
           {formatMessage({ id: HERO_MESSAGES.intro })}
         </Text>
-        <StoreStatus variant={StoreStatusVariant.PILL} className={styles.pill} />
         <div className={styles.actions}>
-          <Button href={`#${SectionId.CATALOG}`} justify={ButtonJustify.BETWEEN} icon={IconName.ARROW_DOWN} className={styles.action}>
+          <Button href={getSectionHref(SectionId.BREAD, true)} icon={IconName.ARROW_DOWN}>
             {formatMessage({ id: HERO_MESSAGES.ctaCatalog })}
           </Button>
-          <Button
-            href={contacto.urlComoLlegar}
-            external
-            variant={ButtonVariant.SECONDARY}
-            justify={ButtonJustify.BETWEEN}
-            icon={IconName.ARROW_UP_RIGHT}
-            className={styles.action}
-          >
+          <Button href={contacto.urlComoLlegar} external variant={ButtonVariant.SECONDARY}>
             {formatMessage({ id: HERO_MESSAGES.ctaDirections })}
           </Button>
         </div>
-        <dl className={styles.facts}>
-          <div className={styles.fact}>
-            <Text kind={TypographyKinds.DT} variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY}>
-              {formatMessage({ id: HERO_MESSAGES.today })}
-            </Text>
-            <Text kind={TypographyKinds.DD} variant={TypographyVariant.BODY_MS}>
-              <StoreStatus />
-            </Text>
-          </div>
-          <div className={styles.fact}>
-            <Text kind={TypographyKinds.DT} variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY}>
-              {formatMessage({ id: HERO_MESSAGES.where })}
-            </Text>
-            <Text kind={TypographyKinds.DD} variant={TypographyVariant.BODY_MS}>
-              {formatMessage({ id: HERO_MESSAGES.address }, { address: contacto.direccion, town: contacto.localidad })}
-            </Text>
-          </div>
-        </dl>
+        <HeroFacts className={styles.facts} />
       </div>
       <figure className={styles.figure}>
-        <span className={styles.frame}>
+        <OvenFrame className={styles.frame}>
           <Photo
             src={heroPhoto.img.src}
             sources={toPhotoSources(heroPhoto.sources)}
@@ -73,10 +48,11 @@ export const Hero = () => {
             priority
             alt={formatMessage({ id: HERO_MESSAGES.photoAlt })}
             ratio={PhotoRatio.FILL}
-            tone={PhotoTone.PEACH}
+            tone={PhotoTone.DARK}
           />
-          <HeroSeal line={portada.linea} />
-        </span>
+        </OvenFrame>
+        <Seal line={portada.linea} tone={SealTone.INK} className={styles.seal} />
+        <PalmeritasCard tone={PalmeritasCardTone.INK} className={styles.card} />
       </figure>
     </Section>
   );

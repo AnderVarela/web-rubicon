@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
 import { ProductPrice } from './product-price';
-import { ProductPriceLayout } from './product-price.const';
 
 describe('ProductPrice', () => {
   it('muestra el precio en euros con su unidad', () => {
@@ -12,7 +11,7 @@ describe('ProductPrice', () => {
   });
 
   it('invita a consultar en tienda cuando el producto no tiene precio', () => {
-    renderWithProviders(<ProductPrice product={{ precio: null, unidad: 'unidad' }} layout={ProductPriceLayout.INLINE} />);
+    renderWithProviders(<ProductPrice product={{ precio: null, unidad: 'unidad' }} />);
 
     expect(screen.getByText(t('price.ask'))).toBeInTheDocument();
     expect(screen.getByText(t('price.askNote'))).toBeInTheDocument();

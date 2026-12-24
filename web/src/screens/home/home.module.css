@@ -1,14 +1,21 @@
 .home {
   --hero-offset-desktop: var(--size-header);
   --section-scroll-offset: 0px;
-
+  --focus-offset-bottom: var(--size-dock);
   min-height: 100vh;
   padding-bottom: var(--size-dock);
   background: var(--color-background-base);
 }
 
 .withBanner {
-  padding-bottom: 240px;
+  --focus-offset-bottom: 260px;
+
+  padding-bottom: 260px;
+}
+
+/* Al moverse con el teclado, lo enfocado no queda debajo de la cabecera, la barra inferior ni el aviso de cookies. */
+.home :is(a, button, input, summary, iframe, [tabindex='0']) {
+  scroll-margin-block: calc(var(--section-scroll-offset) + var(--space-4)) calc(var(--focus-offset-bottom) + var(--space-4));
 }
 
 .top {
@@ -30,13 +37,23 @@
   .home,
   .withBanner {
     --section-scroll-offset: var(--size-header);
-
     padding-bottom: 0;
+  }
+
+  .home:not(.withBanner) {
+    --focus-offset-bottom: 0px;
   }
 
   .withNotice {
     --hero-offset-desktop: calc(var(--size-header) + var(--size-notice));
     --section-scroll-offset: calc(var(--size-header) + var(--size-notice));
+  }
+
+  /* La portada llena la pantalla, con la cinta pegada al borde de abajo. */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
   }
 
   .top {
