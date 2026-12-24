@@ -15,7 +15,7 @@ Ver [`docs/arquitectura-estatica.md`](../docs/arquitectura-estatica.md).
 
 ## Mostrar u ocultar los roscones
 
-En `../contenido/web.json`, `roscones.visible`: `true` pinta la sección del roscón de Reyes y `false` la quita. Los textos, tamaños y rellenos están en el mismo bloque. Cada relleno lleva `nombre` y `capas`: hasta dos, de abajo arriba, entre `nata`, `crema`, `trufa`, `chocolate`, `crema-tostada` y `crema-chocolate` (vacío = sin relleno). Son las que se ven en el dibujo.
+En `../contenido/web.json`, `roscones.visible`: `true` pinta la sección del roscón de Reyes y `false` la quita. Los textos, tamaños y rellenos están en el mismo bloque. Cada tamaño lleva `nombre` y `forma` (`redondo` o `alargado`). Cada relleno lleva `nombre` y `capas`: hasta dos, de abajo arriba, entre `nata`, `crema`, `trufa`, `chocolate`, `crema-tostada` y `crema-chocolate` (vacío = sin relleno). Son las que se ven en el dibujo.
 
 ## Fotos
 

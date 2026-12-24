@@ -1,4 +1,4 @@
-import type { CapaRoscon } from '@/content';
+import type { CapaRoscon, FormaRoscon } from '@/content';
 
 export const DRAWING_VIEW_BOX = '0 0 300 300';
 export const DRAWING_CENTER = 150;
@@ -7,7 +7,33 @@ export const DRAWING_CENTER = 150;
 export const OUTSIDE_SEED = 5;
 export const INSIDE_SEED = 17;
 
-export const RING_PATH = 'M150,28 a122,122 0 1,0 0.01,0 Z M150,106 a44,44 0 1,0 0.01,0 Z';
+// Línea central del roscón visto desde arriba: medio ancho, medio alto, radio de las esquinas y grosor de la masa.
+export interface RingShape {
+  halfWidth: number;
+  halfHeight: number;
+  corner: number;
+  thickness: number;
+}
+
+export const RING_SHAPES: Record<FormaRoscon, RingShape> = {
+  redondo: { halfWidth: 83, halfHeight: 83, corner: 83, thickness: 78 },
+  alargado: { halfWidth: 100, halfHeight: 54, corner: 46, thickness: 72 },
+};
+
+// Franjas de la masa, de fuera adentro: parte del grosor y color. Difuminadas dan el volumen.
+export const DOUGH_BASE = 'var(--color-roscon-dough-1)';
+export const DOUGH_BANDS = [
+  { width: 0.84, color: 'var(--color-roscon-dough-2)' },
+  { width: 0.62, color: 'var(--color-roscon-dough-3)' },
+  { width: 0.38, color: 'var(--color-roscon-dough-4)' },
+  { width: 0.16, color: 'var(--color-roscon-dough-5)' },
+];
+export const GLOSS_BAND = { width: 0.12, color: 'var(--color-roscon-gloss)' };
+export const SHADOW_COLOR = 'var(--color-roscon-shadow)';
+
+// Lo que asoma el relleno por fuera de la masa.
+export const EDGE_WIDTH = 7;
+
 export const DOME_PATH = 'M40,178 C40,120 82,82 150,82 C218,82 260,120 260,178';
 export const DOME_LIGHT_PATH = 'M52,170 C54,124 90,94 150,94 C210,94 246,124 248,170';
 export const BASE_PATH = 'M40,178 L260,178 L260,206 Q260,230 236,230 L64,230 Q40,230 40,206 Z';

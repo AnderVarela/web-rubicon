@@ -32,7 +32,8 @@ export const RosconBuilder = ({ tamanos, rellenos }: RosconBuilderProps) => {
         <figure className={styles.figure}>
           <div className={styles.art}>
             <RosconOutside
-              label={formatMessage({ id: ROSCON_BUILDER_MESSAGES.outsideAlt })}
+              label={formatMessage({ id: ROSCON_BUILDER_MESSAGES.outsideAlt[size.forma] })}
+              shape={size.forma}
               scale={getScale(sizeIndex, tamanos.length)}
               edgeColor={getEdgeColor(filling.capas)}
             />
@@ -57,8 +58,8 @@ export const RosconBuilder = ({ tamanos, rellenos }: RosconBuilderProps) => {
           </Text>
         </div>
         <div role="radiogroup" aria-labelledby={ROSCON_SIZES_ID} className={styles.sizes}>
-          {tamanos.map((name, index) => (
-            <label key={name} className={styles.size}>
+          {tamanos.map(({ nombre }, index) => (
+            <label key={nombre} className={styles.size}>
               <input
                 type="radio"
                 name={`${id}-tamano`}
@@ -67,7 +68,7 @@ export const RosconBuilder = ({ tamanos, rellenos }: RosconBuilderProps) => {
                 className={styles.input}
               />
               <span aria-hidden="true" className={styles.ring} style={getRingStyle(index, tamanos.length)} />
-              {name}
+              {nombre}
             </label>
           ))}
         </div>
@@ -105,7 +106,7 @@ export const RosconBuilder = ({ tamanos, rellenos }: RosconBuilderProps) => {
             {formatMessage({ id: ROSCON_BUILDER_MESSAGES.yours })}
           </Text>
           <Text kind={TypographyKinds.P} variant={TypographyVariant.TITLE_M} tone={TypographyTone.INVERSE} className={styles.choice}>
-            <span aria-live="polite">{formatMessage({ id: ROSCON_BUILDER_MESSAGES.summary }, { size, filling: filling.nombre })}</span>
+            <span aria-live="polite">{formatMessage({ id: ROSCON_BUILDER_MESSAGES.summary }, { size: size.nombre, filling: filling.nombre })}</span>
           </Text>
           <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.INVERSE_MUTED}>
             {formatMessage({ id: ROSCON_BUILDER_MESSAGES.order })}

@@ -13,7 +13,10 @@ const roscones: Roscones = {
   textoRellenos: 'rellenos de prueba',
   textoReserva: 'Sin reserva',
   nota: 'Solo en temporada.',
-  tamanos: ['Pequeño', 'Grande'],
+  tamanos: [
+    { nombre: 'Pequeño', forma: 'redondo' },
+    { nombre: 'Grande', forma: 'alargado' },
+  ],
   rellenos: [
     { nombre: 'Solo', capas: [] },
     { nombre: 'Trufa', capas: ['trufa'] },

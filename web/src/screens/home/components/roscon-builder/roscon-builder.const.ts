@@ -6,7 +6,7 @@ export const ROSCON_BUILDER_MESSAGES = {
   fillings: 'roscon.fillings',
   outside: 'roscon.outside',
   inside: 'roscon.inside',
-  outsideAlt: 'roscon.outsideAlt',
+  outsideAlt: { redondo: 'roscon.outsideAlt', alargado: 'roscon.outsideLongAlt' },
   insideAlt: 'roscon.insideAlt',
   yours: 'roscon.yours',
   summary: 'roscon.summary',
@@ -23,4 +23,4 @@ export const SCALE_RANGE = { from: 0.56, to: 1 };
 export const RING_SIZE_RANGE = { from: 12, to: 28 };
 export const RING_STROKE_RANGE = { from: 3, to: 4.5 };
 
-export const PLAIN_SWATCH = 'var(--color-roscon-crust-3)';
+export const PLAIN_SWATCH = 'var(--color-roscon-plain)';

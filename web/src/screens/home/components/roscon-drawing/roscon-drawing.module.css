@@ -25,9 +25,18 @@
     fill 0.4s;
 }
 
-.edge {
+/* La forma va también en CSS para que pase de redonda a alargada poco a poco.
+   Safari no lo admite: ahí vale el atributo «d» y el cambio es inmediato. */
+.band {
   fill: none;
-  transition: stroke 0.4s;
+  d: var(--roscon-path);
+  transition:
+    d 0.7s var(--ease-out-soft),
+    stroke 0.4s;
+}
+
+.topping {
+  transition: transform 0.7s var(--ease-out-soft);
 }
 
 .shadow {
@@ -55,30 +64,6 @@
 
 .crustLight {
   stroke: var(--color-roscon-crust-light);
-}
-
-.crust1 {
-  stop-color: var(--color-roscon-crust-1);
-}
-
-.crust2 {
-  stop-color: var(--color-roscon-crust-2);
-}
-
-.crust3 {
-  stop-color: var(--color-roscon-crust-3);
-}
-
-.crust4 {
-  stop-color: var(--color-roscon-crust-4);
-}
-
-.crust5 {
-  stop-color: var(--color-roscon-crust-5);
-}
-
-.gloss {
-  stop-color: var(--color-roscon-gloss);
 }
 
 .crumb1 {

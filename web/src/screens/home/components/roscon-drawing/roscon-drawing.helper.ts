@@ -15,6 +15,7 @@ import {
   OUTSIDE_SEED,
   SUGAR,
   SUGAR_GRAIN,
+  type RingShape,
 } from './roscon-drawing.const';
 
 export interface Spot {
@@ -33,8 +34,21 @@ export interface Fruit {
   id: string;
   x: number;
   y: number;
+  color: string;
+}
+
+// Algo que va sobre la masa: su sitio a lo largo del roscón (0 a 1) y a lo ancho (-1 dentro, 1 fuera).
+export interface Topping {
+  id: string;
+  along: number;
+  across: number;
   angle: number;
   color: string;
+  line?: string;
+  opacity?: number;
+  // Sin radios es fruta escarchada.
+  rx?: number;
+  ry?: number;
 }
 
 export interface Layer {
@@ -61,44 +75,103 @@ const times = <T>(count: number, build: (index: number) => T) => Array.from({ le
 export const getSpotTransform = ({ angle, x, y }: Pick<Spot, 'angle' | 'x' | 'y'>) =>
   angle === undefined ? undefined : `rotate(${angle} ${x} ${y})`;
 
-// Azúcar, almendra y fruta escarchada repartidas por el anillo.
-export const buildOutside = () => {
+// Azúcar, almendra y fruta escarchada, repartidas sin atarse a una forma: al cambiar de tamaño se recolocan.
+export const buildToppings = (): Topping[] => {
   const random = createRandom(OUTSIDE_SEED);
-  const point = (radius: number, angle: number) => ({
-    x: round(DRAWING_CENTER + radius * Math.cos(angle)),
-    y: round(DRAWING_CENTER + radius * Math.sin(angle)),
-  });
 
-  const sugars = times(9, (index): Spot => {
-    const angle = (index / 9) * Math.PI * 2 + random() * 0.3;
-    const position = point(80 + random() * 12, angle);
-    return {
-      id: `azucar-${index}`,
-      ...position,
-      rx: round(13 + random() * 6),
-      ry: round(8 + random() * 4),
-      angle: toDegrees(angle) + 90,
-      color: SUGAR,
-      opacity: 0.88,
-    };
-  });
-  const almonds = times(12, (index): Spot => {
-    const angle = random() * Math.PI * 2;
-    const position = point(60 + random() * 50, angle);
-    return { id: `almendra-${index}`, ...position, rx: 7, ry: 3.2, angle: round(random() * 180), color: ALMOND, line: ALMOND_LINE };
-  });
-  const fruits = OUTSIDE_FRUITS.map((color, index): Fruit => {
-    const angle = (index / OUTSIDE_FRUITS.length) * Math.PI * 2 + 0.25;
-    return { id: `fruta-${index}`, ...point(84 + (index % 2 ? -8 : 8), angle), angle: toDegrees(angle) + 90, color };
-  });
-  const grains = times(80, (index): Spot => {
-    const angle = random() * Math.PI * 2;
-    const position = point(56 + random() * 58, angle);
+  const sugars = times(9, (index): Topping => ({
+    id: `azucar-${index}`,
+    along: index / 9 + random() * 0.04,
+    across: -0.1 + random() * 0.3,
+    rx: round(13 + random() * 6),
+    ry: round(8 + random() * 4),
+    angle: 0,
+    color: SUGAR,
+    opacity: 0.88,
+  }));
+  const almonds = times(12, (index): Topping => ({
+    id: `almendra-${index}`,
+    along: random(),
+    across: -0.65 + random() * 1.3,
+    angle: random() * 180,
+    rx: 7,
+    ry: 3.2,
+    color: ALMOND,
+    line: ALMOND_LINE,
+  }));
+  const fruits = OUTSIDE_FRUITS.map((color, index): Topping => ({
+    id: `fruta-${index}`,
+    along: index / OUTSIDE_FRUITS.length + 0.04,
+    across: index % 2 ? -0.2 : 0.2,
+    angle: 0,
+    color,
+  }));
+  const grains = times(80, (index): Topping => {
+    const along = random();
+    const across = -0.85 + random() * 1.7;
     const radius = round(1.4 + random() * 1.9);
-    return { id: `grano-${index}`, ...position, rx: radius, ry: radius, color: SUGAR_GRAIN, opacity: 0.92 };
+    return { id: `grano-${index}`, along, across, angle: 0, rx: radius, ry: radius, color: SUGAR_GRAIN, opacity: 0.92 };
   });
 
-  return { spots: [...sugars, ...almonds], fruits, grains };
+  return [...sugars, ...almonds, ...fruits, ...grains];
+};
+
+// Rectángulo de esquinas redondeadas; con el radio igual al medio lado es un círculo.
+// Los dos tienen los mismos tramos, y así el navegador puede pasar de uno a otro.
+export const getRingPath = ({ halfWidth, halfHeight, corner }: RingShape) => {
+  const c = DRAWING_CENTER;
+  const x = halfWidth - corner;
+  const y = halfHeight - corner;
+  const arc = (toX: number, toY: number) => `A${corner} ${corner} 0 0 1 ${toX} ${toY}`;
+  return [
+    `M${c - x} ${c - halfHeight}`,
+    `H${c + x}`,
+    arc(c + halfWidth, c - y),
+    `V${c + y}`,
+    arc(c + x, c + halfHeight),
+    `H${c - x}`,
+    arc(c - halfWidth, c + y),
+    `V${c - y}`,
+    arc(c - x, c - halfHeight),
+    'Z',
+  ].join(' ');
+};
+
+// Punto de la línea central, en el sentido de las agujas del reloj desde arriba a la izquierda, separado «offset» hacia fuera.
+export const getRingPoint = ({ halfWidth, halfHeight, corner }: RingShape, along: number, offset: number) => {
+  const x = halfWidth - corner;
+  const y = halfHeight - corner;
+  const arc = (Math.PI * corner) / 2;
+  // Cada lado con la esquina que lo sigue: largo, principio del lado y centro de la esquina.
+  const sides = [
+    { length: 2 * x, start: [-x, -halfHeight], center: [x, -y] },
+    { length: 2 * y, start: [halfWidth, -y], center: [x, y] },
+    { length: 2 * x, start: [x, halfHeight], center: [-x, y] },
+    { length: 2 * y, start: [-halfWidth, y], center: [-x, -y] },
+  ];
+  const total = sides.reduce((sum, { length }) => sum + length + arc, 0);
+
+  let distance = (along % 1) * total;
+  let index = 0;
+  while (index < sides.length - 1 && distance > sides[index].length + arc) {
+    distance -= sides[index].length + arc;
+    index += 1;
+  }
+
+  const { length, start, center } = sides[index];
+  const onCorner = distance > length;
+  const angle = (index * Math.PI) / 2 + (onCorner ? (distance - length) / corner : 0);
+  const forward = [Math.cos(angle), Math.sin(angle)];
+  const outward = [Math.sin(angle), -Math.cos(angle)];
+  const point = [0, 1].map((axis) =>
+    onCorner ? center[axis] + outward[axis] * (corner + offset) : start[axis] + forward[axis] * distance + outward[axis] * offset,
+  );
+  return { x: round(DRAWING_CENTER + point[0]), y: round(DRAWING_CENTER + point[1]), angle: toDegrees(angle) };
+};
+
+export const getToppingTransform = (shape: RingShape, { along, across, angle }: Topping) => {
+  const point = getRingPoint(shape, along, (across * shape.thickness) / 2);
+  return `translate(${point.x}px, ${point.y}px) rotate(${round(point.angle + angle)}deg)`;
 };
 
 const bezier = (t: number, [a, b, c, d]: [number, number, number, number]) =>
@@ -120,7 +193,7 @@ export const buildInside = () => {
   });
   const fruits = INSIDE_FRUITS.map(({ at, color }, index): Fruit => {
     const { x, y } = alongDome(at);
-    return { id: `fruta-${index}`, x, y: y - 7, angle: 0, color };
+    return { id: `fruta-${index}`, x, y: y - 7, color };
   });
   const almonds = INSIDE_ALMONDS.map(({ at, angle }, index): Spot => {
     const { x, y } = alongDome(at);

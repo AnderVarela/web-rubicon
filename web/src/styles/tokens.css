@@ -71,15 +71,16 @@
   --color-mortar: #6a5242;
 
   /* Dibujo del roscón */
-  --color-roscon-crust-1: #8e4a1f;
-  --color-roscon-crust-2: #c27637;
-  --color-roscon-crust-3: #e3a65e;
-  --color-roscon-crust-4: #c47736;
-  --color-roscon-crust-5: #874519;
+  --color-roscon-dough-1: #94501f;
+  --color-roscon-dough-2: #b96d30;
+  --color-roscon-dough-3: #d38c45;
+  --color-roscon-dough-4: #e6a85e;
+  --color-roscon-dough-5: #edb873;
+  --color-roscon-gloss: #f7cf92;
+  --color-roscon-plain: #e3a65e;
   --color-roscon-crust-top: #b05f25;
   --color-roscon-crust-bottom: #b8692b;
   --color-roscon-crust-light: #d88a43;
-  --color-roscon-gloss: #fff4e0;
   --color-roscon-crumb-1: #f3d39e;
   --color-roscon-crumb-2: #e9c084;
   --color-roscon-crumb-hole: #d6a866;
