@@ -15,7 +15,7 @@ export const NoticeBar = ({ text, onClose }: NoticeBarProps) => {
 
   return (
     <div role="status" className={styles.noticeBar}>
-      <Icon name={IconName.INFO} size={IconSize.S} tone={IconTone.INVERSE_ACCENT} />
+      <Icon name={IconName.INFO} size={IconSize.S} tone={IconTone.INVERSE_ACCENT} className={styles.icon} />
       <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.CAPTION} tone={TypographyTone.INHERIT} className={styles.text}>
         {text}
       </Text>

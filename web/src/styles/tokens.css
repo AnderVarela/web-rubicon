@@ -35,6 +35,7 @@
   --color-background-transparent: rgb(251 246 239 / 0%);
   --color-surface-hover: rgb(244 236 225 / 70%);
   --color-surface-inverse-hover: rgb(251 246 239 / 10%);
+  --color-frame: #f3eadf;
   --color-photo-dark: #3a2a20;
   --color-switch-off: #8a7262;
   --color-backdrop: rgb(34 23 15 / 45%);
@@ -54,16 +55,6 @@
   --color-status-open-pulse: rgb(78 138 92 / 50%);
   --color-status-open-pulse-end: rgb(78 138 92 / 0%);
   --color-status-closed: #b0654a;
-
-  /* Historias de la portada */
-  --color-story: #140d08;
-  --color-story-shade-top: rgb(20 13 8 / 66%);
-  --color-story-shade-text: rgb(20 13 8 / 60%);
-  --color-story-shade-bottom: rgb(20 13 8 / 86%);
-  --color-story-shade-end: rgb(20 13 8 / 0%);
-  --color-story-track: rgb(251 246 239 / 32%);
-  --color-story-end-1: #f9e4d3;
-  --color-story-end-2: #f2cdb2;
 
   /* Dibujo del roscón */
   --color-roscon-dough-1: #94501f;
@@ -119,8 +110,8 @@
   --shadow-polaroid: 0 1px 2px rgb(59 42 32 / 10%), 0 20px 40px -22px rgb(59 42 32 / 45%);
   --shadow-polaroid-hover: 0 1px 2px rgb(59 42 32 / 10%), 0 30px 50px -24px rgb(59 42 32 / 50%);
   --shadow-seal: 0 10px 30px -12px rgb(59 42 32 / 35%);
-  --shadow-story: 0 2px 4px rgb(34 23 15 / 12%), 0 46px 80px -38px rgb(34 23 15 / 62%), 0 0 120px -44px rgb(230 168 115 / 50%);
-  --shadow-chip: inset 0 0 0 1px rgb(59 42 32 / 8%), 0 22px 40px -20px rgb(59 42 32 / 45%);
+  --shadow-seal-ink: 0 10px 30px -12px rgb(34 23 15 / 55%);
+  --shadow-frame: 0 2px 4px rgb(34 23 15 / 6%), 0 32px 60px -34px rgb(34 23 15 / 50%);
   --shadow-builder: 0 1px 2px rgb(59 42 32 / 6%), 0 24px 50px -30px rgb(59 42 32 / 45%);
   --shadow-option: 0 1px 2px rgb(59 42 32 / 12%), 0 6px 14px -8px rgb(59 42 32 / 35%);
   --shadow-pin: 0 10px 24px -6px rgb(59 42 32 / 50%);

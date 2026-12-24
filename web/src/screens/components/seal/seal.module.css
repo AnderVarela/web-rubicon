@@ -3,11 +3,20 @@
   place-items: center;
   aspect-ratio: 1;
   border-radius: 50%;
+  pointer-events: none;
+  animation: var(--animation-seal) 0.9s var(--ease-spring) 1s backwards;
+}
+
+.light {
   background: var(--color-paper);
   box-shadow: var(--shadow-seal);
   color: var(--color-text-primary);
-  pointer-events: none;
-  animation: var(--animation-seal) 0.9s var(--ease-spring) 1s backwards;
+}
+
+.ink {
+  background: var(--color-background-inverse);
+  box-shadow: var(--shadow-seal-ink);
+  color: var(--color-text-inverse);
 }
 
 .ring {

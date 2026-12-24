@@ -1,5 +1,6 @@
 .roscon {
-  padding: clamp(56px, 7vw, 104px) 0 0;
+  padding: clamp(72px, 9vw, 136px) 0;
+  background: var(--color-background-subtle);
 }
 
 .card {

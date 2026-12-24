@@ -3,6 +3,7 @@ import { SectionId } from '@screens/components/section-nav';
 // Orden de las secciones que activan el menú al hacer scroll.
 export const SPY_SECTIONS: SectionId[] = [
   SectionId.PALMERITAS,
+  SectionId.ROSCON,
   SectionId.BREAD,
   SectionId.ABOUT,
   SectionId.REVIEWS,

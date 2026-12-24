@@ -19,7 +19,7 @@ En `../contenido/web.json`, `roscones.visible`: `true` pinta la sección del ros
 
 ## Fotos
 
-Las fotos se dejan en `../contenido/imagenes/` en su tamaño original. Al compilar se generan solas las variantes AVIF, WebP y JPG de 320, 640 y 1080 px y una vista previa borrosa. Las fotos verticales de las historias de la portada están en `src/assets/photos/historias/` y su orden en `src/screens/home/components/hero-stories/hero-stories.const.ts`; la primera se precarga desde el `<head>`.
+Las fotos se dejan en `../contenido/imagenes/` en su tamaño original. Al compilar se generan solas las variantes AVIF, WebP y JPG de 320, 640 y 1080 px y una vista previa borrosa. La foto de portada se precarga desde el `<head>`.
 
 ## Estructura
 
