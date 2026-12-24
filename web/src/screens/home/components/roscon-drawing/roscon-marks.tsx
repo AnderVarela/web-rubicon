@@ -1,4 +1,3 @@
-import styles from './roscon-drawing.module.css';
 import { getSpotTransform, type Fruit, type Spot } from './roscon-drawing.helper';
 
 export const Spots = ({ spots }: { spots: Spot[] }) =>
@@ -16,17 +15,5 @@ export const Spots = ({ spots }: { spots: Spot[] }) =>
     />
   ));
 
-interface FruitsProps {
-  fruits: Fruit[];
-  width: number;
-  height: number;
-  shine?: boolean;
-}
-
-export const Fruits = ({ fruits, width, height, shine = false }: FruitsProps) =>
-  fruits.map(({ id, x, y, angle, color }) => (
-    <g key={id} transform={getSpotTransform({ x, y, angle })}>
-      <rect x={x - width / 2} y={y - height / 2} width={width} height={height} rx={3.5} style={{ fill: color }} />
-      {shine && <rect x={x - 6} y={y - height / 3} width={8} height={3} rx={1.5} className={styles.shine} />}
-    </g>
-  ));
+export const Fruits = ({ fruits }: { fruits: Fruit[] }) =>
+  fruits.map(({ id, x, y, color }) => <rect key={id} x={x - 9} y={y - 5} width={18} height={10} rx={3} style={{ fill: color }} />);

@@ -119,6 +119,14 @@ export interface Portada {
 // Lo que se dibuja dentro del roscón.
 export type CapaRoscon = 'nata' | 'crema' | 'trufa' | 'chocolate' | 'crema-tostada' | 'crema-chocolate';
 
+// Cómo se dibuja visto desde arriba.
+export type FormaRoscon = 'redondo' | 'alargado';
+
+export interface TamanoRoscon {
+  nombre: string;
+  forma: FormaRoscon;
+}
+
 export interface RellenoRoscon {
   nombre: string;
   capas: CapaRoscon[];
@@ -133,7 +141,7 @@ export interface Roscones {
   textoRellenos: string;
   textoReserva: string;
   nota: string;
-  tamanos: string[];
+  tamanos: TamanoRoscon[];
   rellenos: RellenoRoscon[];
 }
 

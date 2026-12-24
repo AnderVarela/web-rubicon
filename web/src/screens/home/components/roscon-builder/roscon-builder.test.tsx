@@ -1,11 +1,16 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { RellenoRoscon } from '@/content';
+import type { RellenoRoscon, TamanoRoscon } from '@/content';
 import { renderWithProviders, t } from '@test/render-with-providers';
 import { RosconBuilder } from './roscon-builder';
 import { getScale, getSwatch } from './roscon-builder.helper';
 
-const tamanos = ['Rosquito', 'Cuarto', 'Medio', 'Kilo'];
+const tamanos: TamanoRoscon[] = [
+  { nombre: 'Rosquito', forma: 'redondo' },
+  { nombre: 'Cuarto', forma: 'redondo' },
+  { nombre: 'Medio', forma: 'redondo' },
+  { nombre: 'Kilo', forma: 'alargado' },
+];
 const rellenos: RellenoRoscon[] = [
   { nombre: 'Solo', capas: [] },
   { nombre: 'Nata', capas: ['nata'] },
@@ -19,8 +24,10 @@ describe('RosconBuilder', () => {
     const user = userEvent.setup();
     renderWithProviders(<RosconBuilder tamanos={tamanos} rellenos={rellenos} />);
     expect(screen.getByText(summary('Medio', 'Nata'))).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: t('roscon.outsideAlt') })).toBeInTheDocument();
 
     await user.click(screen.getByRole('radio', { name: 'Kilo' }));
+    expect(screen.getByRole('img', { name: t('roscon.outsideLongAlt') })).toBeInTheDocument();
     await user.click(screen.getByRole('radio', { name: 'Crema tostada y nata' }));
 
     expect(screen.getByText(summary('Kilo', 'Crema tostada y nata'))).toBeInTheDocument();
@@ -43,7 +50,7 @@ describe('RosconBuilder', () => {
   });
 
   it('funciona aunque haya menos opciones que las que salen elegidas', () => {
-    renderWithProviders(<RosconBuilder tamanos={['Único']} rellenos={[{ nombre: 'Solo', capas: [] }]} />);
+    renderWithProviders(<RosconBuilder tamanos={[{ nombre: 'Único', forma: 'redondo' }]} rellenos={[{ nombre: 'Solo', capas: [] }]} />);
 
     expect(screen.getByText(summary('Único', 'Solo'))).toBeInTheDocument();
   });

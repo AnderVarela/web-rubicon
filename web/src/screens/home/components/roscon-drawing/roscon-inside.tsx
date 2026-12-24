@@ -67,7 +67,7 @@ export const RosconInside = ({ label, layers }: RosconInsideProps) => {
           <path d={DOME_PATH} strokeWidth={10} className={styles.crustTop} />
           <path d={DOME_LIGHT_PATH} strokeWidth={3} opacity={0.6} className={styles.crustLight} />
           <Spots spots={sugars} />
-          <Fruits fruits={fruits} width={18} height={10} />
+          <Fruits fruits={fruits} />
           <Spots spots={toppings} />
         </g>
       </g>

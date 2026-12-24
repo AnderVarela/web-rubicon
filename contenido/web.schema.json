@@ -59,7 +59,20 @@
         "textoRellenos": { "type": "string", "minLength": 1, "description": "Detrás del número de rellenos, que se cuenta solo: «7 rellenos, o solo, como siempre»" },
         "textoReserva": { "type": "string", "minLength": 1 },
         "nota": { "type": "string", "description": "Línea pequeña al final del texto: «Solo en temporada de Reyes.»" },
-        "tamanos": { "type": "array", "description": "De menor a mayor", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "tamanos": {
+          "type": "array",
+          "description": "De menor a mayor",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["nombre", "forma"],
+            "properties": {
+              "nombre": { "type": "string", "minLength": 1 },
+              "forma": { "enum": ["redondo", "alargado"], "description": "Cómo se dibuja visto desde arriba" }
+            }
+          }
+        },
         "rellenos": {
           "type": "array",
           "minItems": 1,

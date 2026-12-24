@@ -249,6 +249,7 @@
   "roscon.outside": "Outside",
   "roscon.inside": "Inside",
   "roscon.outsideAlt": "Illustration of the roscón seen from above",
+  "roscon.outsideLongAlt": "Illustration of an elongated roscón seen from above",
   "roscon.insideAlt": "Illustration of the roscón cut open. Filling: {filling}",
   "roscon.yours": "Your roscón",
   "roscon.summary": "{size} · {filling}",

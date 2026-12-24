@@ -27,10 +27,22 @@
     "textoReserva": "Sin reserva: ven a por el tuyo a la tienda",
     "nota": "Solo en temporada de Reyes.",
     "tamanos": [
-      "Rosquito",
-      "Cuarto",
-      "Medio",
-      "Kilo"
+      {
+        "nombre": "Rosquito",
+        "forma": "redondo"
+      },
+      {
+        "nombre": "Cuarto",
+        "forma": "redondo"
+      },
+      {
+        "nombre": "Medio",
+        "forma": "redondo"
+      },
+      {
+        "nombre": "Kilo",
+        "forma": "alargado"
+      }
     ],
     "rellenos": [
       {

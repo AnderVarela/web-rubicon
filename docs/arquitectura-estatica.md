@@ -75,7 +75,7 @@ docs/
 |---|---|---|
 | `portada` | Introducción y página 404 | `linea`: el texto del sello; `frases[]`: la cinta que pasa bajo la portada; `fotoTarjeta`: la tarjeta que lleva a las palmeritas |
 | `aviso` | Franja superior | `{ texto, hasta }`, o `null` si no hay franja |
-| `roscones` | El roscón de Reyes | `visible` (`true` = la sección se pinta, `false` = no), `titulo`, `tituloDestacado` (final en cursiva), `texto`, `textoTamanos`, `textoRellenos`, `textoReserva`, `nota`, `tamanos[]` (de menor a mayor) y `rellenos[]` con `nombre` y `capas[]` (lo que se dibuja, de abajo arriba; vacío = sin relleno) |
+| `roscones` | El roscón de Reyes | `visible` (`true` = la sección se pinta, `false` = no), `titulo`, `tituloDestacado` (final en cursiva), `texto`, `textoTamanos`, `textoRellenos`, `textoReserva`, `nota`, `tamanos[]` (de menor a mayor) con `nombre` y `forma` (`redondo` o `alargado`) y `rellenos[]` con `nombre` y `capas[]` (lo que se dibuja, de abajo arriba; vacío = sin relleno) |
 | `catalogo[]` | Palmeritas y Nuestro pan | Categorías con `id`, `nombre` y `productos[]`. La categoría `palmeritas` tiene su propia sección, con `familias[]` como filtros; el resto son las pestañas de Nuestro pan |
 | `catalogo[].productos[]` | Tarjeta y ficha | `id`, `nombre` (corto, dentro de su categoría), `nombreCompleto` (ficha y buscador), `familia`, `descripcion`, `descripcionLarga`, `precio`, `unidad`, `etiqueta`, `ingredientes`, `alergenos[]`, `foto` (tarjeta, 1:1), `fotoFicha` (ficha, 4:3) |
 | `equipo[]` | Nosotros | `id`, `nombre`, `puesto`, `descripcion`, `foto` |
