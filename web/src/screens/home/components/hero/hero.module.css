@@ -97,6 +97,7 @@
     flex-direction: column;
     justify-content: center;
     padding-top: var(--hero-offset-desktop, var(--size-header));
+    --section-skip-top: calc(var(--hero-offset-desktop, var(--size-header)) + var(--space-2));
   }
 
   .grid {

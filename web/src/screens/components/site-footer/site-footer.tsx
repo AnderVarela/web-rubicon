@@ -10,7 +10,7 @@ import { OpeningHours, OpeningHoursVariant } from '@screens/components/opening-h
 import { SectionNav, SectionNavVariant } from '@screens/components/section-nav';
 import { SocialLinks } from '@screens/components/social-links';
 import styles from './site-footer.module.css';
-import { SITE_FOOTER_MESSAGES } from './site-footer.const';
+import { SITE_FOOTER_ID, SITE_FOOTER_MESSAGES } from './site-footer.const';
 
 export interface SiteFooterProps {
   fromHome?: boolean;
@@ -22,7 +22,7 @@ export const SiteFooter = ({ fromHome = true }: SiteFooterProps) => {
   const { contacto } = CONTENT;
 
   return (
-    <footer className={styles.siteFooter}>
+    <footer id={SITE_FOOTER_ID} className={styles.siteFooter}>
       <Container>
         <div className={styles.columns}>
           <div className={styles.brand}>

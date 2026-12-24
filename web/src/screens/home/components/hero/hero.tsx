@@ -12,6 +12,7 @@ import { Seal, SealTone } from '@screens/components/seal';
 import { SectionId, getSectionHref } from '@screens/components/section-nav';
 import { HeroFacts } from '@screens/home/components/hero-facts';
 import { OvenFrame } from '@screens/home/components/oven-frame';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './hero.module.css';
 import { HERO_MESSAGES, HERO_PHOTO_SIZES, HERO_TITLE_ID } from './hero.const';
 
@@ -20,7 +21,7 @@ export const Hero = () => {
   const { portada, contacto } = CONTENT;
 
   return (
-    <Section id={SectionId.HOME} labelledBy={HERO_TITLE_ID} className={styles.hero} containerClassName={styles.grid}>
+    <Section id={SectionId.HOME} skip={<SectionSkip id={SectionId.HOME} />} labelledBy={HERO_TITLE_ID} className={styles.hero} containerClassName={styles.grid}>
       <div className={styles.copy}>
         <Text kind={TypographyKinds.H1} variant={TypographyVariant.HERO} id={HERO_TITLE_ID}>
           {formatMessage({ id: HERO_MESSAGES.title }, { em: renderEmphasis })}

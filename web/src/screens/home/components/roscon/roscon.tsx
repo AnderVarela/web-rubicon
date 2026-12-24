@@ -6,6 +6,7 @@ import { Section } from '@components/section';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant, TypographyWeight } from '@components/text';
 import { CONTENT, type Roscones } from '@/content';
 import { SectionId } from '@screens/components/section-nav';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './roscon.module.css';
 import { ROSCON_FILLINGS_ID, ROSCON_MESSAGES, ROSCON_SIZES_ID, ROSCON_TITLE_ID } from './roscon.const';
 import { getRingStyle } from './roscon.helper';
@@ -19,7 +20,7 @@ export const Roscon = ({ roscones }: RosconProps) => {
   const { formatMessage } = useIntl();
 
   return (
-    <Section id={SectionId.ROSCON} labelledBy={ROSCON_TITLE_ID} className={styles.roscon}>
+    <Section id={SectionId.ROSCON} skip={<SectionSkip id={SectionId.ROSCON} />} labelledBy={ROSCON_TITLE_ID} className={styles.roscon}>
       <Reveal className={styles.card}>
         <div className={styles.copy}>
           <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={ROSCON_TITLE_ID}>

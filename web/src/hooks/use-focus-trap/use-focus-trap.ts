@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import { getFocusable, getTrappedTarget } from './use-focus-trap.helper';
+import { focusMain, getFocusable, getTrappedTarget } from './use-focus-trap.helper';
 
 // Atrapa el foco dentro de un diálogo y lo devuelve al elemento que lo abrió al cerrarse.
 export const useFocusTrap = (
@@ -26,7 +26,9 @@ export const useFocusTrap = (
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      previous?.focus?.();
+      // Quien lo abrió puede haber desaparecido (el aviso de cookies, al configurar desde él).
+      if (previous && previous !== document.body && previous.isConnected) previous.focus();
+      else focusMain();
     };
   }, [active, rootRef, initialFocusRef]);
 };

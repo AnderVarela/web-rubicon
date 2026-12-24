@@ -13,6 +13,7 @@ import { useNow } from '@hooks/use-now';
 import { SectionId } from '@screens/components/section-nav';
 import { FeaturedReview } from '@screens/home/components/featured-review';
 import { ReviewCard } from '@screens/home/components/review-card';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './reviews.module.css';
 import { REVIEWS_COLUMNS, REVIEWS_MESSAGES, REVIEWS_TITLE_ID } from './reviews.const';
 import { getAvatarTone, splitIntoColumns } from './reviews.helper';
@@ -31,7 +32,7 @@ export const Reviews = () => {
   );
 
   return (
-    <Section id={SectionId.REVIEWS} labelledBy={REVIEWS_TITLE_ID} containerClassName={styles.grid}>
+    <Section id={SectionId.REVIEWS} skip={<SectionSkip id={SectionId.REVIEWS} />} labelledBy={REVIEWS_TITLE_ID} containerClassName={styles.grid}>
       <Reveal className={styles.summary}>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={REVIEWS_TITLE_ID}>
           {intl.formatMessage({ id: REVIEWS_MESSAGES.title })}

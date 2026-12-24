@@ -1,6 +1,9 @@
 import { PhotoTone } from '@components/photo';
 
-export const PRODUCT_CARD_MESSAGES = { detail: 'product.cardDetail' } as const;
+export const PRODUCT_CARD_MESSAGES = {
+  detail: 'product.cardDetail',
+  photoAlt: 'product.cardPhotoAlt',
+} as const;
 
 export enum ProductCardVariant {
   // Palmeritas, sobre fondo oscuro: foto vertical y nombre grande.

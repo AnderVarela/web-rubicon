@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
 import { Icon, IconName, IconSize } from '@components/icon';
@@ -15,6 +15,7 @@ import { MAP_EMBED_MESSAGES, MAP_LOAD_TIMEOUT_MS, MapStatus } from './map-embed.
 export const MapEmbed = () => {
   const { formatMessage } = useIntl();
   const { mapsAllowed, acceptAll } = useConsent();
+  const frameRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState(MapStatus.LOADING);
   const [attempt, setAttempt] = useState(0);
   const { urlMapa, urlComoLlegar, direccion, localidad } = CONTENT.contacto;
@@ -27,9 +28,16 @@ export const MapEmbed = () => {
     return () => window.clearTimeout(timer);
   }, [mapsAllowed, status, attempt]);
 
+  // El botón pulsado desaparece: el foco pasa al marco del mapa.
+  const load = () => {
+    acceptAll();
+    frameRef.current?.focus();
+  };
+
   const retry = () => {
     setStatus(MapStatus.LOADING);
     setAttempt((value) => value + 1);
+    frameRef.current?.focus();
   };
 
   const openInMaps = (
@@ -40,7 +48,7 @@ export const MapEmbed = () => {
 
   return (
     <div>
-      <div className={styles.frame}>
+      <div ref={frameRef} role="group" aria-label={formatMessage({ id: MAP_EMBED_MESSAGES.title })} tabIndex={-1} className={styles.frame}>
         <span aria-hidden="true" className={styles.illustration}>
           <span className={[styles.street, styles.streetA].join(' ')} />
           <span className={[styles.street, styles.streetB].join(' ')} />
@@ -70,7 +78,7 @@ export const MapEmbed = () => {
               {formatMessage({ id: MAP_EMBED_MESSAGES.notice })}
             </Text>
             <div className={styles.actions}>
-              <Button size={ButtonSize.M} onClick={acceptAll}>
+              <Button size={ButtonSize.M} onClick={load}>
                 {formatMessage({ id: MAP_EMBED_MESSAGES.load })}
               </Button>
               {openInMaps}

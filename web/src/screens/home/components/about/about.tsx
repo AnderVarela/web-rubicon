@@ -8,6 +8,7 @@ import { CONTENT } from '@/content';
 import { MEDIA_TABLET, useMediaQuery } from '@hooks/use-media-query';
 import { SectionId } from '@screens/components/section-nav';
 import { TeamCard } from '@screens/home/components/team-card';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './about.module.css';
 import { ABOUT_MESSAGES, ABOUT_TITLE_ID } from './about.const';
 
@@ -18,7 +19,7 @@ export const About = () => {
   const count = String(equipo.length);
 
   return (
-    <Section id={SectionId.ABOUT} labelledBy={ABOUT_TITLE_ID} tone={SectionTone.SUBTLE} className={styles.about}>
+    <Section id={SectionId.ABOUT} skip={<SectionSkip id={SectionId.ABOUT} />} labelledBy={ABOUT_TITLE_ID} tone={SectionTone.SUBTLE} className={styles.about}>
       <Reveal className={styles.intro}>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={ABOUT_TITLE_ID}>
           {equipo.length

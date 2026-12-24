@@ -1,5 +1,8 @@
 import { FOCUSABLE_SELECTOR } from './use-focus-trap.const';
 
+// Cuando desaparece lo que tenía el foco, sigue por el contenido principal en vez de perderse.
+export const focusMain = () => document.querySelector('main')?.focus({ preventScroll: true });
+
 export const getFocusable = (root: HTMLElement): HTMLElement[] =>
   Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
 

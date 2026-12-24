@@ -13,6 +13,7 @@ import { ProductCard, ProductCardVariant } from '@screens/home/components/produc
 import { formatPrice } from '@screens/home/components/product-price';
 import { ShowMore } from '@screens/home/components/show-more';
 import { useShowMore } from '@screens/home/hooks/use-show-more';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './palmeritas.module.css';
 import { ALL_FAMILIES, PALMERITAS_LIST_ID, PALMERITAS_MESSAGES, PALMERITAS_TITLE_ID } from './palmeritas.const';
 import { filterByFamily, getFamilyFilters, getFamilyName, getItemStyle, getSharedPrice, getVisibleLimit } from './palmeritas.helper';
@@ -49,7 +50,7 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
   };
 
   return (
-    <Section id={SectionId.PALMERITAS} labelledBy={PALMERITAS_TITLE_ID} tone={SectionTone.DEEP} className={styles.palmeritas}>
+    <Section id={SectionId.PALMERITAS} skip={<SectionSkip id={SectionId.PALMERITAS} />} labelledBy={PALMERITAS_TITLE_ID} tone={SectionTone.DEEP} className={styles.palmeritas}>
       <div ref={anchorRef} className={styles.anchor}>
         <Reveal className={styles.intro}>
           <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} tone={TypographyTone.INHERIT} id={PALMERITAS_TITLE_ID} className={styles.title}>

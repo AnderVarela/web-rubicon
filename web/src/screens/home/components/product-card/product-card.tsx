@@ -3,7 +3,6 @@ import { Icon, IconName } from '@components/icon';
 import { Photo, PhotoRatio, PhotoTone, preloadPhoto } from '@components/photo';
 import { Tag, TagTone } from '@components/tag';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
-import { VisuallyHidden } from '@components/visually-hidden';
 import { resolvePhoto, type Producto } from '@/content';
 import { PRODUCT_SHEET_PHOTO_SIZES } from '@screens/home/components/product-sheet/product-sheet.const';
 import styles from './product-card.module.css';
@@ -27,9 +26,13 @@ export const ProductCard = ({ product, variant, onOpen, name = product.nombre, d
   // Al pasar el ratón, enfocar o tocar la tarjeta, la foto de la ficha ya va de camino.
   const preloadSheetPhoto = () => preloadPhoto(resolvePhoto(product.fotoFicha ?? product.foto), PRODUCT_SHEET_PHOTO_SIZES);
 
+  // Texto visible de la tarjeta (WCAG 2.5.3) más una pista. Sin el alt de la foto: repetiría el nombre.
+  const label = [product.etiqueta, name, detail, formatMessage({ id: PRODUCT_CARD_MESSAGES.detail })].filter(Boolean).join(' ');
+
   return (
     <button
       type="button"
+      aria-label={label}
       className={[styles.productCard, styles[variant]].join(' ')}
       onClick={() => onOpen(product)}
       onPointerEnter={preloadSheetPhoto}
@@ -41,7 +44,7 @@ export const ProductCard = ({ product, variant, onOpen, name = product.nombre, d
         sources={photo?.sources}
         preview={photo?.preview}
         sizes={PRODUCT_CARD_PHOTO_SIZES[variant]}
-        alt=""
+        alt={photo ? formatMessage({ id: PRODUCT_CARD_MESSAGES.photoAlt }, { product: product.nombreCompleto }) : ''}
         ratio={light ? PhotoRatio.LANDSCAPE : PhotoRatio.PORTRAIT}
         tone={light ? getPlaceholderTone(index) : PhotoTone.DARK}
         className={styles.photo}
@@ -67,8 +70,6 @@ export const ProductCard = ({ product, variant, onOpen, name = product.nombre, d
           </Text>
         )}
       </span>
-      {/* El nombre accesible es el texto visible de la tarjeta (WCAG 2.5.3) más esta pista. */}
-      <VisuallyHidden>{formatMessage({ id: PRODUCT_CARD_MESSAGES.detail })}</VisuallyHidden>
     </button>
   );
 };

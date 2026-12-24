@@ -10,6 +10,7 @@ import { Text, TypographyKinds, TypographyVariant } from '@components/text';
 import { CONTENT, getSocialHandle, resolvePhoto } from '@/content';
 import { SectionId } from '@screens/components/section-nav';
 import { getConfiguredNetworks } from '@screens/components/social-links';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './instagram-strip.module.css';
 import { INSTAGRAM_MESSAGES, INSTAGRAM_TITLE_ID, STORY_PHOTO_SIZES } from './instagram-strip.const';
 
@@ -26,7 +27,7 @@ export const InstagramStrip = () => {
   });
 
   return (
-    <Section id={SectionId.INSTAGRAM} labelledBy={INSTAGRAM_TITLE_ID} tone={SectionTone.ROSE} className={styles.instagram} containerClassName={styles.grid}>
+    <Section id={SectionId.INSTAGRAM} skip={<SectionSkip id={SectionId.INSTAGRAM} />} labelledBy={INSTAGRAM_TITLE_ID} tone={SectionTone.ROSE} className={styles.instagram} containerClassName={styles.grid}>
       <Reveal className={styles.copy}>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={INSTAGRAM_TITLE_ID}>
           {formatMessage({ id: INSTAGRAM_MESSAGES.title })}
@@ -70,7 +71,7 @@ export const InstagramStrip = () => {
                   sources={photo.sources}
                   preview={photo.preview}
                   sizes={STORY_PHOTO_SIZES}
-                  alt=""
+                  alt={description}
                   ratio={PhotoRatio.STORY}
                   tone={PhotoTone.DARK}
                   className={styles.photo}
