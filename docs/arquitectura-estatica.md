@@ -73,20 +73,22 @@ docs/
 
 | Bloque | Sección de la web | Contenido |
 |---|---|---|
-| `portada` | Introducción | `linea`: la línea pequeña sobre el logo |
+| `portada` | Introducción y página 404 | `linea`: el texto del sello; `frases[]`: la cinta que pasa bajo la portada; `fotoTarjeta`: la tarjeta que lleva a las palmeritas |
 | `aviso` | Franja superior | `{ texto, hasta }`, o `null` si no hay franja |
-| `catalogo[]` | Nuestro pan | Categorías con `id`, `nombre` y `productos[]` |
-| `catalogo[].productos[]` | Tarjeta y ficha | `id`, `nombre`, `descripcion`, `descripcionLarga`, `precio`, `unidad`, `etiqueta`, `ingredientes`, `alergenos[]`, `foto` (tarjeta, 1:1), `fotoFicha` (ficha, 4:3) |
+| `roscones` | El roscón de Reyes | `visible` (`true` = la sección se pinta, `false` = no), `titulo`, `texto`, `nota`, `tamanos[]`, `rellenos[]` |
+| `catalogo[]` | Palmeritas y Nuestro pan | Categorías con `id`, `nombre` y `productos[]`. La categoría `palmeritas` tiene su propia sección, con `familias[]` como filtros; el resto son las pestañas de Nuestro pan |
+| `catalogo[].productos[]` | Tarjeta y ficha | `id`, `nombre` (corto, dentro de su categoría), `nombreCompleto` (ficha y buscador), `familia`, `descripcion`, `descripcionLarga`, `precio`, `unidad`, `etiqueta`, `ingredientes`, `alergenos[]`, `foto` (tarjeta, 1:1), `fotoFicha` (ficha, 4:3) |
 | `equipo[]` | Nosotros | `id`, `nombre`, `puesto`, `descripcion`, `foto` |
 | `resenas` | Reseñas | `valoracion`, `total`, `urlEscribir`, `urlTodas`, `lista[]` (`autor`, `puntuacion`, `texto`, `publicadaEn`) |
-| `horario` | Visítanos e Introducción | `semana` (un objeto con una clave por día, de `lunes` a `domingo`, cada una con sus tramos `{ abre, cierra }`; `[]` = cerrado), `excepciones[]` (días con horario distinto al de la semana), `zonaHoraria` |
+| `instagram` | Instagram | `fotos[]` con `foto` (9:16) y `descripcion`. Se sirven desde la propia web: no se carga nada de Instagram |
+| `horario` | Visítanos, Introducción y pie | `semana` (un objeto con una clave por día, de `lunes` a `domingo`, cada una con sus tramos `{ abre, cierra }`; `[]` = cerrado), `excepciones[]` (días con horario distinto al de la semana), `zonaHoraria` |
 | `contacto` | Visítanos y pie | dirección, localidad, teléfono y WhatsApp con su enlace ya montado, email, `redes`, `urlMapa`, `urlComoLlegar` |
 
 Todo llega resuelto para que la web no tenga que decidir nada:
 
 - **El orden de los arrays es el orden en pantalla.**
 - **Solo hay categorías con productos**, y solo productos visibles.
-- **`descripcionLarga` siempre viene rellena** (si no hay larga, es la corta).
+- **`descripcion`, `descripcionLarga`, `ingredientes` y `alergenos` pueden ser `null`**: el dato está pendiente. La ficha lo dice y remite a la tienda; no se confunde con `alergenos: []`, que significa «sin alérgenos declarados».
 - **`precio: null`** significa «Consultar en tienda».
 - **`unidad` y `etiqueta` son el texto a mostrar** («¼ kg», «Novedad»), no un código.
 - **Los alérgenos llegan como nombres listos para mostrar** («Gluten», «Frutos de cáscara»…), en el orden del reglamento. Solo pueden ser uno de los 14 oficiales; el icono de cada uno lo elige la web.
@@ -95,6 +97,7 @@ Todo llega resuelto para que la web no tenga que decidir nada:
 - **Las fotos llegan ya recortadas** a la proporción de su marco: `foto` (1:1) y `fotoFicha` (4:3) en productos, `foto` (1:1) en equipo. El encuadre se elige en la app.
 - **`redes` solo contiene las redes configuradas**: un icono por cada clave presente.
 - **Los enlaces vienen montados**: `tel:`, `wa.me`, reseñas de Google, mapa y «Cómo llegar».
+- **La primera reseña de `resenas.lista` es la destacada.**
 - **`resenas.lista` solo contiene las reseñas elegidas** (seis como máximo). Vacía significa que la web muestra únicamente la invitación a escribir una.
 
 ### Versiones del formato
@@ -105,6 +108,7 @@ Todo llega resuelto para que la web no tenga que decidir nada:
 |---|---|
 | 1 | Formato inicial |
 | 2 | `alergenos` pasa de `{ nombre, icono }` a solo el nombre. `horario.semana` pasa de 7 elementos (uno por día, `null` = cerrado) a un objeto por día con hasta 3 tramos. `cierres` y `aperturas` se unen en `excepciones` |
+| 3 | Se añaden `roscones`, `instagram`, `portada.frases`, `portada.fotoTarjeta`, `catalogo[].familias` y, en cada producto, `nombreCompleto` y `familia`. Los textos, ingredientes y alérgenos de un producto pueden ser `null` |
 
 ### Lo único que la web calcula
 

@@ -1,0 +1,12 @@
+.showMore {
+  display: flex;
+  justify-content: center;
+}
+
+.button svg {
+  transition: transform 0.3s var(--ease-out-soft);
+}
+
+.expanded svg {
+  transform: rotate(180deg);
+}

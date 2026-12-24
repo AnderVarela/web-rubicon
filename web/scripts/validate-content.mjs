@@ -24,10 +24,24 @@ if (!validate(content)) {
 const photos = [
   ...content.catalogo.flatMap((categoria) => categoria.productos.flatMap((p) => [p.foto, p.fotoFicha])),
   ...content.equipo.map((persona) => persona.foto),
+  ...(content.instagram?.fotos ?? []).map(({ foto }) => foto),
+  content.portada?.fotoTarjeta,
 ].filter(Boolean);
 
 for (const photo of photos) {
   if (!existsSync(path.join(root, photo))) errors.push(`No existe la foto ${photo}`);
+}
+
+// Los ids no se repiten y cada familia existe en su categoría.
+const ids = new Set();
+for (const { id, familias = [], productos } of content.catalogo) {
+  for (const producto of productos) {
+    if (ids.has(producto.id)) errors.push(`El id de producto ${producto.id} está repetido`);
+    ids.add(producto.id);
+    if (producto.familia && !familias.some((familia) => familia.id === producto.familia)) {
+      errors.push(`La familia ${producto.familia} de ${producto.id} no está en la categoría ${id}`);
+    }
+  }
 }
 
 if (errors.length) {

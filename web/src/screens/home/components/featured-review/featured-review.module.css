@@ -1,0 +1,26 @@
+.figure {
+  margin: 0;
+  padding-bottom: clamp(28px, 3vw, 40px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.blockquote {
+  margin: 0;
+}
+
+.quote {
+  text-indent: -0.4em;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.author {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}

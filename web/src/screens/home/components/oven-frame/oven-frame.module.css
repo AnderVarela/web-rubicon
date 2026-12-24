@@ -1,0 +1,99 @@
+/* Mismos grosores que OVEN_THICKNESS_* en oven-frame.const.ts. */
+.ovenFrame {
+  --oven-side: 16px;
+  --oven-base: 18px;
+
+  position: relative;
+  display: block;
+}
+
+/* La sombra va aparte: así no la recorta la animación de entrada. */
+.ovenFrame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  box-shadow: var(--shadow-oven);
+  animation: var(--animation-fade) 1.2s ease-out 0.15s backwards;
+}
+
+.oven {
+  --arch-round: 999px 999px 0 0;
+
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: var(--animation-arch) 1.2s var(--ease-out-soft) 0.15s backwards;
+}
+
+.stones {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mortar {
+  fill: var(--color-mortar);
+}
+
+.light {
+  flood-color: var(--color-stone-light);
+  flood-opacity: 0.32;
+}
+
+.shade {
+  flood-color: var(--color-deep);
+  flood-opacity: 0.38;
+}
+
+.soot {
+  stop-color: var(--color-deep);
+  stop-opacity: 0.3;
+}
+
+.sootEnd {
+  stop-color: var(--color-deep);
+  stop-opacity: 0;
+}
+
+.mouth {
+  position: absolute;
+  inset: var(--oven-side) var(--oven-side) var(--oven-base);
+  display: block;
+  overflow: hidden;
+  border-radius: 999px 999px 3px 3px;
+  background: var(--color-photo-dark);
+}
+
+/* Sombra interior: la foto queda dentro del horno. */
+.mouth::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-oven-inner);
+  pointer-events: none;
+}
+
+@media (min-width: 720px) {
+  .ovenFrame {
+    --oven-side: 20px;
+    --oven-base: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ovenFrame {
+    --oven-side: 26px;
+    --oven-base: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ovenFrame::before,
+  .oven {
+    animation: none;
+  }
+}

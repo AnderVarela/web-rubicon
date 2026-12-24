@@ -1,6 +1,6 @@
 .cookieSettings {
   z-index: var(--z-cookie-dialog);
-  padding: var(--space-6) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  padding: 26px 22px calc(22px + env(safe-area-inset-bottom));
 }
 
 .header {
@@ -42,8 +42,7 @@
   margin-top: var(--space-5);
 }
 
-.action {
-  justify-content: center;
+.actions .action {
   padding: 0 var(--space-2);
   font-size: var(--font-size-body-s);
 }

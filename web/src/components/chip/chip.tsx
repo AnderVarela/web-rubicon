@@ -1,19 +1,26 @@
-import type { MouseEventHandler } from 'react';
+import type { AriaAttributes, KeyboardEventHandler, MouseEventHandler, Ref } from 'react';
 import styles from './chip.module.css';
+import { ChipVariant } from './chip.const';
 
 export interface ChipProps {
   label: string;
+  variant: ChipVariant;
   count?: number;
   selected?: boolean;
-  role?: 'tab';
-  controls?: string;
+  // Solo en pestañas: si se alcanza con el tabulador (por defecto, la elegida).
+  tabbable?: boolean;
+  id?: string;
   href?: string;
+  current?: AriaAttributes['aria-current'];
+  controls?: string;
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
+  ref?: Ref<HTMLButtonElement>;
 }
 
-// Filtro o salto con contador («Panes 6»). Con href es un enlace a un ancla.
-export const Chip = ({ label, count, selected = false, role, controls, href, onClick }: ChipProps) => {
-  const className = [styles.chip, selected && styles.selected].filter(Boolean).join(' ');
+// Píldora con contador opcional («Panes 42»): filtro (aria-pressed), pestaña (role="tab") o enlace.
+export const Chip = ({ label, variant, count, selected = false, tabbable = selected, id, href, current, controls, onClick, onKeyDown, ref }: ChipProps) => {
+  const className = [styles.chip, styles[variant], selected && styles.selected].filter(Boolean).join(' ');
   const content = (
     <>
       {label}
@@ -24,20 +31,24 @@ export const Chip = ({ label, count, selected = false, role, controls, href, onC
 
   if (href) {
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} aria-current={current} className={className} onClick={onClick}>
         {content}
       </a>
     );
   }
 
+  const isTab = variant === ChipVariant.TAB;
   return (
     <button
+      ref={ref}
+      id={id}
       type="button"
-      role={role}
-      aria-selected={role ? selected : undefined}
-      aria-controls={controls}
+      {...(isTab
+        ? { role: 'tab', 'aria-selected': selected, 'aria-controls': controls, tabIndex: tabbable ? 0 : -1 }
+        : { 'aria-pressed': selected })}
       className={className}
       onClick={onClick}
+      onKeyDown={onKeyDown}
     >
       {content}
     </button>

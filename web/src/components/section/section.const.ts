@@ -1,8 +1,9 @@
 export enum SectionTone {
   BASE = 'base',
   SUBTLE = 'subtle',
-  // Deja ver lo que hay detrás (la ilustración de fondo bajo la portada).
-  TRANSPARENT = 'transparent',
+  ROSE = 'rose',
+  // Fondo oscuro: el texto y el foco pasan a crema.
+  DEEP = 'deep',
 }
 
 export const DEFAULT_SECTION_TONE = SectionTone.BASE;

@@ -1,19 +1,18 @@
 import { useIntl } from 'react-intl';
-import { ActionRow } from '@components/action-row';
+import { ActionTile, ActionTileVariant } from '@components/action-tile';
 import { Button, ButtonSize, ButtonVariant } from '@components/button';
-import { renderEmphasis } from '@components/emphasis';
-import { Icon, IconName, IconSize, IconTone } from '@components/icon';
+import { Icon, IconName, IconTone } from '@components/icon';
 import { Reveal } from '@components/reveal';
 import { Section, SectionTone } from '@components/section';
-import { SectionHeading } from '@components/section-heading';
 import { Text, TypographyKinds, TypographyTone, TypographyVariant } from '@components/text';
-import { CONTENT } from '@/content';
+import { CONTENT, formatPhone } from '@/content';
 import { OpeningHours } from '@screens/components/opening-hours';
 import { SectionId } from '@screens/components/section-nav';
-import { SocialLinks } from '@screens/components/social-links';
+import { StoreStatus } from '@screens/components/store-status';
+import { Faq } from '@screens/home/components/faq';
 import { MapEmbed } from '@screens/home/components/map-embed';
 import styles from './visit.module.css';
-import { VISIT_MESSAGES, VISIT_NUMBER, VISIT_TITLE_ID } from './visit.const';
+import { VISIT_MESSAGES, VISIT_TITLE_ID } from './visit.const';
 
 export const Visit = () => {
   const { formatMessage } = useIntl();
@@ -22,80 +21,70 @@ export const Visit = () => {
   return (
     <Section id={SectionId.VISIT} labelledBy={VISIT_TITLE_ID} tone={SectionTone.SUBTLE}>
       <Reveal>
-        <SectionHeading
-          label={formatMessage({ id: VISIT_MESSAGES.section })}
-          number={formatMessage({ id: VISIT_MESSAGES.number }, { number: VISIT_NUMBER })}
-        />
-      </Reveal>
-      <Reveal delay={60}>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={VISIT_TITLE_ID} className={styles.title}>
-          {formatMessage({ id: VISIT_MESSAGES.title }, { em: renderEmphasis })}
+          {formatMessage({ id: VISIT_MESSAGES.title })}
         </Text>
       </Reveal>
-      <Reveal delay={120} className={styles.grid}>
-        <div className={styles.info}>
+      <div className={styles.grid}>
+        <Reveal delay={60} className={styles.info}>
           <div>
-            <div className={styles.actions}>
-              <ActionRow
+            <Text className={styles.address}>
+              {contacto.direccion}
+              <br />
+              {contacto.localidad}
+            </Text>
+            <StoreStatus className={styles.status} />
+          </div>
+          <div>
+            <div className={styles.tiles}>
+              <ActionTile
                 href={contacto.telefono.enlace}
                 icon={IconName.PHONE}
-                title={formatMessage({ id: VISIT_MESSAGES.call })}
-                subtitle={contacto.telefono.texto}
+                label={formatMessage({ id: VISIT_MESSAGES.call })}
+                subtitle={formatPhone(contacto.telefono.texto)}
               />
-              <ActionRow
+              <ActionTile
                 href={contacto.whatsapp.enlace}
                 icon={IconName.WHATSAPP}
                 iconTone={IconTone.WHATSAPP}
-                title={formatMessage({ id: VISIT_MESSAGES.whatsapp })}
+                label={formatMessage({ id: VISIT_MESSAGES.whatsapp })}
                 subtitle={formatMessage({ id: VISIT_MESSAGES.whatsappNote })}
                 external
               />
-              <ActionRow
+              <ActionTile
                 href={contacto.urlComoLlegar}
-                icon={IconName.NAVIGATION}
-                title={formatMessage({ id: VISIT_MESSAGES.directions })}
+                icon={IconName.MAP_PIN}
+                label={formatMessage({ id: VISIT_MESSAGES.directions })}
                 subtitle={formatMessage({ id: VISIT_MESSAGES.directionsNote })}
+                variant={ActionTileVariant.INVERSE}
                 external
               />
             </div>
-            <Text variant={TypographyVariant.CAPTION} className={styles.warning}>
-              <Icon name={IconName.INFO} size={IconSize.S} />
-              {formatMessage({ id: VISIT_MESSAGES.whatsappWarning })}
+            <Text variant={TypographyVariant.BODY_MS} className={styles.reserve}>
+              <Icon name={IconName.CALENDAR} tone={IconTone.ACCENT} />
+              {formatMessage({ id: VISIT_MESSAGES.reserve })}
             </Text>
           </div>
-          <div className={styles.details}>
-            <div>
-              <Text variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY} className={styles.label}>
-                {formatMessage({ id: VISIT_MESSAGES.address })}
-              </Text>
-              <Text variant={TypographyVariant.TITLE_XS}>
-                {contacto.direccion}
-                <br />
-                {contacto.localidad}
-              </Text>
-            </div>
+          <div>
+            <OpeningHours />
             {contacto.email && (
-              <div>
-                <Text variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY} className={styles.label}>
+              <div className={styles.email}>
+                <Text kind={TypographyKinds.SPAN} variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY}>
                   {formatMessage({ id: VISIT_MESSAGES.email })}
                 </Text>
-                <Button href={`mailto:${contacto.email}`} variant={ButtonVariant.PLAIN} size={ButtonSize.S} className={styles.email}>
+                <Button href={`mailto:${contacto.email}`} variant={ButtonVariant.LINK} size={ButtonSize.S} className={styles.emailLink}>
                   {contacto.email}
                 </Button>
               </div>
             )}
           </div>
-          <OpeningHours />
-          <div className={styles.follow}>
-            <Text variant={TypographyVariant.LABEL} tone={TypographyTone.SECONDARY}>
-              {formatMessage({ id: VISIT_MESSAGES.follow })}
-            </Text>
-            <SocialLinks />
-          </div>
-        </div>
+        </Reveal>
         <div className={styles.map}>
           <MapEmbed />
         </div>
+      </div>
+      <Reveal className={styles.faq}>
+        <Faq />
       </Reveal>
     </Section>
   );

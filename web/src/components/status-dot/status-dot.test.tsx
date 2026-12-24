@@ -7,11 +7,11 @@ describe('StatusDot', () => {
     renderWithProviders(
       <p>
         <StatusDot open />
-        {t('common.menu')}
+        {t('menu.open')}
       </p>,
     );
 
-    expect(screen.getByText(t('common.menu'))).toHaveTextContent(new RegExp(`^${t('common.menu')}$`));
+    expect(screen.getByText(t('menu.open'))).toHaveTextContent(new RegExp(`^${t('menu.open')}$`));
   });
 
   it('se muestra también cuando la tienda está cerrada y sin animación', () => {

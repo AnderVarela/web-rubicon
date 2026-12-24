@@ -8,14 +8,14 @@ describe('SkipLink', () => {
     const user = userEvent.setup();
     renderWithProviders(
       <>
-        <SkipLink targetId="contenido" label={t('common.menu')} />
+        <SkipLink targetId="contenido" label={t('menu.open')} />
         <a href="#otra">{t('brand.name')}</a>
         <main id="contenido" />
       </>,
     );
 
     await user.tab();
-    const link = screen.getByRole('link', { name: t('common.menu') });
+    const link = screen.getByRole('link', { name: t('menu.open') });
     expect(link).toHaveFocus();
 
     await user.keyboard('{Enter}');
@@ -23,8 +23,8 @@ describe('SkipLink', () => {
   });
 
   it('apunta al identificador indicado aunque el contenido aún no exista', () => {
-    renderWithProviders(<SkipLink targetId="legal" label={t('common.menu')} />);
+    renderWithProviders(<SkipLink targetId="legal" label={t('menu.open')} />);
 
-    expect(screen.getByRole('link', { name: t('common.menu') })).toHaveAttribute('href', '#legal');
+    expect(screen.getByRole('link', { name: t('menu.open') })).toHaveAttribute('href', '#legal');
   });
 });

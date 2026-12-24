@@ -1,12 +1,8 @@
 export enum StoreStatusVariant {
-  INLINE = 'inline',
-  PILL = 'pill',
+  // «Abierto ahora · hasta las 14:30»
+  FULL = 'full',
+  // «Abierto ahora»
   SHORT = 'short',
-}
-
-export enum StoreStatusTone {
-  PRIMARY = 'primary',
-  INVERSE = 'inverse',
 }
 
 export const STORE_STATUS_MESSAGES = {

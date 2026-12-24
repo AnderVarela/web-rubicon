@@ -17,14 +17,22 @@
   aspect-ratio: 4 / 5;
 }
 
+.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.story {
+  aspect-ratio: 9 / 16;
+}
+
 .fill {
   position: absolute;
   inset: 0;
   height: 100%;
 }
 
-.oat {
-  background: var(--color-background-placeholder);
+.sand {
+  background: var(--color-background-subtle);
 }
 
 .peach {
@@ -33,6 +41,17 @@
 
 .rose {
   background: var(--color-rose);
+}
+
+.oat {
+  background: var(--color-oat);
+}
+
+.dark {
+  --photo-watermark: var(--color-caramel-light);
+  --photo-watermark-opacity: 0.3;
+
+  background: var(--color-photo-dark);
 }
 
 .image {
@@ -61,10 +80,6 @@
   opacity: 1;
 }
 
-.zoomed {
-  --photo-zoom: 1.04;
-}
-
 .placeholder {
   position: absolute;
   inset: 0;
@@ -73,9 +88,9 @@
 }
 
 .watermark {
-  width: 28%;
-  color: var(--color-text-primary);
-  opacity: 0.18;
+  width: min(34%, 88px);
+  color: var(--photo-watermark, var(--color-text-primary));
+  opacity: var(--photo-watermark-opacity, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {

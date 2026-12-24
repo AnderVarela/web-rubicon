@@ -4,7 +4,6 @@ export const LEGAL_UPDATED_AT = '2026-12-20';
 export const LEGAL_MAIN_ID = 'documento';
 
 export const LEGAL_MESSAGES = {
-  eyebrow: 'legal.eyebrow',
   updated: 'legal.updated',
   pageTitle: 'legal.pageTitle',
   skipToContent: 'common.skipToContent',

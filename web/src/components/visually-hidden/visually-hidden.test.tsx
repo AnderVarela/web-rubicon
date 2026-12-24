@@ -18,12 +18,12 @@ describe('VisuallyHidden', () => {
     renderWithProviders(
       <>
         <button type="button" aria-describedby="ayuda">
-          {t('common.menu')}
+          {t('menu.open')}
         </button>
-        <VisuallyHidden id="ayuda">{t('common.opensNewTab')}</VisuallyHidden>
+        <VisuallyHidden id="ayuda">{t('common.close')}</VisuallyHidden>
       </>,
     );
 
-    expect(screen.getByRole('button', { name: t('common.menu') })).toHaveAccessibleDescription(t('common.opensNewTab'));
+    expect(screen.getByRole('button', { name: t('menu.open') })).toHaveAccessibleDescription(t('common.close'));
   });
 });

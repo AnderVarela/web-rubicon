@@ -9,12 +9,12 @@ describe('MobileMenu', () => {
   it('lleva a una sección, ofrece llamar o escribir y se cierra al elegir', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
-    renderWithProviders(<MobileMenu open activeId={SectionId.CATALOG} onClose={onClose} />);
+    renderWithProviders(<MobileMenu open activeId={SectionId.BREAD} onClose={onClose} />);
 
     const menu = screen.getByRole('dialog', { name: t('menu.label') });
     expect(within(menu).getByRole('button', { name: t('menu.closeLabel') })).toHaveFocus();
-    expect(within(menu).getByRole('link', { name: t('menu.call') })).toHaveAttribute('href', CONTENT.contacto.telefono.enlace);
-    expect(within(menu).getByRole('link', { name: t('menu.whatsapp') })).toHaveAttribute('href', CONTENT.contacto.whatsapp.enlace);
+    expect(within(menu).getByRole('link', { name: t('visit.call') })).toHaveAttribute('href', CONTENT.contacto.telefono.enlace);
+    expect(within(menu).getByRole('link', { name: t('visit.whatsapp') })).toHaveAttribute('href', CONTENT.contacto.whatsapp.enlace);
 
     await user.click(within(menu).getByRole('link', { name: new RegExp(t('nav.about')) }));
     expect(onClose).toHaveBeenCalled();

@@ -1,8 +1,7 @@
 import { screen, within } from '@testing-library/react';
-import { renderWithProviders, t } from '@test/render-with-providers';
 import { CONTENT } from '@/content';
+import { renderWithProviders, t } from '@test/render-with-providers';
 import { SocialLinks } from './social-links';
-import { SocialLinksVariant } from './social-links.const';
 
 describe('SocialLinks', () => {
   it('enlaza a cada red de la panadería en una pestaña nueva', () => {
@@ -16,7 +15,7 @@ describe('SocialLinks', () => {
   });
 
   it('no pinta los iconos de las redes que no están configuradas', () => {
-    const { container } = renderWithProviders(<SocialLinks variant={SocialLinksVariant.GHOST_INVERSE} redes={{}} />);
+    const { container } = renderWithProviders(<SocialLinks redes={{}} />);
     expect(container).toBeEmptyDOMElement();
 
     renderWithProviders(<SocialLinks redes={{ tiktok: 'https://tiktok.com/@x' }} />);

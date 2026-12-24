@@ -12,7 +12,7 @@ export const LegalHeader = () => {
   return (
     <header className={styles.legalHeader}>
       <Container className={styles.inner}>
-        <Button href={HOME_PATH} variant={ButtonVariant.PLAIN} size={ButtonSize.S} icon={IconName.CHEVRON_LEFT} iconPosition={IconPosition.START}>
+        <Button href={HOME_PATH} variant={ButtonVariant.LINK} size={ButtonSize.S} icon={IconName.CHEVRON_LEFT} iconPosition={IconPosition.START}>
           {formatMessage({ id: LEGAL_HEADER_MESSAGES.back })}
         </Button>
         <Logo align={LogoAlign.END} label={formatMessage({ id: LEGAL_HEADER_MESSAGES.brand })} className={styles.logo} />

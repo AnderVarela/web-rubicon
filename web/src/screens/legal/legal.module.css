@@ -16,10 +16,6 @@
   outline: none;
 }
 
-.title {
-  margin-top: var(--space-4);
-}
-
 .updated {
   margin-top: var(--space-4);
 }

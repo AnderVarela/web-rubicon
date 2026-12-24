@@ -35,7 +35,7 @@ describe('Home', () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);
 
-    expect(screen.getByRole('heading', { level: 1, name: t('brand.nameWithSlogan') })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: t('hero.title') })).toBeInTheDocument();
     const menuButton = screen.getByRole('button', { name: t('menu.open') });
     await user.click(menuButton);
 

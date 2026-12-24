@@ -1,3 +1,5 @@
+import { PhotoRatio } from '@components/photo';
+import { PALMERITAS_ID, type Categoria, type Producto } from '@/content';
 import { BOLD_MARK } from './product-sheet.const';
 
 export interface IngredientChunk {
@@ -17,3 +19,11 @@ export const parseIngredients = (ingredients: string): IngredientChunk[] =>
     );
 
 export const buildWhatsappLink = (base: string, message: string) => `${base}?text=${encodeURIComponent(message)}`;
+
+export const findCategory = (catalogo: Categoria[], product: Producto) => catalogo.find(({ productos }) => productos.some(({ id }) => id === product.id));
+
+// Cuadrada para las palmeritas, apaisada para el resto y más baja si aún no hay foto.
+export const getSheetPhotoRatio = (hasPhoto: boolean, categoryId?: string) => {
+  if (!hasPhoto) return PhotoRatio.WIDE;
+  return categoryId === PALMERITAS_ID ? PhotoRatio.SQUARE : PhotoRatio.LANDSCAPE;
+};

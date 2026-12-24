@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { renderWithProviders, t } from '@test/render-with-providers';
-import { CONTENT } from '@/content';
+import { CONTENT, formatPhone } from '@/content';
 import { LegalDocumentId } from '@screens/components/legal-nav';
 import { LEGAL_DOCUMENT_CONTENT } from '@screens/legal/legal.const';
 import { getContactValues } from '@screens/legal/legal.helper';
@@ -20,6 +20,6 @@ describe('LegalTable', () => {
   it('rellena los datos del titular con el contacto de web.json', () => {
     renderWithProviders(<LegalTable table={LEGAL_DOCUMENT_CONTENT[LegalDocumentId.NOTICE].sections[0].table!} values={values} />);
 
-    expect(screen.getByRole('row', { name: new RegExp(t('legal.notice.table.phone')) })).toHaveTextContent(CONTENT.contacto.telefono.texto);
+    expect(screen.getByRole('row', { name: new RegExp(t('legal.notice.table.phone')) })).toHaveTextContent(formatPhone(CONTENT.contacto.telefono.texto));
   });
 });

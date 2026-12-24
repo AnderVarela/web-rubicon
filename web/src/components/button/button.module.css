@@ -1,20 +1,21 @@
 .button {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 10px;
   margin: 0;
-  border: 1px solid transparent;
-  border-radius: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-primary);
   font-family: var(--font-family-base);
-  font-size: var(--font-size-body-ms);
+  font-size: var(--font-size-body-m);
   font-weight: var(--font-weight-medium);
   line-height: 1.2;
-  text-align: left;
+  text-align: center;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition-property: transform, background-color, color, border-color, opacity;
+  transition-property: transform, background-color, color, box-shadow, opacity, text-decoration-color;
   transition-duration: var(--duration-base);
 }
 
@@ -34,91 +35,83 @@
 /* Variantes */
 .primary {
   background: var(--color-background-inverse);
-  border-color: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
 .primary:hover {
   background: var(--color-ink-hover);
-  border-color: var(--color-ink-hover);
-  color: var(--color-text-inverse);
 }
 
 .secondary {
-  border-color: var(--color-line-strong);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
 }
 
 .secondary:hover {
-  background: var(--color-background-subtle);
-  color: var(--color-text-primary);
-}
-
-.outline {
-  border-color: var(--color-line-control);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.outline:hover {
-  background: var(--color-background-subtle);
-  border-color: var(--color-line-strong);
-  color: var(--color-text-primary);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
 }
 
 .inverse {
   background: var(--color-background-base);
-  color: var(--color-text-primary);
-  outline-color: var(--color-focus-ring-inverse);
 }
 
-.plain {
-  padding: 0;
-  font-size: var(--font-size-body-s);
-  font-weight: var(--font-weight-regular);
+.inverse:hover {
+  background: var(--color-peach);
 }
 
-.plain:hover {
-  color: var(--color-text-secondary);
-}
-
-.plainInverse {
-  padding: 0;
-  font-size: var(--font-size-body-ms);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-base);
+.outlineInverse {
+  box-shadow: inset 0 0 0 1.5px var(--color-line-control-inverse);
   color: var(--color-text-inverse);
-  outline-color: var(--color-focus-ring-inverse);
 }
 
-.plainInverse:hover {
-  color: var(--color-text-inverse);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.outlineInverse:hover {
+  background: var(--color-surface-inverse-hover);
+  box-shadow: inset 0 0 0 1.5px var(--color-text-inverse);
 }
 
 .link,
 .linkInverse {
   padding: 0;
-  font-size: var(--font-size-body-s);
-  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-focus);
+  text-align: left;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  white-space: normal;
+}
+
+.link {
+  gap: var(--space-2);
+  text-decoration-color: var(--color-line-link);
+  text-underline-offset: 5px;
 }
 
 .link:hover {
-  color: var(--color-text-secondary);
+  text-decoration-color: currentColor;
 }
 
 .linkInverse {
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-regular);
   color: var(--color-text-inverse-muted);
-  outline-color: var(--color-focus-ring-inverse);
+  font-weight: var(--font-weight-regular);
+  text-underline-offset: 4px;
 }
 
 .linkInverse:hover {
   color: var(--color-text-inverse);
+}
+
+.plainInverse {
+  padding: 0;
+  border-radius: var(--radius-focus);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  white-space: normal;
+}
+
+.plainInverse:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 /* Tamaños */
@@ -129,6 +122,7 @@
 
 .size-m {
   min-height: var(--size-touch-l);
+  font-size: var(--font-size-body-ms);
 }
 
 .size-l {
@@ -137,21 +131,27 @@
 
 .primary.size-s,
 .secondary.size-s,
-.outline.size-s,
-.inverse.size-s {
-  padding: 0 14px;
+.inverse.size-s,
+.outlineInverse.size-s {
+  padding: 0 var(--space-4);
 }
 
 .primary.size-m,
 .secondary.size-m,
-.inverse.size-m {
-  padding: 0 18px;
+.inverse.size-m,
+.outlineInverse.size-m {
+  padding: 0 var(--space-5);
 }
 
 .primary.size-l,
 .secondary.size-l,
-.inverse.size-l {
-  padding: 0 18px;
+.inverse.size-l,
+.outlineInverse.size-l {
+  padding: 0 26px;
+}
+
+.linkInverse.size-s {
+  font-size: var(--font-size-caption);
 }
 
 /* Alineación */
@@ -169,6 +169,22 @@
 
 .fullWidth {
   width: 100%;
+}
+
+/* En pantallas estrechas o con el texto ampliado, el texto del botón puede ocupar dos líneas. */
+@media (max-width: 479px) {
+  .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .primary.size-l,
+  .secondary.size-l,
+  .inverse.size-l,
+  .outlineInverse.size-l {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

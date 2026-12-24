@@ -12,6 +12,15 @@
   background: var(--color-background-subtle);
 }
 
-.transparent {
-  background: transparent;
+.rose {
+  background: var(--color-rose);
+}
+
+.deep {
+  --color-focus-ring: var(--color-focus-ring-inverse);
+  --color-selection: var(--color-caramel-light);
+  --color-selection-text: var(--color-deep);
+
+  background: var(--color-background-deep);
+  color: var(--color-text-inverse);
 }

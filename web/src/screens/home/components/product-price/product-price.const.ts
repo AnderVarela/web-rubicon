@@ -1,8 +1,3 @@
-export enum ProductPriceLayout {
-  STACKED = 'stacked',
-  INLINE = 'inline',
-}
-
 export const CURRENCY = 'EUR';
 
 export const PRODUCT_PRICE_MESSAGES = {

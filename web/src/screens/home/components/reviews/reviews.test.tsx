@@ -13,7 +13,9 @@ describe('Reviews', () => {
     expect(screen.getByRole('link', { name: t('reviews.write') })).toHaveAttribute('href', CONTENT.resenas.urlEscribir);
 
     const list = screen.getByRole('list', { name: t('reviews.list') });
-    expect(within(list).getAllByRole('article')).toHaveLength(CONTENT.resenas.lista.length);
+    expect(within(list).getAllByRole('article')).toHaveLength(CONTENT.resenas.lista.length - 1);
+    // La primera se destaca aparte, completa.
+    expect(screen.getByText(CONTENT.resenas.lista[0].autor)).toBeInTheDocument();
   });
 
   it('sin reseñas elegidas ni valoración, solo invita a escribir la primera', () => {

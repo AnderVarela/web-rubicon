@@ -11,7 +11,7 @@ describe('StoreStatus', () => {
 
   it('dice que está abierto y hasta qué hora un martes por la mañana en Madrid', () => {
     at('2026-10-20T08:30:00Z'); // martes, 10:30 en Madrid
-    renderWithProviders(<StoreStatus variant={StoreStatusVariant.PILL} />);
+    renderWithProviders(<StoreStatus variant={StoreStatusVariant.FULL} />);
 
     expect(screen.getByText(t('status.open'))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(t('status.until', { time: '14:30' })))).toBeInTheDocument();

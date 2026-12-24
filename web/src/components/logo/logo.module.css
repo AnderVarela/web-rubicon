@@ -33,6 +33,10 @@
   color: var(--color-text-inverse);
 }
 
+.tone-inherit {
+  color: inherit;
+}
+
 .align-start {
   mask-position: left center;
   -webkit-mask-position: left center;

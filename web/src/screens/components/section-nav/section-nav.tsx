@@ -1,15 +1,10 @@
 import type { MouseEvent } from 'react';
 import { useIntl } from 'react-intl';
-import { Icon, IconName } from '@components/icon';
+import { Icon, IconName, IconSize, IconTone } from '@components/icon';
+import { CONTENT } from '@/content';
 import styles from './section-nav.module.css';
-import {
-  ARIA_CURRENT_LOCATION,
-  NAV_ITEMS,
-  SECTION_NAV_MESSAGES,
-  SectionId,
-  SectionNavVariant,
-} from './section-nav.const';
-import { getSectionHref } from './section-nav.helper';
+import { ARIA_CURRENT_LOCATION, SECTION_NAV_MESSAGES, SectionId, SectionNavVariant } from './section-nav.const';
+import { getNavItems, getSectionHref, isCurrentItem } from './section-nav.helper';
 
 export interface SectionNavProps {
   variant: SectionNavVariant;
@@ -27,13 +22,12 @@ export const SectionNav = ({
   onNavigate,
 }: SectionNavProps) => {
   const { formatMessage } = useIntl();
-  const isMenu = variant === SectionNavVariant.MENU;
 
   return (
-    <nav aria-label={formatMessage({ id: labelId })} className={[styles.sectionNav, styles[variant]].join(' ')}>
+    <nav aria-label={formatMessage({ id: labelId })} className={styles[variant]}>
       <ul className={styles.list}>
-        {NAV_ITEMS.map((item) => {
-          const current = item.id === activeId;
+        {getNavItems(CONTENT.catalogo).map((item) => {
+          const current = isCurrentItem(item, activeId);
           return (
             <li key={item.id}>
               <a
@@ -42,14 +36,8 @@ export const SectionNav = ({
                 className={[styles.link, current && styles.current].filter(Boolean).join(' ')}
                 onClick={onNavigate ? (event) => onNavigate(item.id, event) : undefined}
               >
-                {isMenu && (
-                  <span aria-hidden="true" className={styles.number}>
-                    {item.number}
-                  </span>
-                )}
                 <span className={styles.label}>{formatMessage({ id: item.messageId })}</span>
-                {isMenu && current && <span className={styles.here}>{formatMessage({ id: SECTION_NAV_MESSAGES.here })}</span>}
-                {isMenu && <Icon name={IconName.ARROW_RIGHT} />}
+                {variant === SectionNavVariant.MENU && <Icon name={IconName.ARROW_RIGHT} size={IconSize.L} tone={IconTone.INVERSE_ACCENT} />}
                 {variant === SectionNavVariant.HEADER && <span aria-hidden="true" className={styles.bar} />}
               </a>
             </li>

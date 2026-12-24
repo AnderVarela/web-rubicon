@@ -1,3 +1,4 @@
+import type { IntlShape } from 'react-intl';
 import { DAYS_PER_MONTH, DAYS_PER_WEEK, DAYS_PER_YEAR, LONG_REVIEW_LENGTH, MS_PER_DAY } from './review-card.const';
 
 export const isLongReview = (text: string) => text.length > LONG_REVIEW_LENGTH;
@@ -11,6 +12,10 @@ export const getReviewAge = (publishedAt: string, now: Date): { value: number; u
   return { value: -Math.floor(days / DAYS_PER_YEAR), unit: 'year' };
 };
 
-// Lee un token de movimiento de tokens.css («0.35s» → 350).
-export const readDurationMs = (token: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(token)) * 1000 || 0;
-export const readToken = (token: string) => getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+export const formatReviewAge = (publishedAt: string, now: Date, intl: IntlShape) => {
+  const { value, unit } = getReviewAge(publishedAt, now);
+  return intl.formatRelativeTime(value, unit, { numeric: value === 0 ? 'auto' : 'always' });
+};
+
+// Los saltos de línea de la reseña original se convierten en espacios.
+export const toSingleLine = (text: string) => text.replace(/\s*\n+\s*/g, ' ').trim();

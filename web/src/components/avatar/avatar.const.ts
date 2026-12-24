@@ -3,4 +3,10 @@ export enum AvatarTone {
   ROSE = 'rose',
 }
 
+export enum AvatarSize {
+  S = 's',
+  M = 'm',
+}
+
 export const DEFAULT_AVATAR_TONE = AvatarTone.PEACH;
+export const DEFAULT_AVATAR_SIZE = AvatarSize.S;
