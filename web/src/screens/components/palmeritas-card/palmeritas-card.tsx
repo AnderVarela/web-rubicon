@@ -37,7 +37,7 @@ export const PalmeritasCard = ({ fromHome = true, tone = DEFAULT_PALMERITAS_CARD
         sources={photo?.sources}
         preview={photo?.preview}
         sizes={PALMERITAS_CARD_PHOTO_SIZES}
-        alt=""
+        alt={photo ? formatMessage({ id: PALMERITAS_CARD_MESSAGES.photoAlt }) : ''}
         eager
         ratio={PhotoRatio.PORTRAIT}
         tone={PhotoTone.DARK}

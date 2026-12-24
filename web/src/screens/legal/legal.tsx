@@ -31,6 +31,7 @@ export const Legal = ({ documentId }: LegalProps) => {
   return (
     <>
       <SkipLink targetId={LEGAL_MAIN_ID} label={intl.formatMessage({ id: LEGAL_MESSAGES.skipToContent })} />
+      <CookieBanner />
       <LegalHeader />
       <Container className={styles.layout}>
         <LegalDocNav current={documentId} />
@@ -50,7 +51,6 @@ export const Legal = ({ documentId }: LegalProps) => {
         </main>
       </Container>
       <SiteFooter fromHome={false} />
-      <CookieBanner />
       <CookieSettings />
     </>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import { SkipLink } from '@components/skip-link';
 import { CookieBanner } from '@screens/components/cookie-banner';
@@ -32,6 +32,7 @@ export const Home = () => {
   const { formatMessage } = useIntl();
   const now = useNow();
   const { activeId, scrolled } = useActiveSection();
+  const topRef = useRef<HTMLDivElement>(null);
   const [noticeClosed, setNoticeClosed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [product, setProduct] = useState<Producto | null>(null);
@@ -47,11 +48,18 @@ export const Home = () => {
 
   const showNotice = isNoticeActive(aviso, getZonedNow(now, horario.zonaHoraria).isoDate) && !noticeClosed;
 
+  // Al cerrar el aviso, el foco sigue por lo siguiente: la cabecera.
+  const closeNotice = () => {
+    setNoticeClosed(true);
+    topRef.current?.querySelector<HTMLElement>('header a')?.focus();
+  };
+
   return (
     <div className={[styles.home, showNotice && styles.withNotice, bannerVisible && styles.withBanner].filter(Boolean).join(' ')}>
       <SkipLink targetId={MAIN_CONTENT_ID} label={formatMessage({ id: HOME_MESSAGES.skipToContent })} />
-      <div className={styles.top}>
-        {showNotice && aviso && <NoticeBar text={aviso.texto} onClose={() => setNoticeClosed(true)} />}
+      <CookieBanner />
+      <div ref={topRef} className={styles.top}>
+        {showNotice && aviso && <NoticeBar text={aviso.texto} onClose={closeNotice} />}
         <SiteHeader activeId={activeId} scrolled={scrolled} />
       </div>
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className={styles.main}>
@@ -71,7 +79,6 @@ export const Home = () => {
       {!bannerVisible && <MobileDock activeId={activeId} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />}
       <MobileMenu open={menuOpen} activeId={activeId} onClose={() => setMenuOpen(false)} />
       <ProductSheet product={product} onClose={() => setProduct(null)} />
-      <CookieBanner />
       <CookieSettings />
     </div>
   );

@@ -1,3 +1,5 @@
+export const SITE_FOOTER_ID = 'pie';
+
 export const SITE_FOOTER_MESSAGES = {
   brand: 'brand.nameWithSlogan',
   description: 'footer.description',

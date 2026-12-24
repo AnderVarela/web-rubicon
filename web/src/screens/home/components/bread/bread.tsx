@@ -13,6 +13,7 @@ import { CatalogSearch, NoResults } from '@screens/home/components/catalog-searc
 import { ProductCard, ProductCardVariant } from '@screens/home/components/product-card';
 import { ShowMore } from '@screens/home/components/show-more';
 import { useShowMore } from '@screens/home/hooks/use-show-more';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './bread.module.css';
 import { BREAD_LIST_ID, BREAD_MESSAGES, BREAD_PANEL_ID, BREAD_TITLE_ID } from './bread.const';
 import { getCategoryProducts, getNextTabIndex, getTabId, getVisibleLimit, hasPendingDetails, searchProducts } from './bread.helper';
@@ -57,7 +58,7 @@ export const Bread = ({ categories, onOpenProduct }: BreadProps) => {
   };
 
   return (
-    <Section id={SectionId.BREAD} labelledBy={BREAD_TITLE_ID}>
+    <Section id={SectionId.BREAD} skip={<SectionSkip id={SectionId.BREAD} />} labelledBy={BREAD_TITLE_ID}>
       <Reveal className={styles.intro}>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={BREAD_TITLE_ID}>
           {formatMessage({ id: BREAD_MESSAGES.title })}

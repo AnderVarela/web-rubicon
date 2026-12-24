@@ -21,13 +21,16 @@
 
 .count {
   font-size: var(--font-size-caption);
-  opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }
 
 .filterInverse {
   color: var(--color-text-inverse);
   box-shadow: inset 0 0 0 1px var(--color-line-control-inverse);
+}
+
+.filterInverse .count {
+  opacity: 0.8;
 }
 
 .filterInverse:hover {

@@ -11,6 +11,7 @@ import { SectionId } from '@screens/components/section-nav';
 import { StoreStatus } from '@screens/components/store-status';
 import { Faq } from '@screens/home/components/faq';
 import { MapEmbed } from '@screens/home/components/map-embed';
+import { SectionSkip } from '@screens/home/components/section-skip';
 import styles from './visit.module.css';
 import { VISIT_MESSAGES, VISIT_TITLE_ID } from './visit.const';
 
@@ -19,7 +20,7 @@ export const Visit = () => {
   const { contacto } = CONTENT;
 
   return (
-    <Section id={SectionId.VISIT} labelledBy={VISIT_TITLE_ID} tone={SectionTone.SUBTLE}>
+    <Section id={SectionId.VISIT} skip={<SectionSkip id={SectionId.VISIT} />} labelledBy={VISIT_TITLE_ID} tone={SectionTone.SUBTLE}>
       <Reveal>
         <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} id={VISIT_TITLE_ID} className={styles.title}>
           {formatMessage({ id: VISIT_MESSAGES.title })}

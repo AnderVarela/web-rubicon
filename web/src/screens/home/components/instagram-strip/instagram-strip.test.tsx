@@ -12,6 +12,7 @@ describe('InstagramStrip', () => {
     const photos = within(screen.getByRole('group', { name: t('instagram.photos') })).getAllByRole('link');
     expect(photos).toHaveLength(CONTENT.instagram.fotos.length);
     expect(photos[0]).toHaveAccessibleName(t('instagram.photo', { description: CONTENT.instagram.fotos[0].descripcion }));
+    expect(photos[0].querySelector('img')).toHaveAttribute('alt', CONTENT.instagram.fotos[0].descripcion);
     expect(container.querySelector('iframe, script')).toBeNull();
   });
 

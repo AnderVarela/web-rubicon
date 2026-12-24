@@ -24,6 +24,7 @@ describe('MapEmbed', () => {
     await user.click(screen.getByRole('button', { name: t('map.load') }));
     const map = screen.getByTitle(t('map.title'));
     expect(map).toHaveAttribute('src', CONTENT.contacto.urlMapa);
+    expect(screen.getByRole('group', { name: t('map.title') })).toHaveFocus();
     expect(readStoredChoice(window.localStorage)).toBe(ConsentChoice.ALL);
 
     fireEvent.load(map);
