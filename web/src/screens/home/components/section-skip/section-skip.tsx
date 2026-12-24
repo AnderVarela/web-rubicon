@@ -1,8 +1,8 @@
 import { useIntl } from 'react-intl';
 import { SkipLink, SkipLinkVariant } from '@components/skip-link';
 import { CONTENT } from '@/content';
-import type { SectionId } from '@screens/components/section-nav';
-import { SECTION_SKIP_MESSAGES, SECTION_SKIP_NAMES } from './section-skip.const';
+import { SECTION_MESSAGES, type SectionId } from '@screens/components/section-nav';
+import { SECTION_SKIP_MESSAGES } from './section-skip.const';
 import { getSkipTarget } from './section-skip.helper';
 
 export interface SectionSkipProps {
@@ -16,7 +16,7 @@ export const SectionSkip = ({ id }: SectionSkipProps) => {
   return (
     <SkipLink
       targetId={getSkipTarget(id, CONTENT)}
-      label={formatMessage({ id: SECTION_SKIP_MESSAGES.label }, { section: formatMessage({ id: SECTION_SKIP_NAMES[id] }) })}
+      label={formatMessage({ id: SECTION_SKIP_MESSAGES.label }, { section: formatMessage({ id: SECTION_MESSAGES[id] }) })}
       variant={SkipLinkVariant.INLINE}
     />
   );

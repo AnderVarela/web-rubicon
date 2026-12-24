@@ -64,11 +64,11 @@ export const Home = () => {
       </div>
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className={styles.main}>
         <div className={styles.cover}>
-          <Hero onOpenProduct={setProduct} />
+          <Hero />
           <Marquee phrases={portada.frases} />
         </div>
-        {roscones.visible && <Roscon roscones={roscones} />}
         {palmeritas && <Palmeritas category={palmeritas} onOpenProduct={setProduct} />}
+        {roscones.visible && <Roscon roscones={roscones} />}
         <Bread categories={getBreadCategories(catalogo)} onOpenProduct={setProduct} />
         <About />
         <Reviews />
