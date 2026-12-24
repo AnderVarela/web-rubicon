@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { imagetools } from 'vite-imagetools';
 import { LEGAL_DOCUMENTS } from './src/screens/components/legal-nav/legal-nav.const';
-import { HERO_PHOTO_SIZES } from './src/screens/home/components/hero/hero.const';
+import { FIRST_STORY_PHOTO, STORY_PHOTO_SIZES } from './src/screens/home/components/hero-stories/hero-stories.const';
 import messages from './src/i18n/messages/es.json';
 
 const src = (dir = '') => path.resolve(import.meta.dirname, 'src', dir);
@@ -37,10 +37,11 @@ const staticPages = (): Plugin => ({
   },
 });
 
-// La foto de portada solo se pediría cuando React la pinta, después de bajar y ejecutar el JS.
-// Este plugin la precarga desde el <head> con el mismo srcset AVIF que usa <Hero>, para que
+// La primera historia de la portada solo se pediría cuando React la pinta, después de bajar y ejecutar el JS.
+// Este plugin la precarga desde el <head> con el mismo srcset AVIF que usa <HeroStories>, para que
 // llegue a la vez que el JS. Las URLs con hash solo existen en el bundle: las saca de ahí.
-const HERO_AVIF_SRCSET = /\/assets\/hero-photo-[\w-]+\.avif \d+w(?:, \/assets\/hero-photo-[\w-]+\.avif \d+w)*/;
+const HERO_AVIF = `/assets/${FIRST_STORY_PHOTO}-[\\w-]+\\.avif \\d+w`;
+const HERO_AVIF_SRCSET = new RegExp(`${HERO_AVIF}(?:, ${HERO_AVIF})*`);
 
 const preloadHeroPhoto = (): Plugin => ({
   name: 'rubicon-preload-hero-photo',
@@ -64,7 +65,7 @@ const preloadHeroPhoto = (): Plugin => ({
             as: 'image',
             type: 'image/avif',
             imagesrcset: srcset,
-            imagesizes: HERO_PHOTO_SIZES,
+            imagesizes: STORY_PHOTO_SIZES,
             fetchpriority: 'high',
           },
           injectTo: 'head',

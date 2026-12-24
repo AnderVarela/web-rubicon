@@ -22,7 +22,7 @@
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },
-        "fotoTarjeta": { "$ref": "#/$defs/foto", "description": "Tarjeta flotante que lleva a las palmeritas (portada y página 404), 4:5" }
+        "fotoTarjeta": { "$ref": "#/$defs/foto", "description": "Tarjeta flotante que lleva a las palmeritas en la página 404, 4:5" }
       }
     },
 

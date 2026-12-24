@@ -1,10 +1,3 @@
-export enum PalmeritasCardTone {
-  LIGHT = 'light',
-  INK = 'ink',
-}
-
-export const DEFAULT_PALMERITAS_CARD_TONE = PalmeritasCardTone.LIGHT;
-
 export const PALMERITAS_CARD_MESSAGES = {
   title: 'palmeritas.cardTitle',
   link: 'palmeritas.cardLink',
