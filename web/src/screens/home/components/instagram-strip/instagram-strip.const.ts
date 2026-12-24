@@ -3,7 +3,7 @@ export const INSTAGRAM_TITLE_ID = 'instagram-titulo';
 export const INSTAGRAM_MESSAGES = {
   title: 'instagram.title',
   text: 'instagram.text',
-  follow: 'instagram.follow',
+  profile: 'instagram.profile',
   photos: 'instagram.photos',
   photo: 'instagram.photo',
 } as const;

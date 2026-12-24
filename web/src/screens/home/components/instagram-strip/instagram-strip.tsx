@@ -20,6 +20,7 @@ export const InstagramStrip = () => {
   const { redes } = CONTENT.contacto;
   if (!redes.instagram) return null;
 
+  const handle = getSocialHandle(redes.instagram);
   const networks = getConfiguredNetworks(redes);
   const photos = CONTENT.instagram.fotos.flatMap(({ foto, descripcion }) => {
     const photo = resolvePhoto(foto);
@@ -36,8 +37,14 @@ export const InstagramStrip = () => {
           {formatMessage({ id: INSTAGRAM_MESSAGES.text }, { networks: formatList(networks.map(({ name }) => name)) })}
         </Text>
         <div className={styles.actions}>
-          <Button href={redes.instagram} external icon={IconName.INSTAGRAM} iconPosition={IconPosition.START}>
-            {formatMessage({ id: INSTAGRAM_MESSAGES.follow }, { handle: getSocialHandle(redes.instagram) })}
+          <Button
+            href={redes.instagram}
+            external
+            icon={IconName.INSTAGRAM}
+            iconPosition={IconPosition.START}
+            aria-label={formatMessage({ id: INSTAGRAM_MESSAGES.profile }, { handle })}
+          >
+            {handle}
           </Button>
           {networks
             .filter(({ id }) => id !== 'instagram')

@@ -8,7 +8,10 @@ describe('InstagramStrip', () => {
     const { container } = renderWithProviders(<InstagramStrip />);
 
     const profile = CONTENT.contacto.redes.instagram!;
-    expect(screen.getByRole('link', { name: t('instagram.follow', { handle: getSocialHandle(profile) }) })).toHaveAttribute('href', profile);
+    const handle = getSocialHandle(profile);
+    const button = screen.getByRole('link', { name: t('instagram.profile', { handle }) });
+    expect(button).toHaveAttribute('href', profile);
+    expect(button).toHaveTextContent(handle);
     const photos = within(screen.getByRole('group', { name: t('instagram.photos') })).getAllByRole('link');
     expect(photos).toHaveLength(CONTENT.instagram.fotos.length);
     expect(photos[0]).toHaveAccessibleName(t('instagram.photo', { description: CONTENT.instagram.fotos[0].descripcion }));

@@ -272,7 +272,7 @@
   "search.noResults.text": "Prueba con otra palabra o pregúntanos por <link>WhatsApp</link>.",
   "instagram.title": "Lo último del obrador, en Instagram",
   "instagram.text": "Compartimos nuestro día a día en el obrador y en la tienda. Síguenos en {networks}.",
-  "instagram.follow": "Seguir {handle}",
+  "instagram.profile": "Instagram: {handle}",
   "instagram.photos": "Fotos de Instagram",
   "instagram.photo": "{description}. Ver en Instagram (se abre en una pestaña nueva)",
   "faq.title": "Preguntas frecuentes",
