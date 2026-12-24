@@ -55,20 +55,15 @@
   --color-status-open-pulse-end: rgb(78 138 92 / 0%);
   --color-status-closed: #b0654a;
 
-  /* Marco de la portada: boca de horno de piedra */
-  --color-stone-1: #3b2a20;
-  --color-stone-2: #432f24;
-  --color-stone-3: #35261c;
-  --color-stone-4: #3f2c21;
-  --color-stone-5: #47332a;
-  --color-stone-6: #32231a;
-  --color-stone-7: #3d2b21;
-  --color-stone-8: #4a3529;
-  --color-stone-9: #382820;
-  --color-stone-10: #2e2018;
-  --color-stone-key: #2a1d16;
-  --color-stone-light: #fff6e8;
-  --color-mortar: #6a5242;
+  /* Historias de la portada */
+  --color-story: #140d08;
+  --color-story-shade-top: rgb(20 13 8 / 66%);
+  --color-story-shade-text: rgb(20 13 8 / 60%);
+  --color-story-shade-bottom: rgb(20 13 8 / 86%);
+  --color-story-shade-end: rgb(20 13 8 / 0%);
+  --color-story-track: rgb(251 246 239 / 32%);
+  --color-story-end-1: #f9e4d3;
+  --color-story-end-2: #f2cdb2;
 
   /* Dibujo del roscón */
   --color-roscon-dough-1: #94501f;
@@ -121,14 +116,11 @@
   --shadow-floating: 0 1px 2px rgb(59 42 32 / 8%), 0 24px 60px -16px rgb(59 42 32 / 40%);
   --shadow-dock: 0 1px 2px rgb(59 42 32 / 8%), 0 14px 34px -12px rgb(59 42 32 / 40%);
   --shadow-card: 0 2px 4px rgb(59 42 32 / 8%), 0 24px 48px -18px rgb(59 42 32 / 45%);
-  --shadow-card-ink: 0 2px 4px rgb(34 23 15 / 12%), 0 24px 48px -18px rgb(34 23 15 / 60%);
   --shadow-polaroid: 0 1px 2px rgb(59 42 32 / 10%), 0 20px 40px -22px rgb(59 42 32 / 45%);
   --shadow-polaroid-hover: 0 1px 2px rgb(59 42 32 / 10%), 0 30px 50px -24px rgb(59 42 32 / 50%);
   --shadow-seal: 0 10px 30px -12px rgb(59 42 32 / 35%);
-  --shadow-seal-ink: 0 10px 30px -12px rgb(34 23 15 / 55%);
-  --shadow-oven: 0 22px 52px rgb(59 42 32 / 26%);
-  --shadow-oven-inner:
-    inset 0 18px 30px -8px rgb(34 23 15 / 55%), inset 0 0 0 2px rgb(34 23 15 / 35%), inset 0 -10px 18px -10px rgb(34 23 15 / 40%);
+  --shadow-story: 0 2px 4px rgb(34 23 15 / 12%), 0 46px 80px -38px rgb(34 23 15 / 62%), 0 0 120px -44px rgb(230 168 115 / 50%);
+  --shadow-chip: inset 0 0 0 1px rgb(59 42 32 / 8%), 0 22px 40px -20px rgb(59 42 32 / 45%);
   --shadow-builder: 0 1px 2px rgb(59 42 32 / 6%), 0 24px 50px -30px rgb(59 42 32 / 45%);
   --shadow-option: 0 1px 2px rgb(59 42 32 / 12%), 0 6px 14px -8px rgb(59 42 32 / 35%);
   --shadow-pin: 0 10px 24px -6px rgb(59 42 32 / 50%);

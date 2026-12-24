@@ -64,7 +64,7 @@ export const Home = () => {
       </div>
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className={styles.main}>
         <div className={styles.cover}>
-          <Hero />
+          <Hero onOpenProduct={setProduct} />
           <Marquee phrases={portada.frases} />
         </div>
         {roscones.visible && <Roscon roscones={roscones} />}

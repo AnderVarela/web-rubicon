@@ -1,14 +1,16 @@
 .hero {
+  --font-size-hero: min(14vw, clamp(54px, 13vw, 110px));
+
+  overflow: hidden;
   padding: 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-10);
   align-items: center;
   padding-top: var(--space-7);
-  padding-bottom: 80px;
+  padding-bottom: 64px;
 }
 
 .copy {
@@ -39,8 +41,19 @@
   animation-delay: 390ms;
 }
 
+.copy > :nth-child(5) {
+  animation-delay: 480ms;
+}
+
+.overline {
+  margin-bottom: clamp(16px, 2.6vh, 28px);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .intro {
-  max-width: 42ch;
+  max-width: 46ch;
   margin-top: clamp(18px, 2.6vh, 32px);
 }
 
@@ -55,80 +68,55 @@
   margin-top: clamp(22px, 4vh, 52px);
 }
 
-.figure {
+.stage {
+  --stage-height: min(520px, 150vw);
+  --stage-width: calc(var(--stage-height) * 9 / 16);
+
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
-  margin: 0;
-  padding: 0 var(--space-3) 0 0;
+  height: var(--stage-height);
+  margin: 44px 0 48px;
 }
 
-.frame {
-  width: 100%;
-  aspect-ratio: 6 / 7;
-}
-
-.seal {
-  position: absolute;
-  top: 46%;
-  right: -4px;
-  width: 96px;
-}
-
-.card {
-  left: -6px;
-  bottom: -28px;
-  width: 140px;
+@media (min-width: 720px) {
+  .stage {
+    --stage-height: 600px;
+  }
 }
 
 /* En escritorio la portada y la cinta llenan la pantalla (home.module.css): los tamaños dependen también del alto. */
 @media (min-width: 1024px) {
   .hero {
     --hero-padding-top: clamp(14px, 2.4vh, 40px);
-    --hero-padding-bottom: clamp(52px, 7vh, 88px);
+    --hero-padding-bottom: clamp(44px, 6vh, 80px);
     --font-size-hero: clamp(60px, min(7.2vw, 10.5vh), 104px);
-    /* 80 px: lo que ocupa la cinta de debajo. */
-    --hero-frame-height: max(
-      400px,
-      min(calc(100vh - var(--hero-offset-desktop, var(--size-header)) - 80px - var(--hero-padding-top) - var(--hero-padding-bottom)), 640px)
-    );
+    --section-skip-top: calc(var(--hero-offset-desktop, var(--size-header)) + var(--space-2));
 
     display: flex;
     flex: 1;
     flex-direction: column;
     justify-content: center;
     padding-top: var(--hero-offset-desktop, var(--size-header));
-    --section-skip-top: calc(var(--hero-offset-desktop, var(--size-header)) + var(--space-2));
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(48px, 6vw, 104px);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(40px, 5vw, 88px);
     padding-top: var(--hero-padding-top);
     padding-bottom: var(--hero-padding-bottom);
   }
 
-  /* En pantallas bajas el arco se estrecha con el alto: más ancho cortaría el rótulo de la foto. */
-  .figure {
-    justify-self: end;
-    width: min(100%, calc(var(--hero-frame-height) * 0.8 + var(--space-10)));
-    padding: 0 0 0 var(--space-10);
-  }
+  .stage {
+    /* 80 px: lo que ocupa la cinta de debajo. */
+    --stage-height: max(
+      440px,
+      min(calc(100vh - var(--hero-offset-desktop, var(--size-header)) - 80px - var(--hero-padding-top) - var(--hero-padding-bottom)), 680px)
+    );
 
-  .frame {
-    aspect-ratio: auto;
-    height: var(--hero-frame-height);
-  }
-
-  .seal {
-    top: 47%;
-    right: -28px;
-    width: clamp(112px, 9vw, 136px);
-  }
-
-  .card {
-    left: -8px;
-    bottom: -36px;
-    width: clamp(170px, 13vw, 210px);
+    margin: 0;
   }
 }
 
