@@ -256,6 +256,8 @@
   "palmeritas.title": "{count, plural, one {# palmerita} other {# palmeritas}}. <em>No two alike.</em>",
   "palmeritas.lead": "Caramelised butter puff pastry and {count, plural, one {one way} other {# ways}} of finishing it.",
   "palmeritas.leadPrice": "They are sold at {price} per {unit}.",
+  "palmeritas.leadPriceExcept": "They are sold at {price} per {unit} ({exceptions}).",
+  "palmeritas.priceException": "{name}, {price}",
   "palmeritas.leadDetail": "Tap any of them to see its ingredients and allergens.",
   "palmeritas.leadPhoto": "Tap any of them for a closer look.",
   "palmeritas.filters": "Filter palmeritas",
