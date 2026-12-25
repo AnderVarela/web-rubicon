@@ -25,7 +25,11 @@
   background: var(--color-background-subtle);
 }
 
+/* El rosa es casi igual que la selección de texto: aquí se marca en caramelo para que se vea. */
 .rose {
+  --color-selection: var(--color-caramel);
+  --color-selection-text: var(--color-cream);
+
   background: var(--color-rose);
 }
 
