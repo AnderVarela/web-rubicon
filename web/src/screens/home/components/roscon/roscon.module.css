@@ -3,7 +3,11 @@
   background: var(--color-background-subtle);
 }
 
+/* La tarjeta es del mismo melocotón que la selección de texto: aquí se marca en caramelo para que se vea. */
 .card {
+  --color-selection: var(--color-caramel);
+  --color-selection-text: var(--color-cream);
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(32px, 4vw, 64px);

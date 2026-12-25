@@ -4,6 +4,7 @@ import { useFocusTrap } from '@hooks/use-focus-trap';
 import { usePresence } from '@hooks/use-presence';
 import { useReducedMotion } from '@hooks/use-reduced-motion';
 import { useScrollLock } from '@hooks/use-scroll-lock';
+import { useSwipeToClose } from '@hooks/use-swipe-to-close';
 import styles from './dialog.module.css';
 import {
   DEFAULT_DIALOG_PLACEMENT,
@@ -24,6 +25,8 @@ export interface DialogProps {
   placement?: DialogPlacement;
   tone?: DialogTone;
   backdrop?: boolean;
+  // En pantallas táctiles, deslizar hacia abajo cierra. Solo tiene efecto en la hoja inferior.
+  swipeToClose?: boolean;
   initialFocusRef?: RefObject<HTMLElement | null>;
   className?: string;
 }
@@ -38,6 +41,7 @@ export const Dialog = ({
   placement = DEFAULT_DIALOG_PLACEMENT,
   tone = DEFAULT_DIALOG_TONE,
   backdrop = true,
+  swipeToClose = false,
   initialFocusRef,
   className,
 }: DialogProps) => {
@@ -47,6 +51,7 @@ export const Dialog = ({
 
   useFocusTrap(panelRef, open && mounted, initialFocusRef);
   useScrollLock(open);
+  useSwipeToClose(panelRef, open && swipeToClose && placement === DialogPlacement.BOTTOM, onClose);
 
   useEffect(() => {
     if (!open) return undefined;

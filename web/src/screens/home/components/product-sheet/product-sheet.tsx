@@ -40,6 +40,7 @@ export const ProductSheet = ({ product, onClose }: ProductSheetProps) => {
       onClose={onClose}
       labelledBy={PRODUCT_SHEET_TITLE_ID}
       placement={desktop ? DialogPlacement.SIDE : DialogPlacement.BOTTOM}
+      swipeToClose
       initialFocusRef={closeRef}
     >
       {shown && (
