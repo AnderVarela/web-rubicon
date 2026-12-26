@@ -14,10 +14,6 @@
   gap: var(--space-3) var(--space-6);
 }
 
-.anchor {
-  scroll-margin-top: calc(var(--section-scroll-offset, 0px) + var(--space-4));
-}
-
 .tabs {
   display: flex;
   gap: var(--space-1);

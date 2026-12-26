@@ -28,20 +28,19 @@ export const Bread = ({ categories, onOpenProduct }: BreadProps) => {
   const { formatMessage } = useIntl();
   const desktop = useMediaQuery(MEDIA_DESKTOP);
   const tablet = useMediaQuery(MEDIA_TABLET);
-  const toolbarRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [selectedId, setSelectedId] = useState(categories[0]?.id);
   const [query, setQuery] = useState('');
   const limit = getVisibleLimit(desktop, tablet);
-  const { expanded, toggle, collapse } = useShowMore({ listRef, anchorRef: toolbarRef, limit });
+  const { expanded, showAll, toggle, collapse } = useShowMore({ listRef, limit });
 
   const empty = categories.length === 0;
   const selected = categories.find(({ id }) => id === selectedId) ?? categories[0];
   const text = query.trim();
   const searching = text.length > 0;
   const found = searching ? searchProducts(CONTENT.catalogo, text) : selected ? getCategoryProducts(selected) : [];
-  const visible = searching || expanded ? found : found.slice(0, limit);
+  const visible = searching || showAll ? found : found.slice(0, limit);
 
   const selectTab = (id: string) => {
     setSelectedId(id);
@@ -71,31 +70,29 @@ export const Bread = ({ categories, onOpenProduct }: BreadProps) => {
         </Reveal>
       ) : (
         <>
-          <div ref={toolbarRef} className={styles.anchor}>
-            <Reveal delay={60} className={styles.toolbar}>
-              <div role="tablist" aria-label={formatMessage({ id: BREAD_MESSAGES.categories })} className={styles.tabs}>
-                {categories.map(({ id, nombre, productos }, index) => (
-                  <Chip
-                    key={id}
-                    ref={(element) => {
-                      tabRefs.current[index] = element;
-                    }}
-                    id={getTabId(id)}
-                    label={nombre}
-                    count={productos.length}
-                    variant={ChipVariant.TAB}
-                    selected={!searching && id === selected.id}
-                    // Mientras se busca no hay pestaña elegida, pero con el tabulador se sigue llegando a la última usada.
-                    tabbable={id === selected.id}
-                    controls={BREAD_PANEL_ID}
-                    onClick={() => selectTab(id)}
-                    onKeyDown={handleTabKeyDown(index)}
-                  />
-                ))}
-              </div>
-              <CatalogSearch value={query} onChange={setQuery} controls={BREAD_PANEL_ID} />
-            </Reveal>
-          </div>
+          <Reveal delay={60} className={styles.toolbar}>
+            <div role="tablist" aria-label={formatMessage({ id: BREAD_MESSAGES.categories })} className={styles.tabs}>
+              {categories.map(({ id, nombre, productos }, index) => (
+                <Chip
+                  key={id}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  id={getTabId(id)}
+                  label={nombre}
+                  count={productos.length}
+                  variant={ChipVariant.TAB}
+                  selected={!searching && id === selected.id}
+                  // Mientras se busca no hay pestaña elegida, pero con el tabulador se sigue llegando a la última usada.
+                  tabbable={id === selected.id}
+                  controls={BREAD_PANEL_ID}
+                  onClick={() => selectTab(id)}
+                  onKeyDown={handleTabKeyDown(index)}
+                />
+              ))}
+            </div>
+            <CatalogSearch value={query} onChange={setQuery} controls={BREAD_PANEL_ID} />
+          </Reveal>
           <div
             id={BREAD_PANEL_ID}
             role="tabpanel"
