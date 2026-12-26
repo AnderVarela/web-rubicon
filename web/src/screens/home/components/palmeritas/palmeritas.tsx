@@ -26,17 +26,16 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
   const { formatMessage } = useIntl();
   const desktop = useMediaQuery(MEDIA_DESKTOP);
   const tablet = useMediaQuery(MEDIA_TABLET);
-  const anchorRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const [family, setFamily] = useState(ALL_FAMILIES);
   const [filtered, setFiltered] = useState(false);
   const limit = getVisibleLimit(desktop, tablet);
-  const { expanded, toggle, collapse } = useShowMore({ listRef, anchorRef, limit });
+  const { expanded, showAll, toggle, collapse } = useShowMore({ listRef, limit });
 
   const total = category.productos.length;
   const showingAll = family === ALL_FAMILIES;
   const products = filterByFamily(category.productos, family);
-  const visible = showingAll && !expanded ? products.slice(0, limit) : products;
+  const visible = showingAll && !showAll ? products.slice(0, limit) : products;
   // Solo se prometen ingredientes y alérgenos cuando ya están en web.json.
   const hasDetails = category.productos.some(({ ingredientes, alergenos }) => ingredientes !== null && alergenos !== null);
 
@@ -48,17 +47,15 @@ export const Palmeritas = ({ category, onOpenProduct }: PalmeritasProps) => {
 
   return (
     <Section id={SectionId.PALMERITAS} skip={<SectionSkip id={SectionId.PALMERITAS} />} labelledBy={PALMERITAS_TITLE_ID} tone={SectionTone.DEEP} className={styles.palmeritas}>
-      <div ref={anchorRef} className={styles.anchor}>
-        <Reveal className={styles.intro}>
-          <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} tone={TypographyTone.INHERIT} id={PALMERITAS_TITLE_ID} className={styles.title}>
-            {formatMessage({ id: PALMERITAS_MESSAGES.title }, { count: total, em: renderEmphasis })}
-          </Text>
-          <Text variant={TypographyVariant.LEAD} tone={TypographyTone.INVERSE_SOFT}>
-            {formatMessage({ id: PALMERITAS_MESSAGES.lead })}{' '}
-            {formatMessage({ id: hasDetails ? PALMERITAS_MESSAGES.leadDetail : PALMERITAS_MESSAGES.leadPhoto })}
-          </Text>
-        </Reveal>
-      </div>
+      <Reveal className={styles.intro}>
+        <Text kind={TypographyKinds.H2} variant={TypographyVariant.DISPLAY} tone={TypographyTone.INHERIT} id={PALMERITAS_TITLE_ID} className={styles.title}>
+          {formatMessage({ id: PALMERITAS_MESSAGES.title }, { count: total, em: renderEmphasis })}
+        </Text>
+        <Text variant={TypographyVariant.LEAD} tone={TypographyTone.INVERSE_SOFT}>
+          {formatMessage({ id: PALMERITAS_MESSAGES.lead })}{' '}
+          {formatMessage({ id: hasDetails ? PALMERITAS_MESSAGES.leadDetail : PALMERITAS_MESSAGES.leadPhoto })}
+        </Text>
+      </Reveal>
       {category.familias && (
         <Reveal delay={60}>
           <div role="group" aria-label={formatMessage({ id: PALMERITAS_MESSAGES.filters })} className={styles.filters}>

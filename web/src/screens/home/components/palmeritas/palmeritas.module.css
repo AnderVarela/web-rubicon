@@ -11,10 +11,6 @@
   margin-bottom: var(--space-section-head);
 }
 
-.anchor {
-  scroll-margin-top: calc(var(--section-scroll-offset, 0px) + var(--space-12));
-}
-
 .title em {
   color: var(--color-text-inverse-accent);
 }
