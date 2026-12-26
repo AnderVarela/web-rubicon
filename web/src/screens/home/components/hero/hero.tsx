@@ -5,7 +5,7 @@ import { IconName } from '@components/icon';
 import { Photo, PhotoRatio, PhotoTone, toPhotoSources } from '@components/photo';
 import { Section } from '@components/section';
 import { Text, TypographyKinds, TypographyVariant } from '@components/text';
-import paneraPhoto from '@/assets/photos/panera.jpg?w=320;480;634&format=avif;webp;jpg&as=picture';
+import paneraPhoto from '@/assets/photos/panera.jpg?w=320;480;640;800;1070&format=avif;webp;jpg&as=picture';
 import { CONTENT } from '@/content';
 import { Seal, SealTone } from '@screens/components/seal';
 import { SectionId, getSectionHref } from '@screens/components/section-nav';
