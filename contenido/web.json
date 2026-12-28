@@ -1712,6 +1712,17 @@
         "motivo": "Abrimos por Navidad"
       },
       {
+        "fecha": "2026-12-28",
+        "abierto": true,
+        "horario": [
+          {
+            "abre": "08:30",
+            "cierra": "14:30"
+          }
+        ],
+        "motivo": "Abrimos por Navidad"
+      },
+      {
         "fecha": "2027-01-01",
         "abierto": false,
         "motivo": "Año Nuevo"
@@ -1720,6 +1731,17 @@
         "fecha": "2027-01-02",
         "abierto": false,
         "motivo": "Descanso"
+      },
+      {
+        "fecha": "2027-01-03",
+        "abierto": true,
+        "horario": [
+          {
+            "abre": "08:30",
+            "cierra": "14:30"
+          }
+        ],
+        "motivo": "Abrimos por Navidad"
       },
       {
         "fecha": "2027-01-07",
