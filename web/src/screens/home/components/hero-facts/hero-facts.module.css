@@ -79,16 +79,16 @@
     padding-top: 0;
   }
 
-  /* El primero va alineado con el texto: sin margen a la izquierda, se subraya en vez de llevar fondo. */
+  /* El primero va alineado con el texto: su margen sale hacia la izquierda, para que el fondo sea como el de los demás. */
   .item:first-child .fact {
-    padding-left: 0;
+    margin-left: calc(-1 * var(--space-4));
   }
 
-  .item + .item .fact:hover {
+  .fact:hover {
     background: var(--color-surface-hover);
   }
 
-  .item + .item .fact:hover .value {
+  .fact:hover .value {
     text-decoration: none;
   }
 }
