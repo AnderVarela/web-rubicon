@@ -46,12 +46,14 @@ export const Roscon = ({ roscones }: RosconProps) => (
             </div>
           </li>
         </ul>
-        <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.note}>
-          <Icon name={IconName.CLOCK} size={IconSize.S} />
-          {roscones.nota}
-        </Text>
       </div>
-      <RosconBuilder tamanos={roscones.tamanos} rellenos={roscones.rellenos} />
+      <div className={styles.builder}>
+        <RosconBuilder tamanos={roscones.tamanos} rellenos={roscones.rellenos} />
+      </div>
+      <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.note}>
+        <Icon name={IconName.CLOCK} size={IconSize.S} />
+        {roscones.nota}
+      </Text>
     </Reveal>
   </Section>
 );
