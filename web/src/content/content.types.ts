@@ -140,6 +140,7 @@ export interface Roscones {
   textoTamanos: string;
   textoRellenos: string;
   textoReserva: string;
+  notaReserva: string;
   nota: string;
   tamanos: TamanoRoscon[];
   rellenos: RellenoRoscon[];

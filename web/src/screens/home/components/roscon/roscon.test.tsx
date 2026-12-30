@@ -11,7 +11,8 @@ const roscones: Roscones = {
   texto: 'Masa de azahar.',
   textoTamanos: 'tamaños de prueba',
   textoRellenos: 'rellenos de prueba',
-  textoReserva: 'Sin reserva',
+  textoReserva: 'Resérvalo',
+  notaReserva: 'Hasta agotar existencias',
   nota: 'Solo en temporada.',
   tamanos: [
     { nombre: 'Pequeño', forma: 'redondo' },
@@ -34,7 +35,7 @@ describe('Roscon', () => {
     expect(within(section).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
       `2 ${roscones.textoTamanos}`,
       `3 ${roscones.textoRellenos}`,
-      roscones.textoReserva,
+      `${roscones.textoReserva}${roscones.notaReserva}`,
     ]);
     expect(within(within(section).getByRole('radiogroup', { name: t('roscon.sizes') })).getAllByRole('radio')).toHaveLength(2);
     expect(within(within(section).getByRole('radiogroup', { name: t('roscon.fillings') })).getAllByRole('radio')).toHaveLength(3);
