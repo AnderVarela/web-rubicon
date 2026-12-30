@@ -18,7 +18,7 @@ export const FeaturedReview = ({ review, now }: FeaturedReviewProps) => {
   return (
     <figure className={styles.figure}>
       <blockquote className={styles.blockquote}>
-        <Text variant={TypographyVariant.QUOTE_L} className={styles.quote}>
+        <Text variant={TypographyVariant.QUOTE_L}>
           {intl.formatMessage({ id: FEATURED_REVIEW_MESSAGES.quote }, { text: toSingleLine(review.texto) })}
         </Text>
       </blockquote>

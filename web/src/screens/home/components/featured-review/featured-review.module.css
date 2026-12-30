@@ -8,10 +8,6 @@
   margin: 0;
 }
 
-.quote {
-  text-indent: -0.4em;
-}
-
 .caption {
   display: flex;
   align-items: center;
