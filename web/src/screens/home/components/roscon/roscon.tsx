@@ -33,10 +33,17 @@ export const Roscon = ({ roscones }: RosconProps) => (
             <span className={styles.number}>{roscones.rellenos.length}</span> {roscones.textoRellenos}
           </li>
           <li className={styles.point}>
-            <span className={styles.pin}>
-              <Icon name={IconName.MAP_PIN} size={IconSize.L} />
+            <span className={styles.icon}>
+              <Icon name={IconName.CALENDAR} size={IconSize.L} />
             </span>
-            {roscones.textoReserva}
+            <div>
+              {roscones.textoReserva}
+              {roscones.notaReserva && (
+                <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY}>
+                  {roscones.notaReserva}
+                </Text>
+              )}
+            </div>
           </li>
         </ul>
         <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.note}>

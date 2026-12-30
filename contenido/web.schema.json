@@ -49,7 +49,7 @@
       "description": "Sección de temporada del roscón de Reyes",
       "type": "object",
       "additionalProperties": false,
-      "required": ["visible", "titulo", "tituloDestacado", "texto", "textoTamanos", "textoRellenos", "textoReserva", "nota", "tamanos", "rellenos"],
+      "required": ["visible", "titulo", "tituloDestacado", "texto", "textoTamanos", "textoRellenos", "textoReserva", "notaReserva", "nota", "tamanos", "rellenos"],
       "properties": {
         "visible": { "type": "boolean", "description": "true = la sección se ve en la web; false = no se pinta" },
         "titulo": { "type": "string", "minLength": 1 },
@@ -58,6 +58,7 @@
         "textoTamanos": { "type": "string", "minLength": 1, "description": "Detrás del número de tamaños, que se cuenta solo: «4 tamaños, del rosquito al de kilo»" },
         "textoRellenos": { "type": "string", "minLength": 1, "description": "Detrás del número de rellenos, que se cuenta solo: «7 rellenos, o solo, como siempre»" },
         "textoReserva": { "type": "string", "minLength": 1 },
+        "notaReserva": { "type": "string", "description": "Línea pequeña debajo de textoReserva; vacía = no se pinta" },
         "nota": { "type": "string", "description": "Línea pequeña al final del texto: «Solo en temporada de Reyes.»" },
         "tamanos": {
           "type": "array",
