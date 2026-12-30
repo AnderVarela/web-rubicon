@@ -33,18 +33,27 @@ export const Roscon = ({ roscones }: RosconProps) => (
             <span className={styles.number}>{roscones.rellenos.length}</span> {roscones.textoRellenos}
           </li>
           <li className={styles.point}>
-            <span className={styles.pin}>
-              <Icon name={IconName.MAP_PIN} size={IconSize.L} />
+            <span className={styles.icon}>
+              <Icon name={IconName.CALENDAR} size={IconSize.L} />
             </span>
-            {roscones.textoReserva}
+            <div>
+              {roscones.textoReserva}
+              {roscones.notaReserva && (
+                <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY}>
+                  {roscones.notaReserva}
+                </Text>
+              )}
+            </div>
           </li>
         </ul>
-        <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.note}>
-          <Icon name={IconName.CLOCK} size={IconSize.S} />
-          {roscones.nota}
-        </Text>
       </div>
-      <RosconBuilder tamanos={roscones.tamanos} rellenos={roscones.rellenos} />
+      <div className={styles.builder}>
+        <RosconBuilder tamanos={roscones.tamanos} rellenos={roscones.rellenos} />
+      </div>
+      <Text variant={TypographyVariant.BODY_S} tone={TypographyTone.SECONDARY} className={styles.note}>
+        <Icon name={IconName.CLOCK} size={IconSize.S} />
+        {roscones.nota}
+      </Text>
     </Reveal>
   </Section>
 );
